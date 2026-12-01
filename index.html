@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rutivo · Transporte público en vivo</title>
+<meta name="description" content="Autobuses, metros, trenes, tranvías y aviones moviéndose en tiempo real, con rutas, salidas y avisos de bajada. Sin anuncios y sin cuenta obligatoria.">
+<meta name="theme-color" content="#f2f5f7">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rutivo · Transporte público en vivo">
+<meta property="og:description" content="El transporte de tu ciudad, moviéndose en vivo. Sin anuncios y sin cuenta obligatoria.">
+<meta property="og:url" content="https://rutivo.eu/">
+<meta property="og:image" content="https://rutivo.eu/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Cpath d='M17 44c0-7 5-12 15-12s15-5 15-12' fill='none' stroke='%2322d3ee' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='17' cy='44' r='5' fill='%230b1220' stroke='%2322d3ee' stroke-width='3'/%3E%3Ccircle cx='47' cy='20' r='5' fill='%230b1220' stroke='%2338bdf8' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#f2f5f7; --ink:#0b1220; --muted:#46566a; --rule:#c9d3dc;
+  --cyan:#0aa5c8; --magenta:#d6307f; --amber:#e8a000; --green:#17996b;
+  --led:#ffb02e; --board:#0b1220;
+  --font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--font);
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 22px;padding:20px 0}
+.lang{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.lang button{font:700 .85rem var(--font);padding:0 13px;min-height:36px;background:transparent;color:var(--ink);border:0;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.lang button:focus-visible{outline:3px solid var(--cyan);outline-offset:-3px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;letter-spacing:-.01em;text-decoration:none}
+.brand svg{width:34px;height:34px}
+nav{display:flex;gap:22px;font-size:.95rem;margin-left:auto}
+nav a{text-decoration:none;font-weight:600}
+nav a:hover{text-decoration:underline}
+
+.hero{display:grid;gap:36px;padding:28px 0 56px;align-items:center}
+h1{font-size:clamp(2.35rem,7.4vw,4.6rem);line-height:1.02;letter-spacing:-.035em;font-weight:850;margin:0 0 20px;max-width:16ch}
+.lead{font-size:clamp(1.05rem,2.4vw,1.25rem);color:var(--muted);max-width:46ch;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:1rem;text-decoration:none;border:2px solid var(--ink)}
+.btn-main{background:var(--ink);color:#fff}
+.btn-alt{background:transparent;color:var(--ink)}
+.btn-alt:hover{background:var(--ink);color:#fff}
+.btn-main{cursor:pointer}.btn-main:hover{background:#1c2a44}
+.btn-off{border-color:var(--rule);color:var(--muted);cursor:default}
+.note{margin:14px 0 0;font-size:.9rem;color:var(--muted)}
+
+.map{width:100%;height:auto;display:block}
+.map .st{fill:#fff;stroke:var(--ink);stroke-width:3}
+.map .ix{fill:#fff;stroke:var(--ink);stroke-width:4}
+.map text{font:600 13px var(--font);fill:var(--ink)}
+.pulse{fill:none;stroke-width:2;opacity:.45}
+
+.board{background:var(--board);color:var(--led);border-radius:18px;padding:22px clamp(16px,3vw,32px);margin-bottom:72px}
+.board h2{margin:0 0 4px;font:700 1.05rem var(--font);color:#fff}
+.board .ex{margin:0 0 14px;font-size:.85rem;color:#9fb0c3}
+.row{display:grid;grid-template-columns:3.6rem 1fr auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid #1f2b3f;font:700 clamp(1rem,2.6vw,1.35rem) var(--mono);letter-spacing:.02em}
+.tag{display:inline-block;text-align:center;padding:2px 0;border-radius:6px;color:#fff;font-size:.95rem}
+.when{text-align:right;min-width:5.5ch}
+
+section{padding:0 0 72px}
+h2.t{font-size:clamp(1.7rem,4.4vw,2.7rem);line-height:1.1;letter-spacing:-.025em;margin:0 0 12px;max-width:20ch;font-weight:800}
+.sub{color:var(--muted);max-width:52ch;margin:0 0 36px}
+.line{list-style:none;margin:0;padding:0 0 0 38px;position:relative}
+.line::before{content:"";position:absolute;left:9px;top:14px;bottom:14px;width:6px;border-radius:3px;background:var(--cyan)}
+.line li{position:relative;padding:0 0 28px;max-width:60ch}
+.line li:last-child{padding-bottom:0}
+.line li::before{content:"";position:absolute;left:-35px;top:6px;width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--ink)}
+.line h3{margin:0 0 4px;font-size:1.2rem;letter-spacing:-.01em}
+.line p{margin:0;color:var(--muted)}
+
+.beta{border-top:2px solid var(--ink);padding-top:28px;display:grid;gap:18px}
+.steps{margin:0;padding-left:1.3rem;max-width:56ch;color:var(--muted)}
+.steps li{padding:0 0 8px 6px}
+.steps li::marker{font-weight:800;color:var(--ink)}
+.privacy{border-top:2px solid var(--ink);padding-top:28px;display:grid;gap:18px}
+.privacy p{margin:0;max-width:60ch;color:var(--muted)}
+footer{border-top:1px solid var(--rule);padding:28px 0 40px;font-size:.9rem;color:var(--muted)}
+footer p{margin:0 0 10px;max-width:80ch}
+footer nav{margin-bottom:14px;font-size:.95rem;color:var(--ink)}
+
+@media (min-width:900px){
+  .hero{grid-template-columns:1.05fr 1fr;gap:56px;padding-top:48px}
+  .privacy,.beta{grid-template-columns:1fr 1.2fr;gap:48px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/" aria-label="Rutivo, inicio">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0b1220"/><path d="M17 44c0-7 5-12 15-12s15-5 15-12" fill="none" stroke="#22d3ee" stroke-width="5" stroke-linecap="round"/><circle cx="17" cy="44" r="5" fill="#0b1220" stroke="#22d3ee" stroke-width="3"/><circle cx="47" cy="20" r="5" fill="#0b1220" stroke="#38bdf8" stroke-width="3"/></svg>
+      Rutivo
+    </a>
+    <nav aria-label="Principal"><a href="#funciones">Funciones</a><a href="#beta">Beta</a><a href="#privacidad">Privacidad</a></nav>
+    <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-l="es" aria-pressed="true">ES</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>El transporte de tu ciudad, moviéndose en vivo.</h1>
+        <p class="lead">Rutivo muestra autobuses, metros, trenes, tranvías y aviones en tiempo real, con rutas, próximas salidas y avisos de bajada. Sin anuncios y sin cuenta.</p>
+        <div class="cta">
+          <a class="btn btn-main" href="#beta">Quiero probar la beta</a>
+          <span class="btn btn-off" role="note">Próximamente en Google Play</span>
+        </div>
+        <p class="note">Beta abierta para los 100 primeros. Android 6 o superior, gratis y de código abierto.</p>
+      </div>
+
+      <svg class="map" viewBox="0 0 600 430" role="img" aria-label="Esquema de tres líneas de transporte con vehículos moviéndose entre estaciones">
+        <path id="pA" d="M30 350H180L260 270V110L320 50H570" fill="none" stroke="#0aa5c8" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+        <path id="pB" d="M30 90H140L220 170H400L470 240V400" fill="none" stroke="#d6307f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+        <path id="pC" d="M300 410V310L380 230H570" fill="none" stroke="#e8a000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle class="st" cx="30" cy="350" r="8"/><circle class="st" cx="180" cy="350" r="8"/><circle class="st" cx="260" cy="200" r="8"/>
+        <circle class="st" cx="320" cy="50" r="8"/><circle class="st" cx="570" cy="50" r="8"/>
+        <circle class="st" cx="30" cy="90" r="8"/><circle class="st" cx="140" cy="90" r="8"/><circle class="st" cx="400" cy="170" r="8"/><circle class="st" cx="470" cy="330" r="8"/>
+        <circle class="st" cx="300" cy="360" r="8"/><circle class="st" cx="570" cy="230" r="8"/>
+        <circle class="ix" cx="260" cy="170" r="13"/><circle class="ix" cx="440" cy="210" r="13"/>
+        <text x="46" y="378">Estación</text><text x="276" y="30" text-anchor="start">Aeropuerto</text><text x="44" y="70">Centro</text><text x="486" y="270">Puerto</text>
+        <g id="veh">
+          <g><circle class="pulse" r="14" stroke="#0aa5c8"/><circle r="7" fill="#fff" stroke="#0aa5c8" stroke-width="4"/><animateMotion dur="16s" repeatCount="indefinite"><mpath href="#pA"/></animateMotion></g>
+          <g><circle class="pulse" r="14" stroke="#d6307f"/><circle r="7" fill="#fff" stroke="#d6307f" stroke-width="4"/><animateMotion dur="19s" begin="-6s" repeatCount="indefinite"><mpath href="#pB"/></animateMotion></g>
+          <g><circle class="pulse" r="14" stroke="#e8a000"/><circle r="7" fill="#fff" stroke="#e8a000" stroke-width="4"/><animateMotion dur="12s" begin="-3s" repeatCount="indefinite"><mpath href="#pC"/></animateMotion></g>
+          <g><circle r="7" fill="#fff" stroke="#0aa5c8" stroke-width="4"/><animateMotion dur="16s" begin="-11s" keyPoints="1;0" keyTimes="0;1" calcMode="linear" repeatCount="indefinite"><mpath href="#pA"/></animateMotion></g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="board" aria-labelledby="bt">
+      <h2 id="bt">Próximas salidas</h2>
+      <p class="ex">Datos de ejemplo para ilustrar la pantalla de la app.</p>
+      <div id="rows"></div>
+    </div>
+
+    <section id="funciones">
+      <h2 class="t">Todo lo que necesitas para llegar.</h2>
+      <p class="sub">Una sola app para moverte en transporte público y consultar quién viene, cuándo y por dónde.</p>
+      <ul class="line">
+        <li><h3>Mapa en directo</h3><p>Autobuses, metros, trenes y tranvías moviéndose con su línea y su rumbo.</p></li>
+        <li><h3>Rutas con transbordos</h3><p>Compara opciones de viaje y consulta las próximas salidas de cada parada.</p></li>
+        <li><h3>Aeropuertos conectados</h3><p>Paradas de metro, bus y tren cercanas al aeropuerto, con sus salidas en directo.</p></li>
+        <li><h3>También sin conexión</h3><p>Descarga mapas y consulta las estaciones de metro de Madrid y de muchas otras ciudades sin red.</p></li>
+        <li><h3>Aviso de bajada</h3><p>Rutivo te avisa antes de tu parada, aunque tengas la pantalla apagada.</p></li>
+        <li><h3>Aviones y alertas de vuelos</h3><p>Mira los aviones de tu zona y activa alertas de vuelo con tu propia clave de AeroDataBox.</p></li>
+      </ul>
+    </section>
+
+    <section id="beta" class="beta">
+      <h2 class="t">Prueba la beta antes que nadie.</h2>
+      <div>
+        <p class="sub" style="margin-bottom:22px">Buscamos 100 personas con móvil Android para probar Rutivo antes de su lanzamiento. Entran los 100 primeros que se inscriban.</p>
+        <ol class="steps">
+          <li>Pulsa el botón de abajo para escribirnos.</li>
+          <li>Indica el correo de tu cuenta de Google, el que usas en Google Play.</li>
+          <li>Te invitaremos a la prueba y recibirás un enlace para instalar Rutivo desde Google Play.</li>
+        </ol>
+        <p style="margin:24px 0 0"><a class="btn btn-main" href="mailto:privacidad@rutivo.eu?subject=Quiero%20probar%20la%20beta%20de%20Rutivo&amp;body=Hola%2C%20quiero%20probar%20la%20beta%20de%20Rutivo.%0A%0ACorreo%20de%20mi%20cuenta%20de%20Google%20(el%20de%20Google%20Play)%3A%20%0A%0AModelo%20de%20m%C3%B3vil%20(opcional)%3A%20">Inscribirme a la beta</a></p>
+        <p class="note">Usamos tu correo solo para invitarte y lo borramos al terminar la beta. Más detalles en la <a href="privacidad.html">política de privacidad</a>.</p>
+      </div>
+    </section>
+
+    <section id="privacidad" class="privacy" style="padding-bottom:72px">
+      <h2 class="t" style="margin:0">Tus datos se quedan en tu móvil.</h2>
+      <div>
+        <p>Sin anuncios, sin analítica y sin cuenta obligatoria. Tus favoritos, tu historial y los mapas descargados viven en tu teléfono.</p>
+        <p style="margin-top:14px">Para dibujar el mapa y calcular rutas, la app consulta servicios abiertos de terceros. En la política de privacidad tienes la lista completa y qué recibe cada uno.</p>
+        <p style="margin-top:18px"><a href="privacidad.html"><strong>Leer la política de privacidad</strong></a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <nav aria-label="Pie"><a href="privacidad.html">Privacidad</a><a href="mailto:privacidad@rutivo.eu">privacidad@rutivo.eu</a></nav>
+    <p>Rutivo es un proyecto de código abierto, sin ánimo de lucro.</p>
+    <p>Datos y servicios: © colaboradores de OpenStreetMap, OpenFreeMap, Transitous, Open-Meteo (CC BY 4.0), adsb.lol, airplanes.live, adsb.fi y OpenSky Network, además de los operadores de transporte que publican datos abiertos. La disponibilidad depende de cada ciudad.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { var v = document.getElementById('veh'); if (v) v.querySelectorAll('animateMotion').forEach(function(a){ a.remove(); }); }
+  var L = 'es';
+  var data = [
+    {tag:'3',  c:'#0aa5c8', to:'Centro',     en:'Downtown', s:140},
+    {tag:'27', c:'#d6307f', to:'Estación',   en:'Station',  s:380},
+    {tag:'T1', c:'#e8a000', to:'Puerto',     en:'Harbor',   s:560},
+    {tag:'C1', c:'#17996b', to:'Aeropuerto', en:'Airport',  s:810}
+  ];
+  var box = document.getElementById('rows');
+  data.forEach(function(r){
+    var row = document.createElement('div'); row.className = 'row';
+    var t = document.createElement('span'); t.className = 'tag'; t.textContent = r.tag; t.style.background = r.c;
+    if (r.c === '#e8a000') t.style.color = '#0b1220';
+    r.d = document.createElement('span'); r.d.textContent = r.to;
+    r.el = document.createElement('span'); r.el.className = 'when';
+    row.append(t, r.d, r.el); box.appendChild(row);
+  });
+  function show(r){ r.el.textContent = r.s <= 30 ? (L === 'en' ? 'Now' : 'Ahora') : Math.ceil(r.s / 60) + ' min'; }
+  data.forEach(show);
+  if (!reduce) setInterval(function(){
+    data.forEach(function(r){ r.s -= 1; if (r.s < -15) r.s = 300 + Math.floor(Math.random() * 600); show(r); });
+  }, 1000);
+
+  var EN = [["nav[aria-label=\"Principal\"] a", 0, "Features"], ["nav[aria-label=\"Principal\"] a", 1, "Beta"], ["nav[aria-label=\"Principal\"] a", 2, "Privacy"], ["h1", 0, "Your city’s transit, moving live."], [".lead", 0, "Rutivo shows buses, metros, trains, trams and planes in real time, with routes, next departures and stop alerts. No ads, no account."], [".cta .btn-main", 0, "I want to try the beta"], [".cta .btn-off", 0, "Coming soon to Google Play"], [".hero .note", 0, "Open beta for the first 100 people. Android 6 or later, free and open source."], [".map text", 0, "Station"], [".map text", 1, "Airport"], [".map text", 2, "Downtown"], [".map text", 3, "Harbor"], [".board h2", 0, "Next departures"], [".board .ex", 0, "Sample data to illustrate the app screen."], ["#funciones h2", 0, "Everything you need to get there."], ["#funciones .sub", 0, "One app to get around on public transport and see what’s coming, when and from where."], ["#funciones li h3", 0, "Live map"], ["#funciones li p", 0, "Buses, metros, trains and trams moving with their line and heading."], ["#funciones li h3", 1, "Routes with transfers"], ["#funciones li p", 1, "Compare trip options and check the next departures at every stop."], ["#funciones li h3", 2, "Airports connected"], ["#funciones li p", 2, "Metro, bus and train stops near the airport, with live departures."], ["#funciones li h3", 3, "Works offline too"], ["#funciones li p", 3, "Download maps and browse metro stations for Madrid and many other cities with no signal."], ["#funciones li h3", 4, "Stop alerts"], ["#funciones li p", 4, "Rutivo warns you before your stop, even with the screen off."], ["#funciones li h3", 5, "Planes and flight alerts"], ["#funciones li p", 5, "See the planes around you and turn on flight alerts with your own AeroDataBox key."], ["#beta h2", 0, "Try the beta before anyone else."], ["#beta .sub", 0, "We’re looking for 100 people with an Android phone to try Rutivo before launch. The first 100 to sign up get in."], ["#beta .steps li", 0, "Tap the button below to email us."], ["#beta .steps li", 1, "Tell us the email of your Google account, the one you use on Google Play."], ["#beta .steps li", 2, "We’ll invite you to the test and you’ll get a link to install Rutivo from Google Play."], ["#beta a.btn", 0, "Join the beta"], ["#beta .note", 0, "We only use your email to invite you and delete it when the beta ends. More in the <a href=\"privacy.html\">privacy policy</a>."], ["#privacidad h2", 0, "Your data stays on your phone."], ["#privacidad p", 0, "No ads, no analytics and no required account. Your favorites, history and downloaded maps live on your phone."], ["#privacidad p", 1, "To draw the map and calculate routes, the app queries open third-party services. The privacy policy has the full list and what each one receives."], ["#privacidad p", 2, "<a href=\"privacy.html\"><strong>Read the privacy policy</strong></a>"], ["footer nav a", 0, "Privacy"], ["footer p", 0, "Rutivo is an open-source, non-profit project."], ["footer p", 1, "Data and services: © OpenStreetMap contributors, OpenFreeMap, Transitous, Open-Meteo (CC BY 4.0), adsb.lol, airplanes.live, adsb.fi and OpenSky Network, plus the transit operators that publish open data. Availability depends on each city."]];
+  var T = {
+    es: {title:'Rutivo · Transporte público en vivo', desc:'Autobuses, metros, trenes, tranvías y aviones moviéndose en tiempo real, con rutas, salidas y avisos de bajada. Sin anuncios y sin cuenta obligatoria.',
+         map:'Esquema de tres líneas de transporte con vehículos moviéndose entre estaciones',
+         subj:'Quiero probar la beta de Rutivo',
+         body:'Hola, quiero probar la beta de Rutivo.\n\nCorreo de mi cuenta de Google (el de Google Play): \n\nModelo de móvil (opcional): '},
+    en: {title:'Rutivo · Live public transit', desc:'Buses, metros, trains, trams and planes moving in real time, with routes, departures and stop alerts. No ads and no required account.',
+         map:'Diagram of three transit lines with vehicles moving between stations',
+         subj:'I want to try the Rutivo beta',
+         body:'Hi, I want to try the Rutivo beta.\n\nEmail of my Google account (the one I use on Google Play): \n\nPhone model (optional): '}
+  };
+  function setLang(l, save){
+    L = l; var t = T[l];
+    document.documentElement.lang = l;
+    document.title = t.title;
+    var m = document.querySelector('meta[name="description"]'); if (m) m.setAttribute('content', t.desc);
+    var map = document.querySelector('.map'); if (map) map.setAttribute('aria-label', t.map);
+    EN.forEach(function(e){
+      var el = document.querySelectorAll(e[0])[e[1]]; if (!el) return;
+      if (el.__es === undefined) el.__es = el.innerHTML;
+      el.innerHTML = l === 'en' ? e[2] : el.__es;
+    });
+    document.querySelectorAll('a[href="privacidad.html"],a[href="privacy.html"]').forEach(function(a){
+      a.setAttribute('href', l === 'en' ? 'privacy.html' : 'privacidad.html');
+    });
+    var b = document.querySelector('#beta a.btn');
+    if (b) b.setAttribute('href', 'mailto:privacidad@rutivo.eu?subject=' + encodeURIComponent(t.subj) + '&body=' + encodeURIComponent(t.body));
+    data.forEach(function(r){ r.d.textContent = l === 'en' ? r.en : r.to; show(r); });
+    document.querySelectorAll('.lang button').forEach(function(x){ x.setAttribute('aria-pressed', x.getAttribute('data-l') === l ? 'true' : 'false'); });
+    if (save) { try { localStorage.setItem('rutivo.lang', l); } catch (e) {} }
+  }
+  document.querySelectorAll('.lang button').forEach(function(x){
+    x.addEventListener('click', function(){ setLang(x.getAttribute('data-l'), true); });
+  });
+  var q = (location.search.match(/[?&]lang=(es|en)/) || [])[1], st = null;
+  try { st = localStorage.getItem('rutivo.lang'); } catch (e) {}
+  var init = q || st || ((navigator.language || 'es').slice(0, 2) === 'es' ? 'es' : 'en');
+  if (init === 'en') setLang('en', false);
+})();
+</script>
+</body>
+</html>
