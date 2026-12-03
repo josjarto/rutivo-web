@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mapa de estaciones de metro y paradas | Rutivo</title>
+<meta name="description" content="Mapa con las 1150 estaciones de metro de 16 redes incluidas en Rutivo y las paradas de bus, tranvía y tren de OpenStreetMap en la zona que mires.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://rutivo.eu/mapa.html">
+<meta property="og:title" content="Mapa de estaciones de metro y paradas | Rutivo">
+<meta property="og:description" content="1150 estaciones de metro de 16 redes y paradas de bus, tranvía y tren de OpenStreetMap.">
+<meta property="og:url" content="https://rutivo.eu/mapa.html">
+<meta property="og:image" content="https://rutivo.eu/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Cpath d='M17 44c0-7 5-12 15-12s15-5 15-12' fill='none' stroke='%2322d3ee' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/vendor/maplibre-gl.css">
+<style>
+:root{--paper:#f2f5f7;--ink:#0b1220;--muted:#46566a;--rule:#c9d3dc;--cyan:#0aa5c8;--font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--font);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 22px;padding:20px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;letter-spacing:-.01em;text-decoration:none}
+.brand svg{width:34px;height:34px}
+.hr{display:flex;align-items:center;gap:18px;margin-left:auto;font-weight:600;font-size:.95rem}
+.lang{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.lang button{font:700 .85rem var(--font);padding:0 13px;min-height:36px;background:transparent;color:var(--ink);border:0;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.05;letter-spacing:-.03em;font-weight:850;margin:12px 0 14px}
+.lead{color:var(--muted);max-width:62ch;margin:0 0 22px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font:700 1rem var(--font);border:2px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+.ctl{display:grid;gap:12px;margin-bottom:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.chips button{flex:none;min-height:38px;padding:0 14px;border:2px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font:700 .88rem var(--font);cursor:pointer}
+.chips button:hover{background:var(--ink);color:#fff}
+.row2{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.search{position:relative;flex:1 1 240px}
+.search input{width:100%;min-height:46px;padding:0 16px;border:2px solid var(--ink);border-radius:12px;background:#fff;font:400 1rem var(--font);color:var(--ink)}
+.res{position:absolute;z-index:5;left:0;right:0;top:50px;margin:0;padding:6px;list-style:none;background:#fff;border:2px solid var(--ink);border-radius:12px;max-height:260px;overflow:auto}
+.res button{display:block;width:100%;text-align:left;padding:9px 10px;border:0;background:transparent;font:500 .98rem var(--font);color:var(--ink);cursor:pointer;border-radius:8px}
+.res button:hover{background:#e4ecf1}
+.res small{color:var(--muted)}
+.live{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.95rem}
+.live input{width:22px;height:22px;accent-color:var(--ink)}
+#st{margin:0;font-size:.9rem;color:var(--muted);min-height:1.4em}
+.mapbox{position:relative;height:min(72vh,660px);min-height:430px;border-radius:18px;overflow:hidden;border:2px solid var(--ink);background:#dfe7ec}
+#map{position:absolute;inset:0}
+.gate{position:absolute;inset:0;display:grid;place-content:center;gap:18px;justify-items:center;text-align:center;padding:24px;background:linear-gradient(160deg,#e9eff3,#d5e1e8)}
+.gate p{margin:0;max-width:52ch;color:var(--muted)}
+.leg{display:flex;flex-wrap:wrap;gap:8px 20px;margin:16px 0 0;padding:0;list-style:none;font-size:.92rem}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:7px;vertical-align:-2px;border:3px solid var(--ink);background:#fff}
+.note{font-size:.88rem;color:var(--muted);max-width:90ch;margin:18px 0 0}
+footer{border-top:1px solid var(--rule);margin-top:40px;padding:24px 0 40px;font-size:.92rem;color:var(--muted)}
+footer a{color:var(--ink);font-weight:600}
+.maplibregl-popup-content{font:400 .95rem/1.4 var(--font);padding:12px 14px;border-radius:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/" aria-label="Rutivo">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0b1220"/><path d="M17 44c0-7 5-12 15-12s15-5 15-12" fill="none" stroke="#22d3ee" stroke-width="5" stroke-linecap="round"/><circle cx="17" cy="44" r="5" fill="#0b1220" stroke="#22d3ee" stroke-width="3"/><circle cx="47" cy="20" r="5" fill="#0b1220" stroke="#38bdf8" stroke-width="3"/></svg>
+      Rutivo
+    </a>
+    <div class="hr">
+      <a href="/" data-t="home">Inicio</a>
+      <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-l="es" aria-pressed="true">ES</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+    </div>
+  </header>
+
+  <main>
+    <h1 data-t="h1">Mapa de estaciones</h1>
+    <p class="lead" data-t="lead">Las 1150 estaciones de metro de 16 redes que Rutivo trae ya instaladas y, si lo activas, las paradas de bus, tranvía y tren de OpenStreetMap en la zona que mires.</p>
+
+    <div class="ctl" id="ctl" hidden>
+      <div class="chips" id="chips" role="group" aria-label="Redes"></div>
+      <div class="row2">
+        <div class="search">
+          <input id="q" type="search" autocomplete="off" placeholder="Buscar estación" data-p="search" aria-label="Buscar estación">
+          <ul class="res" id="res" hidden></ul>
+        </div>
+        <label class="live"><input type="checkbox" id="lv"><span data-t="live">Paradas en directo (bus, tranvía y tren)</span></label>
+      </div>
+      <p id="st" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="mapbox" role="region" aria-label="Mapa" id="box">
+      <div class="gate" id="gate">
+        <p data-t="gate">Para ver el mapa, tu navegador se conectará a OpenFreeMap (mapa base) y recibirá tu dirección IP. Si activas las paradas en directo, también consultará Overpass API (OpenStreetMap). Rutivo no guarda nada.</p>
+        <button type="button" class="btn" id="load" data-t="load">Cargar el mapa</button>
+        <noscript><p>Necesitas activar JavaScript para ver el mapa.</p></noscript>
+      </div>
+      <div id="map" hidden></div>
+    </div>
+
+    <ul class="leg" aria-label="Leyenda">
+      <li><i style="background:#fff"></i><span data-t="l_metro">Metro (incluido en la app)</span></li>
+      <li><i style="border-color:#e8a000;background:#e8a000"></i><span data-t="l_bus">Parada de bus</span></li>
+      <li><i style="border-color:#d6307f;background:#d6307f"></i><span data-t="l_tram">Parada de tranvía</span></li>
+      <li><i style="border-color:#17996b;background:#17996b"></i><span data-t="l_train">Estación o apeadero de tren</span></li>
+    </ul>
+    <p class="note" data-t="note">Las estaciones de metro vienen de Wikidata (CC0). Las paradas en directo se consultan a OpenStreetMap solo cuando acercas el mapa, y pueden estar incompletas: el mapa y la app no sustituyen a la información oficial de cada operador.</p>
+  </main>
+
+  <footer>
+    <p><a href="/privacidad.html" data-t="priv" data-href-es="/privacidad.html" data-href-en="/privacy.html">Política de privacidad</a> · © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a> · <a href="https://openfreemap.org" rel="noopener">OpenFreeMap</a> · Wikidata (CC0)</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var T = {
+    es:{home:'Inicio',h1:'Mapa de estaciones',lead:'Las 1150 estaciones de metro de 16 redes que Rutivo trae ya instaladas y, si lo activas, las paradas de bus, tranvía y tren de OpenStreetMap en la zona que mires.',
+      gate:'Para ver el mapa, tu navegador se conectará a OpenFreeMap (mapa base) y recibirá tu dirección IP. Si activas las paradas en directo, también consultará Overpass API (OpenStreetMap). Rutivo no guarda nada.',
+      load:'Cargar el mapa',search:'Buscar estación',live:'Paradas en directo (bus, tranvía y tren)',
+      hint:'Acerca el mapa (zoom 14 o más) para ver las paradas en directo.',busy:'Cargando paradas…',n:' paradas en esta zona',err:'No se pudieron cargar las paradas. Inténtalo de nuevo en unos segundos.',
+      lines:'Líneas',bus:'Parada de bus',tram:'Parada de tranvía',train:'Estación o apeadero de tren',stations:' estaciones',
+      l_metro:'Metro (incluido en la app)',l_bus:'Parada de bus',l_tram:'Parada de tranvía',l_train:'Estación o apeadero de tren',
+      note:'Las estaciones de metro vienen de Wikidata (CC0). Las paradas en directo se consultan a OpenStreetMap solo cuando acercas el mapa, y pueden estar incompletas: el mapa y la app no sustituyen a la información oficial de cada operador.',priv:'Política de privacidad',noname:'Sin nombre'},
+    en:{home:'Home',h1:'Station map',lead:'The 1,150 metro stations of 16 networks that Rutivo ships with and, if you turn it on, the bus, tram and train stops from OpenStreetMap in the area you’re viewing.',
+      gate:'To show the map, your browser will connect to OpenFreeMap (base map) and send it your IP address. If you turn on live stops, it will also query Overpass API (OpenStreetMap). Rutivo stores nothing.',
+      load:'Load the map',search:'Search a station',live:'Live stops (bus, tram and train)',
+      hint:'Zoom in (zoom 14 or more) to see live stops.',busy:'Loading stops…',n:' stops in this area',err:'Stops could not be loaded. Please try again in a few seconds.',
+      lines:'Lines',bus:'Bus stop',tram:'Tram stop',train:'Train station or halt',stations:' stations',
+      l_metro:'Metro (included in the app)',l_bus:'Bus stop',l_tram:'Tram stop',l_train:'Train station or halt',
+      note:'Metro stations come from Wikidata (CC0). Live stops are queried from OpenStreetMap only when you zoom in, and may be incomplete: the map and the app do not replace each operator’s official information.',priv:'Privacy policy',noname:'Unnamed'}
+  };
+  var NETS = [['madrid','Madrid'],['buenosaires','Buenos Aires'],['saopaulo','São Paulo'],['rio','Rio de Janeiro'],['santiago','Santiago'],['lima','Lima'],['medellin','Medellín'],['caracas','Caracas'],['quito','Quito'],['brasilia','Brasília'],['belohorizonte','Belo Horizonte'],['salvador','Salvador'],['recife','Recife'],['fortaleza','Fortaleza'],['valparaiso','Valparaíso'],['concepcion','Concepción']];
+  var L = 'es', map = null, data = null, bounds = {}, timer = null, ctrl = null, popup = null;
+  var $ = function(id){ return document.getElementById(id); };
+  var OVP = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+
+  function setLang(l, save){
+    L = l; document.documentElement.lang = l;
+    document.querySelectorAll('[data-t]').forEach(function(e){ e.textContent = T[l][e.getAttribute('data-t')]; if (e.hasAttribute('data-href-es')) e.setAttribute('href', e.getAttribute('data-href-' + l)); });
+    document.querySelectorAll('[data-p]').forEach(function(e){ e.placeholder = T[l][e.getAttribute('data-p')]; e.setAttribute('aria-label', T[l][e.getAttribute('data-p')]); });
+    document.querySelectorAll('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-l') === l ? 'true' : 'false'); });
+    document.title = l === 'en' ? 'Metro station and stop map | Rutivo' : 'Mapa de estaciones de metro y paradas | Rutivo';
+    if (map) status();
+    if (save) { try { localStorage.setItem('rutivo.lang', l); } catch (e) {} }
+  }
+  document.querySelectorAll('.lang button').forEach(function(b){ b.addEventListener('click', function(){ setLang(b.getAttribute('data-l'), true); }); });
+  var q = (location.search.match(/[?&]lang=(es|en)/) || [])[1], st0 = null;
+  try { st0 = localStorage.getItem('rutivo.lang'); } catch (e) {}
+  setLang(q || st0 || 'es', false);
+
+  function status(msg){
+    var el = $('st');
+    if (msg) { el.textContent = msg; return; }
+    el.textContent = $('lv').checked && map && map.getZoom() < 14 ? T[L].hint : '';
+  }
+  function norm(s){ return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+  function el(tag, txt, css){ var e = document.createElement(tag); if (txt) e.textContent = txt; if (css) e.style.cssText = css; return e; }
+  function openPopup(lngLat, title, line){
+    if (popup) popup.remove();
+    var d = el('div'); d.appendChild(el('strong', title)); if (line) { d.appendChild(el('br')); d.appendChild(document.createTextNode(line)); }
+    popup = new maplibregl.Popup({offset: 10}).setLngLat(lngLat).setDOMContent(d).addTo(map);
+  }
+
+  function loadScript(src){ return new Promise(function(ok, ko){ var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); }); }
+
+  $('load').addEventListener('click', function(){
+    var b = $('load'); b.disabled = true; b.textContent = '…';
+    Promise.all([loadScript('/vendor/maplibre-gl.js'), fetch('/stations.json').then(function(r){ return r.json(); })]).then(function(r){
+      data = r[1]; start();
+    }).catch(function(){ b.disabled = false; b.textContent = T[L].load; status(T[L].err); $('ctl').hidden = false; });
+  });
+
+  function start(){
+    maplibregl.setWorkerUrl('/vendor/maplibre-gl-worker.mjs');
+    var feats = [], total = 0;
+    NETS.forEach(function(n){
+      var a = data[n[0]] || []; var b = [180, 90, -180, -90];
+      a.forEach(function(s){
+        feats.push({type: 'Feature', geometry: {type: 'Point', coordinates: [s[2], s[1]]}, properties: {n: s[0], l: s[3], net: n[1]}});
+        b = [Math.min(b[0], s[2]), Math.min(b[1], s[1]), Math.max(b[2], s[2]), Math.max(b[3], s[1])];
+      });
+      bounds[n[0]] = b; total += a.length;
+    });
+    $('gate').hidden = true; $('map').hidden = false; $('ctl').hidden = false;
+    map = new maplibregl.Map({container: 'map', style: 'https://tiles.openfreemap.org/styles/positron', bounds: bounds.madrid, fitBoundsOptions: {padding: 30}, attributionControl: {compact: true}});
+    map.addControl(new maplibregl.NavigationControl({showCompass: false}), 'top-right');
+    map.on('load', function(){
+      map.addSource('st', {type: 'geojson', data: {type: 'FeatureCollection', features: feats}, cluster: true, clusterMaxZoom: 11, clusterRadius: 38});
+      map.addLayer({id: 'cl', type: 'circle', source: 'st', filter: ['has', 'point_count'], paint: {'circle-color': '#0b1220', 'circle-radius': ['step', ['get', 'point_count'], 15, 25, 19, 100, 24], 'circle-stroke-color': '#fff', 'circle-stroke-width': 2}});
+      map.addLayer({id: 'cl-n', type: 'symbol', source: 'st', filter: ['has', 'point_count'], layout: {'text-field': ['get', 'point_count_abbreviated'], 'text-font': ['Noto Sans Bold'], 'text-size': 12, 'text-allow-overlap': true}, paint: {'text-color': '#fff'}});
+      map.addLayer({id: 'pt', type: 'circle', source: 'st', filter: ['!', ['has', 'point_count']], paint: {'circle-color': '#fff', 'circle-radius': 6, 'circle-stroke-color': '#0b1220', 'circle-stroke-width': 3}});
+      map.addLayer({id: 'pt-l', type: 'symbol', source: 'st', minzoom: 12.5, filter: ['!', ['has', 'point_count']], layout: {'text-field': ['get', 'n'], 'text-font': ['Noto Sans Regular'], 'text-size': 12, 'text-anchor': 'top', 'text-offset': [0, 0.9], 'text-optional': true}, paint: {'text-color': '#0b1220', 'text-halo-color': '#fff', 'text-halo-width': 1.6}});
+      map.addSource('lv', {type: 'geojson', data: {type: 'FeatureCollection', features: []}});
+      map.addLayer({id: 'lv-c', type: 'circle', source: 'lv', minzoom: 13, paint: {'circle-color': ['match', ['get', 'k'], 'bus', '#e8a000', 'tram', '#d6307f', '#17996b'], 'circle-radius': ['interpolate', ['linear'], ['zoom'], 13, 4, 17, 8], 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.5}});
+      map.on('click', 'cl', function(e){
+        var f = e.features[0];
+        map.getSource('st').getClusterExpansionZoom(f.properties.cluster_id).then(function(z){ map.easeTo({center: f.geometry.coordinates, zoom: z + .5}); });
+      });
+      map.on('click', 'pt', function(e){
+        var p = e.features[0].properties; openPopup(e.features[0].geometry.coordinates, p.n, p.net + (p.l ? ' · ' + T[L].lines + ': ' + p.l.replace(/,/g, ', ') : ''));
+      });
+      map.on('click', 'lv-c', function(e){
+        var p = e.features[0].properties; openPopup(e.features[0].geometry.coordinates, p.n || T[L].noname, T[L][p.k]);
+      });
+      ['cl', 'pt', 'lv-c'].forEach(function(id){
+        map.on('mouseenter', id, function(){ map.getCanvas().style.cursor = 'pointer'; });
+        map.on('mouseleave', id, function(){ map.getCanvas().style.cursor = ''; });
+      });
+      map.on('moveend', function(){ clearTimeout(timer); timer = setTimeout(live, 600); });
+    });
+    var chips = $('chips');
+    NETS.forEach(function(n){
+      var c = el('button', n[1] + ' (' + data[n[0]].length + ')'); c.type = 'button';
+      c.addEventListener('click', function(){ map.fitBounds(bounds[n[0]], {padding: 40, maxZoom: 13, duration: 900}); });
+      chips.appendChild(c);
+    });
+    var all = []; NETS.forEach(function(n){ data[n[0]].forEach(function(s){ all.push({k: norm(s[0]), n: s[0], net: n[1], lat: s[1], lon: s[2], l: s[3]}); }); });
+    var inp = $('q'), res = $('res');
+    inp.addEventListener('input', function(){
+      var v = norm(inp.value.trim()); res.textContent = '';
+      if (v.length < 2) { res.hidden = true; return; }
+      var m = all.filter(function(s){ return s.k.indexOf(v) !== -1; }).slice(0, 8);
+      m.forEach(function(s){
+        var li = el('li'), b = el('button', s.n + ' '); b.type = 'button'; b.appendChild(el('small', s.net));
+        b.addEventListener('click', function(){ res.hidden = true; inp.value = s.n; map.flyTo({center: [s.lon, s.lat], zoom: 15}); openPopup([s.lon, s.lat], s.n, s.net + (s.l ? ' · ' + T[L].lines + ': ' + s.l.replace(/,/g, ', ') : '')); });
+        li.appendChild(b); res.appendChild(li);
+      });
+      res.hidden = !m.length;
+    });
+    $('lv').addEventListener('change', function(){ if (!$('lv').checked) { map.getSource('lv').setData({type: 'FeatureCollection', features: []}); } status(); live(); });
+    status();
+  }
+
+  function kind(t){
+    if (t.highway === 'bus_stop') return 'bus';
+    if (t.railway === 'tram_stop') return 'tram';
+    return 'train';
+  }
+  function live(){
+    if (!map || !$('lv').checked) return;
+    if (map.getZoom() < 14) { status(); return; }
+    var b = map.getBounds(), bb = [b.getSouth(), b.getWest(), b.getNorth(), b.getEast()].map(function(x){ return x.toFixed(5); }).join(',');
+    var qy = '[out:json][timeout:20];(node["highway"="bus_stop"](' + bb + ');node["railway"="tram_stop"](' + bb + ');node["railway"~"^(station|halt)$"]["station"!="subway"](' + bb + '););out body 1500;';
+    if (ctrl) ctrl.abort(); ctrl = new AbortController(); var sig = ctrl.signal;
+    status(T[L].busy);
+    (function go(i){
+      fetch(OVP[i], {method: 'POST', body: 'data=' + encodeURIComponent(qy), headers: {'Content-Type': 'application/x-www-form-urlencoded'}, signal: sig})
+        .then(function(r){ if (!r.ok) throw new Error('http'); return r.json(); })
+        .then(function(j){
+          var f = (j.elements || []).filter(function(e){ return e.type === 'node'; }).map(function(e){
+            var t = e.tags || {}; return {type: 'Feature', geometry: {type: 'Point', coordinates: [e.lon, e.lat]}, properties: {n: t.name || '', k: kind(t)}};
+          });
+          map.getSource('lv').setData({type: 'FeatureCollection', features: f});
+          status(f.length + T[L].n);
+        })
+        .catch(function(e){ if (e && e.name === 'AbortError') return; if (i + 1 < OVP.length) go(i + 1); else status(T[L].err); });
+    })(0);
+  }
+})();
+</script>
+</body>
+</html>
