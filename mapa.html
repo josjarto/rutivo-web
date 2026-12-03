@@ -16,6 +16,7 @@
 <style>
 :root{--paper:#f2f5f7;--ink:#0b1220;--muted:#46566a;--rule:#c9d3dc;--cyan:#0aa5c8;--font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--font);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:6px}
@@ -114,14 +115,14 @@ footer a{color:var(--ink);font-weight:600}
     es:{home:'Inicio',h1:'Mapa de estaciones',lead:'Las 1150 estaciones de metro de 16 redes que Rutivo trae ya instaladas y, si lo activas, las paradas de bus, tranvía y tren de OpenStreetMap en la zona que mires.',
       gate:'Para ver el mapa, tu navegador se conectará a OpenFreeMap (mapa base) y recibirá tu dirección IP. Si activas las paradas en directo, también consultará Overpass API (OpenStreetMap). Rutivo no guarda nada.',
       load:'Cargar el mapa',search:'Buscar estación',live:'Paradas en directo (bus, tranvía y tren)',
-      hint:'Acerca el mapa (zoom 14 o más) para ver las paradas en directo.',busy:'Cargando paradas…',n:' paradas en esta zona',err:'No se pudieron cargar las paradas. Inténtalo de nuevo en unos segundos.',
+      hint:'Acerca el mapa (zoom 14 o más) para ver las paradas en directo.',files:'No se pudieron cargar los archivos del mapa. Recarga la página e inténtalo de nuevo.',mapErr:'No se pudo cargar el mapa base. Comprueba tu conexión o prueba con otro navegador.',busy:'Cargando paradas…',n:' paradas en esta zona',err:'No se pudieron cargar las paradas. Inténtalo de nuevo en unos segundos.',
       lines:'Líneas',bus:'Parada de bus',tram:'Parada de tranvía',train:'Estación o apeadero de tren',stations:' estaciones',
       l_metro:'Metro (incluido en la app)',l_bus:'Parada de bus',l_tram:'Parada de tranvía',l_train:'Estación o apeadero de tren',
       note:'Las estaciones de metro vienen de Wikidata (CC0). Las paradas en directo se consultan a OpenStreetMap solo cuando acercas el mapa, y pueden estar incompletas: el mapa y la app no sustituyen a la información oficial de cada operador.',priv:'Política de privacidad',noname:'Sin nombre'},
     en:{home:'Home',h1:'Station map',lead:'The 1,150 metro stations of 16 networks that Rutivo ships with and, if you turn it on, the bus, tram and train stops from OpenStreetMap in the area you’re viewing.',
       gate:'To show the map, your browser will connect to OpenFreeMap (base map) and send it your IP address. If you turn on live stops, it will also query Overpass API (OpenStreetMap). Rutivo stores nothing.',
       load:'Load the map',search:'Search a station',live:'Live stops (bus, tram and train)',
-      hint:'Zoom in (zoom 14 or more) to see live stops.',busy:'Loading stops…',n:' stops in this area',err:'Stops could not be loaded. Please try again in a few seconds.',
+      hint:'Zoom in (zoom 14 or more) to see live stops.',files:'The map files could not be loaded. Reload the page and try again.',mapErr:'The base map could not be loaded. Check your connection or try another browser.',busy:'Loading stops…',n:' stops in this area',err:'Stops could not be loaded. Please try again in a few seconds.',
       lines:'Lines',bus:'Bus stop',tram:'Tram stop',train:'Train station or halt',stations:' stations',
       l_metro:'Metro (included in the app)',l_bus:'Bus stop',l_tram:'Tram stop',l_train:'Train station or halt',
       note:'Metro stations come from Wikidata (CC0). Live stops are queried from OpenStreetMap only when you zoom in, and may be incomplete: the map and the app do not replace each operator’s official information.',priv:'Privacy policy',noname:'Unnamed'}
@@ -164,7 +165,7 @@ footer a{color:var(--ink);font-weight:600}
     var b = $('load'); b.disabled = true; b.textContent = '…';
     Promise.all([loadScript('/vendor/maplibre-gl.js'), fetch('/stations.json').then(function(r){ return r.json(); })]).then(function(r){
       data = r[1]; start();
-    }).catch(function(){ b.disabled = false; b.textContent = T[L].load; status(T[L].err); $('ctl').hidden = false; });
+    }).catch(function(){ b.disabled = false; b.textContent = T[L].load; $('st').textContent = T[L].files; $('ctl').hidden = false; });
   });
 
   function start(){
@@ -179,9 +180,16 @@ footer a{color:var(--ink);font-weight:600}
       bounds[n[0]] = b; total += a.length;
     });
     $('gate').hidden = true; $('map').hidden = false; $('ctl').hidden = false;
-    map = new maplibregl.Map({container: 'map', style: 'https://tiles.openfreemap.org/styles/positron', bounds: bounds.madrid, fitBoundsOptions: {padding: 30}, attributionControl: {compact: true}});
+    try {
+      map = new maplibregl.Map({container: 'map', style: 'https://tiles.openfreemap.org/styles/positron', bounds: bounds.madrid, fitBoundsOptions: {padding: 30}, attributionControl: {compact: true}});
+    } catch (e) {
+      $('gate').hidden = false; $('map').hidden = true; $('load').disabled = false; $('load').textContent = T[L].load; $('st').textContent = T[L].mapErr; map = null; return;
+    }
+    var ready = false;
+    map.on('error', function(){ if (!ready) $('st').textContent = T[L].mapErr; });
     map.addControl(new maplibregl.NavigationControl({showCompass: false}), 'top-right');
     map.on('load', function(){
+      ready = true; $('st').textContent = '';
       map.addSource('st', {type: 'geojson', data: {type: 'FeatureCollection', features: feats}, cluster: true, clusterMaxZoom: 11, clusterRadius: 38});
       map.addLayer({id: 'cl', type: 'circle', source: 'st', filter: ['has', 'point_count'], paint: {'circle-color': '#0b1220', 'circle-radius': ['step', ['get', 'point_count'], 15, 25, 19, 100, 24], 'circle-stroke-color': '#fff', 'circle-stroke-width': 2}});
       map.addLayer({id: 'cl-n', type: 'symbol', source: 'st', filter: ['has', 'point_count'], layout: {'text-field': ['get', 'point_count_abbreviated'], 'text-font': ['Noto Sans Bold'], 'text-size': 12, 'text-allow-overlap': true}, paint: {'text-color': '#fff'}});
