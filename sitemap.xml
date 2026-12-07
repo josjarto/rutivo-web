@@ -1,19 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://rutivo.eu/</loc>
-    <lastmod>2026-12-03</lastmod>
-  </url>
-  <url>
-    <loc>https://rutivo.eu/privacidad.html</loc>
-    <lastmod>2026-12-01</lastmod>
-  </url>
-  <url>
-    <loc>https://rutivo.eu/privacy.html</loc>
-    <lastmod>2026-12-01</lastmod>
-  </url>
-  <url>
-    <loc>https://rutivo.eu/mapa.html</loc>
-    <lastmod>2026-12-02</lastmod>
-  </url>
+  <url><loc>https://rutivo.eu/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://rutivo.eu/en/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://rutivo.eu/pt/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://rutivo.eu/fr/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://rutivo.eu/it/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://rutivo.eu/de/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://rutivo.eu/nl/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://rutivo.eu/pl/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://rutivo.eu/tr/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://rutivo.eu/ja/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://rutivo.eu/zh/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://rutivo.eu/ko/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://rutivo.eu/ru/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://rutivo.eu/id/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://rutivo.eu/hi/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://rutivo.eu/mapa.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://rutivo.eu/privacidad.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://rutivo.eu/privacy.html</loc><lastmod>2026-12-06</lastmod></url>
 </urlset>
