@@ -470,12 +470,12 @@ h1,h2.t{text-wrap:balance}
   }
   var stats = document.querySelectorAll('.stats b');
   if (stats.length) {
-    stats.forEach(function(b){ b.setAttribute('data-n', b.textContent); });
+    stats.forEach(function(b){ b.setAttribute('data-n', b.textContent.replace(/[^0-9]/g, '')); });
     if (!reduce && 'IntersectionObserver' in window) {
       var cio = new IntersectionObserver(function(es){ es.forEach(function(e){
         if (!e.isIntersecting) return; cio.unobserve(e.target);
         var el = e.target, to = parseInt(el.getAttribute('data-n'), 10), t0 = performance.now();
-        (function tick(t){ var k = Math.min(1, (t - t0) / 1400); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); })(t0);
+        (function tick(t){ var k = Math.min(1, (t - t0) / 1400); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))).toLocaleString(document.documentElement.lang || 'es'); if (k < 1) requestAnimationFrame(tick); })(t0);
       }); }, {threshold: .5});
       stats.forEach(function(b){ b.textContent = '0'; cio.observe(b); });
     }
