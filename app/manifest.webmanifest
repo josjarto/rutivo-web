@@ -1,0 +1,16 @@
+{
+  "name": "Rutivo · Transporte público en directo",
+  "short_name": "Rutivo",
+  "description": "Mapa en vivo, rutas y navegación con datos abiertos de transporte público. Sin publicidad ni cuentas obligatorias.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
+  "lang": "es",
+  "categories": ["navigation", "travel", "utilities"],
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

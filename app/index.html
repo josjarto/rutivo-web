@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: http://127.0.0.1:* http://localhost:*; worker-src 'self' blob:; child-src 'self' blob:; media-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none';" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#090d16" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="description" content="Rutivo · Transporte público en directo. Mapa, rutas y navegación con datos abiertos. Sin anuncios, sin cuentas obligatorias." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Rutivo · Transporte público en directo</title>
+  <!-- Arranque rápido: el navegador abre conexión con teselas y APIs antes de pedirlas -->
+  <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin />
+  <link rel="preconnect" href="https://api.transitous.org" crossorigin />
+  <link rel="dns-prefetch" href="https://api.airplanes.live" />
+  <link rel="dns-prefetch" href="https://api.adsb.lol" />
+  <link rel="dns-prefetch" href="https://opendata.adsb.fi" />
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=155" />
+  <link rel="manifest" href="manifest.webmanifest?v=155" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <style>
+    /* Primer pintado sin esperar al CSS completo */
+    html,body{margin:0;background:#090d16;color:#e2e8f0;font-family:Inter,system-ui,-apple-system,sans-serif}
+    #splash{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#090d16;transition:opacity .32s ease}
+    #splash .splash-title{font-size:30px;font-weight:750;letter-spacing:-1px;margin:0}
+    #splash .splash-sub{font-size:13px;color:#94a3b8;margin:0}
+    #splash.gone{opacity:0;pointer-events:none}
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div class="ambient" aria-hidden="true">
+      <span class="orb orb-a"></span>
+      <span class="orb orb-b"></span>
+    </div>
+
+    <div id="map" role="application" aria-label="Mapa de transporte público"></div>
+    <div class="map-shade" aria-hidden="true"></div>
+
+    <header id="topbar" class="topbar glass"></header>
+
+    <div id="map-actions">
+      <button class="icon-btn" data-act="locate" id="btn-locate" aria-label="Centrar en mi ubicación">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>
+      </button>
+      <button class="icon-btn" data-act="toggle-3d" id="btn-3d" aria-label="Vista 3D">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>
+      </button>
+      <button class="icon-btn" data-act="reset-bearing" id="btn-compass" style="display:none" aria-label="Orientar norte">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3 5 20l7-4 7 4-7-17Z"/></svg>
+      </button>
+    </div>
+
+    <section id="sheet" class="sheet glass" aria-live="polite" aria-label="Panel de información">
+      <div class="sheet-handle" id="sheet-handle" role="button" tabindex="0" aria-label="Expandir panel"><span></span></div>
+      <div class="sheet-content" id="sheet-content"></div>
+    </section>
+
+    <div id="screens">
+      <section class="screen" id="screen-search" aria-label="Buscar"></section>
+      <section class="screen" id="screen-routes" aria-label="Rutas"></section>
+      <section class="screen" id="screen-saved" aria-label="Guardados"></section>
+      <section class="screen" id="screen-profile" aria-label="Perfil"></section>
+    </div>
+
+    <nav class="dock" id="dock" aria-label="Navegación principal"></nav>
+
+    <div id="nav-hud" aria-live="assertive"></div>
+    <div id="car-mode" aria-label="Modo coche"></div>
+    <div id="toasts" aria-live="polite"></div>
+    <div id="modal-layer"></div>
+
+    <div id="lang-gate" role="dialog" aria-modal="true" aria-label="Language">
+      <div class="lang-gate-inner">
+        <div class="lang-gate-head">
+          <h1 class="splash-title">Rutivo</h1>
+          <p class="splash-sub">Idioma · Choose your language</p>
+        </div>
+        <div class="field lang-gate-search"><input id="lang-filter" type="search" placeholder="Buscar idioma · Search language" oninput="__tlFilterLangs(this.value)" autocomplete="off" /></div>
+        <div class="lang-grid"><button type="button" class="lang-option" data-lang="es" onclick="__tlPickLang('es')"><span class="lang-flag">ES</span><span class="lang-name">Español</span></button><button type="button" class="lang-option" data-lang="en" onclick="__tlPickLang('en')"><span class="lang-flag">EN</span><span class="lang-name">English</span></button><button type="button" class="lang-option" data-lang="pt" onclick="__tlPickLang('pt')"><span class="lang-flag">PT</span><span class="lang-name">Português</span></button><button type="button" class="lang-option" data-lang="fr" onclick="__tlPickLang('fr')"><span class="lang-flag">FR</span><span class="lang-name">Français</span></button><button type="button" class="lang-option" data-lang="de" onclick="__tlPickLang('de')"><span class="lang-flag">DE</span><span class="lang-name">Deutsch</span></button><button type="button" class="lang-option" data-lang="it" onclick="__tlPickLang('it')"><span class="lang-flag">IT</span><span class="lang-name">Italiano</span></button><button type="button" class="lang-option" data-lang="ca" onclick="__tlPickLang('ca')"><span class="lang-flag">CA</span><span class="lang-name">Català</span></button><button type="button" class="lang-option" data-lang="gl" onclick="__tlPickLang('gl')"><span class="lang-flag">GL</span><span class="lang-name">Galego</span></button><button type="button" class="lang-option" data-lang="ru" onclick="__tlPickLang('ru')"><span class="lang-flag">RU</span><span class="lang-name">Русский</span></button><button type="button" class="lang-option" data-lang="zh" onclick="__tlPickLang('zh')"><span class="lang-flag">ZH</span><span class="lang-name">中文</span></button><button type="button" class="lang-option" data-lang="ja" onclick="__tlPickLang('ja')"><span class="lang-flag">JA</span><span class="lang-name">日本語</span></button><button type="button" class="lang-option" data-lang="tr" onclick="__tlPickLang('tr')"><span class="lang-flag">TR</span><span class="lang-name">Türkçe</span></button><button type="button" class="lang-option" data-lang="pl" onclick="__tlPickLang('pl')"><span class="lang-flag">PL</span><span class="lang-name">Polski</span></button><button type="button" class="lang-option" data-lang="nl" onclick="__tlPickLang('nl')"><span class="lang-flag">NL</span><span class="lang-name">Nederlands</span></button><button type="button" class="lang-option" data-lang="sv" onclick="__tlPickLang('sv')"><span class="lang-flag">SV</span><span class="lang-name">Svenska</span></button><button type="button" class="lang-option" data-lang="no" onclick="__tlPickLang('no')"><span class="lang-flag">NO</span><span class="lang-name">Norsk</span></button><button type="button" class="lang-option" data-lang="da" onclick="__tlPickLang('da')"><span class="lang-flag">DA</span><span class="lang-name">Dansk</span></button><button type="button" class="lang-option" data-lang="fi" onclick="__tlPickLang('fi')"><span class="lang-flag">FI</span><span class="lang-name">Suomi</span></button><button type="button" class="lang-option" data-lang="el" onclick="__tlPickLang('el')"><span class="lang-flag">EL</span><span class="lang-name">Ελληνικά</span></button><button type="button" class="lang-option" data-lang="cs" onclick="__tlPickLang('cs')"><span class="lang-flag">CS</span><span class="lang-name">Čeština</span></button><button type="button" class="lang-option" data-lang="hu" onclick="__tlPickLang('hu')"><span class="lang-flag">HU</span><span class="lang-name">Magyar</span></button><button type="button" class="lang-option" data-lang="ro" onclick="__tlPickLang('ro')"><span class="lang-flag">RO</span><span class="lang-name">Română</span></button><button type="button" class="lang-option" data-lang="uk" onclick="__tlPickLang('uk')"><span class="lang-flag">UK</span><span class="lang-name">Українська</span></button><button type="button" class="lang-option" data-lang="ar" onclick="__tlPickLang('ar')"><span class="lang-flag">AR</span><span class="lang-name">العربية</span></button><button type="button" class="lang-option" data-lang="he" onclick="__tlPickLang('he')"><span class="lang-flag">HE</span><span class="lang-name">עברית</span></button><button type="button" class="lang-option" data-lang="hi" onclick="__tlPickLang('hi')"><span class="lang-flag">HI</span><span class="lang-name">हिन्दी</span></button><button type="button" class="lang-option" data-lang="ko" onclick="__tlPickLang('ko')"><span class="lang-flag">KO</span><span class="lang-name">한국어</span></button><button type="button" class="lang-option" data-lang="th" onclick="__tlPickLang('th')"><span class="lang-flag">TH</span><span class="lang-name">ไทย</span></button><button type="button" class="lang-option" data-lang="vi" onclick="__tlPickLang('vi')"><span class="lang-flag">VI</span><span class="lang-name">Tiếng Việt</span></button><button type="button" class="lang-option" data-lang="id" onclick="__tlPickLang('id')"><span class="lang-flag">ID</span><span class="lang-name">Bahasa Indonesia</span></button><button type="button" class="lang-option" data-lang="ms" onclick="__tlPickLang('ms')"><span class="lang-flag">MS</span><span class="lang-name">Bahasa Melayu</span></button><button type="button" class="lang-option" data-lang="tl" onclick="__tlPickLang('tl')"><span class="lang-flag">TL</span><span class="lang-name">Tagalog</span></button><button type="button" class="lang-option" data-lang="fa" onclick="__tlPickLang('fa')"><span class="lang-flag">FA</span><span class="lang-name">فارسی</span></button><button type="button" class="lang-option" data-lang="ur" onclick="__tlPickLang('ur')"><span class="lang-flag">UR</span><span class="lang-name">اردو</span></button><button type="button" class="lang-option" data-lang="bn" onclick="__tlPickLang('bn')"><span class="lang-flag">BN</span><span class="lang-name">বাংলা</span></button><button type="button" class="lang-option" data-lang="sw" onclick="__tlPickLang('sw')"><span class="lang-flag">SW</span><span class="lang-name">Kiswahili</span></button><button type="button" class="lang-option" data-lang="hr" onclick="__tlPickLang('hr')"><span class="lang-flag">HR</span><span class="lang-name">Hrvatski</span></button><button type="button" class="lang-option" data-lang="sk" onclick="__tlPickLang('sk')"><span class="lang-flag">SK</span><span class="lang-name">Slovenčina</span></button><button type="button" class="lang-option" data-lang="lt" onclick="__tlPickLang('lt')"><span class="lang-flag">LT</span><span class="lang-name">Lietuvių</span></button><button type="button" class="lang-option" data-lang="lv" onclick="__tlPickLang('lv')"><span class="lang-flag">LV</span><span class="lang-name">Latviešu</span></button><button type="button" class="lang-option" data-lang="et" onclick="__tlPickLang('et')"><span class="lang-flag">ET</span><span class="lang-name">Eesti</span></button><button type="button" class="lang-option" data-lang="bg" onclick="__tlPickLang('bg')"><span class="lang-flag">BG</span><span class="lang-name">Български</span></button><button type="button" class="lang-option" data-lang="sr" onclick="__tlPickLang('sr')"><span class="lang-flag">SR</span><span class="lang-name">Српски</span></button><button type="button" class="lang-option" data-lang="is" onclick="__tlPickLang('is')"><span class="lang-flag">IS</span><span class="lang-name">Íslenska</span></button><button type="button" class="lang-option" data-lang="eu" onclick="__tlPickLang('eu')"><span class="lang-flag">EU</span><span class="lang-name">Euskara</span></button><button type="button" class="lang-option" data-lang="ka" onclick="__tlPickLang('ka')"><span class="lang-flag">KA</span><span class="lang-name">ქართული</span></button><button type="button" class="lang-option" data-lang="kk" onclick="__tlPickLang('kk')"><span class="lang-flag">KK</span><span class="lang-name">Қазақша</span></button><button type="button" class="lang-option" data-lang="am" onclick="__tlPickLang('am')"><span class="lang-flag">AM</span><span class="lang-name">አማርኛ</span></button><button type="button" class="lang-option" data-lang="sq" onclick="__tlPickLang('sq')"><span class="lang-flag">SQ</span><span class="lang-name">Shqip</span></button><button type="button" class="lang-option" data-lang="sl" onclick="__tlPickLang('sl')"><span class="lang-flag">SL</span><span class="lang-name">Slovenščina</span></button><button type="button" class="lang-option" data-lang="hy" onclick="__tlPickLang('hy')"><span class="lang-flag">HY</span><span class="lang-name">Հայերեն</span></button><button type="button" class="lang-option" data-lang="az" onclick="__tlPickLang('az')"><span class="lang-flag">AZ</span><span class="lang-name">Azərbaycan</span></button><button type="button" class="lang-option" data-lang="mn" onclick="__tlPickLang('mn')"><span class="lang-flag">MN</span><span class="lang-name">Монгол</span></button></div>
+        <div class="lang-gate-foot">
+          <button type="button" class="btn primary block" onclick="__tlPickLang('')">Continuar · Continue</button>
+        </div>
+      </div>
+    </div>
+    <script>
+      // Puerta de idioma desde el primer pintado: se muestra antes de que
+      // cargue la app si aún no se eligió idioma en esta versión.
+      window.__TL_APP_VERSION = "1.9.33";
+      function __tlGateNeeded() {
+        try {
+          var st = JSON.parse(localStorage.getItem("tl.state.v2") || "{}");
+          return !(st.langChosen === true && st.appVersion === window.__TL_APP_VERSION);
+        } catch (_) { return true; }
+      }
+      function __tlPickLang(code) {
+        try {
+          var st = JSON.parse(localStorage.getItem("tl.state.v2") || "{}");
+          if (code) st.lang = code;
+          st.langChosen = true;
+          st.appVersion = window.__TL_APP_VERSION;
+          localStorage.setItem("tl.state.v2", JSON.stringify(st));
+          window.__TL_LANG_PICKED = code || st.lang || "es";
+        } catch (_) {}
+        var g = document.getElementById("lang-gate");
+        if (g) { g.classList.remove("on"); g.style.display = "none"; }
+        if (window.__TL_ON_LANG_PICKED) window.__TL_ON_LANG_PICKED(window.__TL_LANG_PICKED);
+      }
+      function __tlFilterLangs(q) {
+        q = String(q || "").toLowerCase();
+        var opts = document.querySelectorAll("#lang-gate .lang-option");
+        opts.forEach(function (b) {
+          b.style.display = b.textContent.toLowerCase().indexOf(q) >= 0 ? "" : "none";
+        });
+      }
+      if (__tlGateNeeded()) {
+        var g = document.getElementById("lang-gate");
+        if (g) g.classList.add("on");
+        var sp = document.getElementById("splash");
+        if (sp) sp.classList.add("gone");
+      }
+    </script>
+    <div id="splash">
+      <div class="splash-title">Rutivo</div>
+      <div class="splash-sub">Transporte público en directo</div>
+    </div>
+  </div>
+
+  <script>
+    window.__TL_NATIVE__ = !!(window.Android && window.Android.isNative);
+
+    function __tlShowFatal(title, detail) {
+      try {
+        if (window.Android && window.Android.logError) window.Android.logError(title + ': ' + detail);
+      } catch (_) {}
+      var host = document.getElementById('boot-error');
+      if (!host) {
+        host = document.createElement('div');
+        host.id = 'boot-error';
+        document.body.appendChild(host);
+      }
+      host.setAttribute('style', 'position:fixed;inset:0;z-index:99999;background:#090d16;color:#e2e8f0;'
+        + 'font-family:system-ui,-apple-system,sans-serif;padding:26px;display:flex;flex-direction:column;'
+        + 'justify-content:center;gap:12px;line-height:1.5');
+      host.innerHTML = '<div style="font-size:20px;font-weight:700">Rutivo</div>'
+        + '<div style="font-size:14px;color:#fca5a5">' + String(title).replace(/</g, '&lt;') + '</div>'
+        + '<pre style="white-space:pre-wrap;font-size:11px;color:#94a3b8;max-height:40vh;overflow:auto;'
+        + 'background:rgba(255,255,255,.05);padding:10px;border-radius:12px">'
+        + String(detail || '').replace(/</g, '&lt;') + '</pre>'
+        + '<button onclick="location.reload()" style="height:46px;border-radius:14px;border:0;font-weight:600;'
+        + 'background:linear-gradient(140deg,#67e8f9,#22d3ee);color:#04121b;font-size:15px">Reintentar</button>';
+      var splash = document.getElementById('splash');
+      if (splash) splash.classList.add('gone');
+    }
+
+    window.addEventListener('error', function (e) {
+      try {
+        if (window.Android && window.Android.logError) window.Android.logError(String(e.message || e));
+      } catch (_) {}
+      if (!window.__TL_BOOTED) {
+        __tlShowFatal('Error al iniciar la app', (e.message || '') + '\n' + (e.filename || '') + ':' + (e.lineno || ''));
+      }
+    });
+
+    window.addEventListener('unhandledrejection', function (e) {
+      try {
+        if (window.Android && window.Android.logError) window.Android.logError('promesa: ' + String(e.reason));
+      } catch (_) {}
+    });
+
+    setTimeout(function () {
+      if (!window.__TL_BOOTED) {
+        __tlShowFatal('La app no ha terminado de iniciar',
+          'Puede ser un problema de conexión o de compatibilidad del WebView.\nPulsa Reintentar; si persiste, abre Perfil → Diagnóstico.');
+      }
+    }, 9000);
+  </script>
+  <!-- vendor.js (MapLibre) se descarga en paralelo con app.js: el mapa está
+       listo antes y la app arranca centrada en tu posición. -->
+  <script defer src="vendor.js?v=109"></script>
+  <script defer src="app.js?v=19330"></script>
+</body>
+</html>
