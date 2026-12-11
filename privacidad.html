@@ -3,12 +3,9 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="robots" content="index,follow">
-<link rel="canonical" href="https://rutivo.eu/privacidad.html">
-<link rel="alternate" hreflang="es" href="https://rutivo.eu/privacidad.html">
-<link rel="alternate" hreflang="en" href="https://rutivo.eu/privacy.html">
 <title>Política de privacidad · Rutivo</title>
 <meta name="description" content="Política de privacidad de Rutivo, app de transporte público en vivo: sin cuentas obligatorias, sin publicidad, sin servidores propios." />
+<meta name="robots" content="index,follow" />
 <meta name="theme-color" content="#0b1220" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚌</text></svg>" />
 <style>
@@ -56,26 +53,25 @@
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 4px 22px 18px; }
   @media (max-width: 560px) { main { padding: 26px 16px 56px; } .card { padding: 0 14px 14px; } }
   @media print { body { background: #fff; } .card { border: 0; } a { color: inherit; } }
-  .langlink { float: right; font-weight: 600; font-size: 14px; margin-top: 4px; }
 </style>
 </head>
 <body>
 <main>
   <header class="doc">
-    <a class="langlink" href="privacy.html" hreflang="en" lang="en">English</a>
     <div class="brand"><span class="dot" aria-hidden="true"></span> Rutivo</div>
     <h1>Política de privacidad</h1>
     <p class="meta">
-      <strong>Última actualización:</strong> 5 de diciembre de 2026 ·
-      <strong>Responsable:</strong> josjarto, proyecto Rutivo (código abierto, sin ánimo de lucro) ·
-      <strong>Contacto:</strong> <a href="mailto:privacidad@rutivo.eu">privacidad@rutivo.eu</a>
+      <strong>Última actualización:</strong> 11 de diciembre de 2026 ·
+      <strong>Responsable:</strong> proyecto Rutivo (código abierto, sin ánimo de lucro) ·
+      <strong>Contacto:</strong> <a href="mailto:privacidad@rutivo.eu">privacidad@rutivo.eu</a> ·
+      <a href="privacy.html">English</a>
     </p>
   </header>
 
   <div class="card">
     <div class="lead">
       <p><strong>Resumen.</strong> Rutivo no tiene servidores propios, no crea perfiles publicitarios,
-      no usa analítica y no exige una cuenta. Todo lo que guardas (favoritos, historial, cuenta local,
+      no usa analítica y no exige una cuenta. Todo lo que guardas (favoritos, historial, avisos programados,
       mapas descargados) permanece en tu dispositivo.</p>
     </div>
 
@@ -89,7 +85,7 @@
           <td>Ubicación precisa o aproximada</td>
           <td>Mostrarte en el mapa, calcular rutas y guiarte</td>
           <td>Solo en memoria del dispositivo (última posición, para arrancar más rápido)</td>
-          <td>A los servicios de la sección 2 que la necesitan (rutas, paradas, tiempo, aviones), solo como punto o zona de consulta</td>
+          <td>Al servicio de rutas, únicamente como punto de origen cuando pulsas «Buscar rutas»</td>
         </tr>
         <tr>
           <td>Búsquedas e historial</td>
@@ -104,16 +100,10 @@
           <td>No</td>
         </tr>
         <tr>
-          <td>Cuenta local (nombre, correo, contraseña)</td>
-          <td>Identificarte en el dispositivo</td>
-          <td>Local, contraseña con PBKDF2-SHA256 (120.000 iteraciones) y sal aleatoria</td>
+          <td>Avisos programados (título, día y hora)</td>
+          <td>Avisarte a la hora que eliges</td>
+          <td>Almacenamiento local y alarmas del sistema Android</td>
           <td>No</td>
-        </tr>
-        <tr>
-          <td>Clave de AeroDataBox (opcional)</td>
-          <td>Alertas de vuelos</td>
-          <td>Almacenamiento local</td>
-          <td>A AeroDataBox (RapidAPI), solo si la introduces tú</td>
         </tr>
         <tr>
           <td>Mapas y paradas descargadas</td>
@@ -146,8 +136,9 @@
       <li><strong>adsb.lol, airplanes.live, adsb.fi y OpenSky Network</strong> — aviones en la zona visible.</li>
       <li><strong>adsbdb y hexdb.io</strong> — datos de ruta y de aeronave a partir del indicativo o matrícula.</li>
       <li><strong>jsDelivr (OpenFlights)</strong> — descarga de la lista pública de aeropuertos y aerolíneas.</li>
-      <li><strong>Feeds de vehículos</strong> — Entur, Renfe, ZTM Warszawa, Carris Metropolitana, NYC Ferry y Umo IQ (TTC, STL, Portland Streetcar).</li>
-      <li><strong>AeroDataBox (RapidAPI)</strong> — solo si tú introduces tu propia clave en Ajustes.</li>
+      <li><strong>Feeds de vehículos y alertas de transporte</strong> — Entur, Renfe, ZTM Warszawa, Carris Metropolitana, NYC Ferry, Umo IQ (TTC, STL, Portland Streetcar), MBTA Boston, OVapi (Países Bajos), TransLink Queensland, Metro Transit Minneapolis, Tallin GPS, HSL Helsinki, STB Bucarest, King County Metro (Seattle), MARTA Atlanta y ETS Edmonton, además de las cancelaciones y retrasos que publica Transitous/MOTIS.</li>
+      <li><strong>Bicicletas públicas</strong> — CityBikes y los sistemas GBFS que publica cada ciudad (posición y disponibilidad de las estaciones de tu zona).</li>
+      <li><strong>Incidencias de carretera</strong> — DGT (Punto de Acceso Nacional, DATEX II) y fuentes oficiales equivalentes de otros territorios (zona visible del mapa).</li>
     </ul>
     <p>Cada servicio aplica su propia política de privacidad. No controlamos sus prácticas.
     Rutivo no usa proxies ni intermediarios de terceros para estas peticiones.</p>
@@ -156,9 +147,13 @@
     <ul>
       <li><strong>Ubicación precisa o aproximada (mientras se usa)</strong>: mapa, rutas y navegación.
       Durante la navegación activa, un servicio en primer plano con notificación visible mantiene
-      las indicaciones, los avisos de giro (con sonido y vibración) y el aviso de bajada con la pantalla apagada o la app cerrada. La app <strong>no</strong> declara
+      las indicaciones y el aviso de bajada con la pantalla apagada. La app <strong>no</strong> declara
       ni solicita el permiso de ubicación en segundo plano (<code>ACCESS_BACKGROUND_LOCATION</code>).</li>
       <li><strong>Notificaciones</strong>: aviso de navegación activa, aviso de bajada y alertas de vuelos.</li>
+      <li><strong>Alarmas exactas</strong> (<code>SCHEDULE_EXACT_ALARM</code>): solo para los avisos
+      programados que tú creas, también con la app cerrada. Android pide permiso al guardar el primer aviso.</li>
+      <li><strong>Inicio al arrancar el móvil</strong> (<code>RECEIVE_BOOT_COMPLETED</code>): reprograma
+      tus avisos tras un reinicio.</li>
       <li><strong>Trabajo periódico del sistema</strong>: las alertas de vuelos que tú activas se
       comprueban con un trabajo periódico de Android (cada 30 minutos). No es un servicio en primer
       plano, no muestra una notificación permanente y solo se ejecuta unos segundos en cada pasada.</li>
@@ -168,9 +163,10 @@
     <p>Puedes revocar cualquier permiso en Ajustes de Android.</p>
 
     <h2>4. Conservación y eliminación</h2>
-    <p>No hay copia en la nube. Los datos desaparecen al usar <strong>Perfil → Eliminar cuenta y
-    datos</strong> o al desinstalar la app. Los mapas descargados se pueden borrar individualmente
-    en <strong>Guardados</strong>.</p>
+    <p>No hay copia en la nube. Todos los datos locales (favoritos, historial, avisos programados
+    y sus alarmas, preferencias y mapas descargados) desaparecen al usar <strong>Perfil → Borrar
+    datos</strong> o al desinstalar la app. Los mapas descargados también se pueden borrar
+    individualmente en el selector de región.</p>
 
     <h2>5. Menores</h2>
     <p>La app no está dirigida a menores de 13 años y no recopila datos personales en servidores.</p>
@@ -184,14 +180,15 @@
     necesarias para prestar el servicio descrito. Al no existir servidor propio, el responsable no
     conserva datos personales.</p>
 
-    <h2>8. Inscripción a la beta</h2>
-    <p>Si te inscribes para probar la versión beta escribiendo a <a href="mailto:privacidad@rutivo.eu">privacidad@rutivo.eu</a>,
+    <h2>8. Inscripción a la prueba cerrada</h2>
+    <p>Si te inscribes para probar Rutivo en Google Play escribiendo a <a href="mailto:privacidad@rutivo.eu">privacidad@rutivo.eu</a>,
     recibiremos el correo de tu cuenta de Google y, si lo indicas, el modelo de tu móvil. Los usamos
-    únicamente para invitarte a la prueba en Google Play. Los borraremos al terminar la beta o cuando
+    únicamente para invitarte a la prueba cerrada. Los borraremos al terminar la prueba o cuando
     nos lo pidas antes escribiendo a esa misma dirección. Google Play trata tu cuenta según su propia
     política de privacidad.</p>
+
     <h2>9. Mapa de estaciones de la web</h2>
-    <p>La página <a href="/mapa.html">rutivo.eu/mapa.html</a> no carga ningún mapa hasta que pulsas <strong>Cargar el mapa</strong>. Entonces tu navegador se conecta a <strong>jsDelivr</strong> (librería del mapa) y a <strong>OpenFreeMap</strong> (mapa base) y les envía tu dirección IP. Si además activas <strong>Paradas en directo</strong>, tu navegador consulta <strong>Overpass API</strong> (OpenStreetMap) y su réplica con la zona visible del mapa, y también les llega tu IP. Rutivo no guarda ninguno de estos datos. Si pulsas <strong>Mi ubicación</strong>, tu navegador te pide permiso y la usa solo para centrar el mapa: Rutivo no la envía a ningún servidor propio, aunque al mover el mapa a tu zona los servicios anteriores reciben las coordenadas de la zona visible. La web guarda en tu navegador (almacenamiento local, sin cookies) tu idioma y el estilo de mapa que elijas. La web se aloja en <strong>GitHub Pages</strong>, que puede registrar visitas según su propia política.</p>
+    <p>La página <a href="mapa.html">rutivo.eu/mapa.html</a> no carga ningún mapa hasta que pulsas <strong>Cargar el mapa</strong>. Entonces tu navegador se conecta a <strong>jsDelivr</strong> (librería del mapa) y a <strong>OpenFreeMap</strong> (mapa base) y les envía tu dirección IP. Si además activas <strong>Paradas en directo</strong>, tu navegador consulta <strong>Overpass API</strong> (OpenStreetMap) y su réplica con la zona visible del mapa, y también les llega tu IP. Rutivo no guarda ninguno de estos datos. Si pulsas <strong>Mi ubicación</strong>, tu navegador te pide permiso y la usa solo para centrar el mapa. La web guarda en tu navegador (almacenamiento local, sin cookies) tu idioma y el estilo de mapa que elijas. La web se aloja en <strong>GitHub Pages</strong>, que puede registrar visitas según su propia política.</p>
   </div>
 
   <footer class="doc">

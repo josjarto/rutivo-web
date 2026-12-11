@@ -3,12 +3,9 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="robots" content="index,follow">
-<link rel="canonical" href="https://rutivo.eu/privacy.html">
-<link rel="alternate" hreflang="en" href="https://rutivo.eu/privacy.html">
-<link rel="alternate" hreflang="es" href="https://rutivo.eu/privacidad.html">
 <title>Privacy policy · Rutivo</title>
-<meta name="description" content="Privacy policy for Rutivo, a live public transit app: no required accounts, no advertising, no servers of our own." />
+<meta name="description" content="Rutivo privacy policy: live public transport app with no mandatory accounts, no ads and no servers of its own." />
+<meta name="robots" content="index,follow" />
 <meta name="theme-color" content="#0b1220" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚌</text></svg>" />
 <style>
@@ -56,89 +53,143 @@
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 4px 22px 18px; }
   @media (max-width: 560px) { main { padding: 26px 16px 56px; } .card { padding: 0 14px 14px; } }
   @media print { body { background: #fff; } .card { border: 0; } a { color: inherit; } }
-  .langlink { float: right; font-weight: 600; font-size: 14px; margin-top: 4px; }
 </style>
-</head>
+</head></head>
 <body>
 <main>
   <header class="doc">
-    <a class="langlink" href="privacidad.html" hreflang="es" lang="es">Español</a>
     <div class="brand"><span class="dot" aria-hidden="true"></span> Rutivo</div>
     <h1>Privacy policy</h1>
     <p class="meta">
-      <strong>Last updated:</strong> December 5, 2026 ·
-      <strong>Controller:</strong> josjarto, Rutivo project (open source, non-profit) ·
-      <strong>Contact:</strong> <a href="mailto:privacidad@rutivo.eu">privacidad@rutivo.eu</a>
+      <strong>Last updated:</strong> 11 December 2026 ·
+      <strong>Data controller:</strong> Rutivo project (open source, non-profit) ·
+      <strong>Contact:</strong> <a href="mailto:privacidad@rutivo.eu">privacidad@rutivo.eu</a> ·
+      <a href="privacidad.html">Español</a>
     </p>
   </header>
 
   <div class="card">
     <div class="lead">
-      <p><strong>Summary.</strong> Rutivo has no servers of its own, builds no advertising profiles, uses no analytics and does not require an account. Everything you save (favorites, history, local account, downloaded maps) stays on your device.</p>
+      <p><strong>Summary.</strong> Rutivo has no servers of its own, builds no advertising profiles,
+      uses no analytics and does not require an account. Everything you save (favourites, history,
+      scheduled alerts, downloaded maps) stays on your device.</p>
     </div>
 
-    <h2>1. What data is processed and where</h2>
+    <h2>1. What is processed and where</h2>
     <table>
-      <thead><tr><th>Data</th><th>Purpose</th><th>Where it is stored</th><th>Sent to</th></tr></thead>
+      <thead>
+        <tr><th>Data</th><th>Purpose</th><th>Where it is stored</th><th>Sent to</th></tr>
+      </thead>
       <tbody>
-        <tr><td>Precise or approximate location</td><td>Show you on the map, calculate routes and guide you</td><td>Only in device memory (last position, to start faster)</td><td>The services in section 2 that need it (routes, stops, weather, planes), only as a query point or area</td></tr>
-        <tr><td>Searches and history</td><td>Autocomplete and quick access</td><td>App local storage</td><td>The geocoding service (search text)</td></tr>
-        <tr><td>Favorites and places</td><td>Shortcuts</td><td>Local storage</td><td>No</td></tr>
-        <tr><td>Local account (name, email, password)</td><td>Identify you on the device</td><td>Local; password hashed with PBKDF2-SHA256 (120,000 iterations) and a random salt</td><td>No</td></tr>
-        <tr><td>AeroDataBox key (optional)</td><td>Flight alerts</td><td>Local storage</td><td>AeroDataBox (RapidAPI), only if you enter it</td></tr>
-        <tr><td>Downloaded maps and stops</td><td>Offline use</td><td>IndexedDB and the device HTTP cache</td><td>No</td></tr>
-        <tr><td>Preferences (language, map style)</td><td>Remember settings</td><td>Local storage</td><td>No</td></tr>
+        <tr>
+          <td>Precise or approximate location</td>
+          <td>Show you on the map, calculate routes and guide you</td>
+          <td>Only in device memory (last position, to start faster)</td>
+          <td>To the routing service, only as the origin when you tap “Find routes”</td>
+        </tr>
+        <tr>
+          <td>Searches and history</td>
+          <td>Autocomplete and quick access</td>
+          <td>Local app storage</td>
+          <td>To the geocoding service (the search text)</td>
+        </tr>
+        <tr>
+          <td>Favourites and places</td>
+          <td>Quick access</td>
+          <td>Local storage</td>
+          <td>No</td>
+        </tr>
+        <tr>
+          <td>Scheduled alerts (title, day and time)</td>
+          <td>Notify you at the time you choose</td>
+          <td>Local storage and Android system alarms</td>
+          <td>No</td>
+        </tr>
+        <tr>
+          <td>Downloaded maps and stops</td>
+          <td>Offline use</td>
+          <td>IndexedDB and the device HTTP cache</td>
+          <td>No</td>
+        </tr>
+        <tr>
+          <td>Preferences (language, map style)</td>
+          <td>Remember settings</td>
+          <td>Local storage</td>
+          <td>No</td>
+        </tr>
       </tbody>
     </table>
-    <p>Not collected: advertising ID, contacts, SMS, calls, files, camera, microphone or continuous location history.</p>
+    <p>Not collected: advertising ID, contacts, SMS, calls, files, camera, microphone or
+    continuous location history.</p>
 
     <h2>2. Third parties</h2>
-    <p>The app queries open services directly. Each service receives your IP address and the data of the request, which may include your approximate position or the visible map area:</p>
+    <p>The app queries open services directly. In doing so, each service receives your IP address
+    and the query data, which may include your approximate position or the visible map area:</p>
     <ul>
       <li><strong>OpenFreeMap / OpenStreetMap</strong> — map tiles (visible area).</li>
       <li><strong>Transitous (MOTIS 2)</strong> — routes, departures and geocoding (origin, destination and searches).</li>
       <li><strong>Photon (Komoot)</strong> — addresses (search text).</li>
       <li><strong>Overpass API</strong> and its mirrors — OpenStreetMap stops and airfields (visible area).</li>
       <li><strong>OSRM</strong> — walking, cycling and driving routes (origin and destination).</li>
-      <li><strong>Open-Meteo</strong> — weather and air quality (rounded coordinates of your area).</li>
-      <li><strong>adsb.lol, airplanes.live, adsb.fi and OpenSky Network</strong> — planes in the visible area.</li>
+      <li><strong>Open-Meteo</strong> — weather and air quality (rounded coordinates for your area).</li>
+      <li><strong>adsb.lol, airplanes.live, adsb.fi and OpenSky Network</strong> — aircraft in the visible area.</li>
       <li><strong>adsbdb and hexdb.io</strong> — route and aircraft data from the callsign or registration.</li>
-      <li><strong>jsDelivr (OpenFlights)</strong> — download of the public airports and airlines list.</li>
-      <li><strong>Vehicle feeds</strong> — Entur, Renfe, ZTM Warszawa, Carris Metropolitana, NYC Ferry and Umo IQ (TTC, STL, Portland Streetcar).</li>
-      <li><strong>AeroDataBox (RapidAPI)</strong> — only if you enter your own key in Settings.</li>
+      <li><strong>jsDelivr (OpenFlights)</strong> — download of the public airport and airline list.</li>
+      <li><strong>Vehicle feeds and transport alerts</strong> — Entur, Renfe, ZTM Warszawa, Carris Metropolitana, NYC Ferry, Umo IQ (TTC, STL, Portland Streetcar), MBTA Boston, OVapi (Netherlands), TransLink Queensland, Metro Transit Minneapolis, Tallinn GPS, HSL Helsinki, STB Bucharest, King County Metro (Seattle), MARTA Atlanta and ETS Edmonton, plus the cancellations and delays published by Transitous/MOTIS.</li>
+      <li><strong>Public bikes</strong> — CityBikes and the GBFS systems each city publishes (station locations and availability in your area).</li>
+      <li><strong>Road incidents</strong> — DGT (Spain's National Access Point, DATEX II) and equivalent official sources in other territories (visible map area).</li>
     </ul>
-    <p>Each service applies its own privacy policy and we do not control its practices. Rutivo does not use third-party proxies or intermediaries for these requests.</p>
+    <p>Each service applies its own privacy policy. We do not control their practices.
+    Rutivo uses no third-party proxies or intermediaries for these requests.</p>
 
     <h2>3. Android permissions and why</h2>
     <ul>
-      <li><strong>Precise or approximate location (while in use)</strong>: map, routes and navigation. During active navigation, a foreground service with a visible notification keeps directions, turn alerts (with sound and vibration) and the stop alert working with the screen off or the app closed. The app does <strong>not</strong> declare or request background location (<code>ACCESS_BACKGROUND_LOCATION</code>).</li>
+      <li><strong>Precise or approximate location (while in use)</strong>: map, routes and navigation.
+      During active navigation, a foreground service with a visible notification keeps turn-by-turn
+      guidance and the stop alert working with the screen off. The app does <strong>not</strong> declare
+      or request background location (<code>ACCESS_BACKGROUND_LOCATION</code>).</li>
+      <li><strong>Exact alarms</strong> (<code>SCHEDULE_EXACT_ALARM</code>): only for the scheduled
+      alerts you create, even when the app is closed. Android asks for permission when you save the first alert.</li>
       <li><strong>Notifications</strong>: active navigation notice, stop alert and flight alerts.</li>
-      <li><strong>Periodic system work</strong>: flight alerts you turn on are checked with a periodic Android job (every 30 minutes). It is not a foreground service, shows no permanent notification and runs for only a few seconds each time.</li>
-      <li><strong>Internet and network state</strong>: downloading maps and data.</li>
-      <li><strong>Vibration and keep awake</strong>: arrival alerts at your stop.</li>
+      <li><strong>Periodic system job</strong>: the flight alerts you enable are checked by an Android
+      periodic job (every 30 minutes). It is not a foreground service, shows no permanent
+      notification and runs for a few seconds per pass.</li>
+      <li><strong>Internet and network state</strong>: map and data downloads.</li>
+      <li><strong>Vibration and keep awake</strong>: arrival-at-stop alerts.</li>
     </ul>
     <p>You can revoke any permission in Android Settings.</p>
 
     <h2>4. Retention and deletion</h2>
-    <p>There is no cloud copy. Your data disappears when you use <strong>Profile → Delete account and data</strong> or uninstall the app. Downloaded maps can be deleted one by one in <strong>Saved</strong>.</p>
+    <p>There is no cloud copy. All local data (favourites, history, scheduled alerts and their
+    alarms, preferences and downloaded maps) disappears when you use <strong>Profile → Delete
+    data</strong> or when you uninstall the app. Downloaded maps can also be removed individually
+    in the region picker.</p>
 
     <h2>5. Children</h2>
-    <p>The app is not aimed at children under 13 and does not collect personal data on servers.</p>
+    <p>The app is not directed at children under 13 and does not collect personal data on servers.</p>
 
     <h2>6. Changes</h2>
-    <p>Any change will be posted on this page and inside the app, with a new date.</p>
+    <p>Any change will be published on this page and inside the app, with a new date.</p>
 
     <h2>7. Legal basis (GDPR)</h2>
-    <p>Processing is based on your consent (system permissions) and on the legitimate interest of providing the functionality you request. There are no transfers to third parties other than those needed to provide the service described. As there is no server of our own, the controller does not retain personal data.</p>
+    <p>Processing is based on your consent (system permissions) and on the legitimate interest of
+    providing the requested functionality. There are no transfers to third parties other than those
+    needed to deliver the service described. As there is no server of our own, the controller keeps
+    no personal data.</p>
 
-    <h2>8. Beta sign-up</h2>
-    <p>If you sign up to test the beta by writing to <a href="mailto:privacidad@rutivo.eu">privacidad@rutivo.eu</a>, we receive the email of your Google account and, if you provide it, your phone model. We use them only to invite you to the test on Google Play. We delete them when the beta ends, or earlier if you ask by writing to the same address. Google Play handles your account under its own privacy policy.</p>
+    <h2>8. Closed-testing sign-up</h2>
+    <p>If you sign up to test Rutivo on Google Play by writing to <a href="mailto:privacidad@rutivo.eu">privacidad@rutivo.eu</a>,
+    we will receive your Google account email and, if you mention it, your phone model. We use them
+    only to invite you to the closed test. We will delete them when the test ends or earlier if you
+    ask at the same address. Google Play handles your account under its own privacy policy.</p>
+
     <h2>9. Website station map</h2>
-    <p>The page <a href="/mapa.html">rutivo.eu/mapa.html</a> does not load any map until you press <strong>Load the map</strong>. Your browser then connects to <strong>jsDelivr</strong> (map library) and <strong>OpenFreeMap</strong> (base map) and sends them your IP address. If you also turn on <strong>Live stops</strong>, your browser queries <strong>Overpass API</strong> (OpenStreetMap) and its mirror with the visible map area, and they also receive your IP. Rutivo stores none of this data. If you press <strong>My location</strong>, your browser asks for permission and uses it only to center the map: Rutivo does not send it to any server of its own, although when you move the map to your area the services above receive the coordinates of the visible area. The website stores your language and the map style you choose in your browser (local storage, no cookies). The website is hosted on <strong>GitHub Pages</strong>, which may log visits under its own policy.</p>
+    <p>The page <a href="mapa.html">rutivo.eu/mapa.html</a> loads no map until you press <strong>Load the map</strong>. Your browser then connects to <strong>jsDelivr</strong> (map library) and <strong>OpenFreeMap</strong> (base map) and sends them your IP address. If you also enable <strong>Live stops</strong>, your browser queries the <strong>Overpass API</strong> (OpenStreetMap) and its mirror with the visible map area, and they receive your IP too. Rutivo stores none of this data. If you press <strong>My location</strong>, your browser asks for permission and uses it only to centre the map. The website stores your chosen language and map style in your browser (local storage, no cookies). The website is hosted on <strong>GitHub Pages</strong>, which may log visits under its own policy.</p>
   </div>
 
   <footer class="doc">
-    <p>Rutivo is free software under the GPL-3.0-or-later license. This policy applies to the Android app <code>eu.rutivo</code> and its web version.</p>
+    <p>Rutivo is free software under GPL-3.0-or-later. This policy applies to the Android app
+    <code>eu.rutivo</code> and its web version.</p>
   </footer>
 </main>
 </body>
