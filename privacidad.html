@@ -61,7 +61,7 @@
     <div class="brand"><span class="dot" aria-hidden="true"></span> Rutivo</div>
     <h1>Política de privacidad</h1>
     <p class="meta">
-      <strong>Última actualización:</strong> 11 de diciembre de 2026 ·
+      <strong>Última actualización:</strong> 12 de diciembre de 2026 ·
       <strong>Responsable:</strong> proyecto Rutivo (código abierto, sin ánimo de lucro) ·
       <strong>Contacto:</strong> <a href="mailto:privacidad@rutivo.eu">privacidad@rutivo.eu</a> ·
       <a href="privacy.html">English</a>
@@ -70,8 +70,9 @@
 
   <div class="card">
     <div class="lead">
-      <p><strong>Resumen.</strong> Rutivo no tiene servidores propios, no crea perfiles publicitarios,
-      no usa analítica y no exige una cuenta. Todo lo que guardas (favoritos, historial, avisos programados,
+      <p><strong>Resumen.</strong> Rutivo no crea perfiles publicitarios, no usa analítica de terceros y no exige una
+      cuenta. Solo envía conteos agregados anónimos de uso por ciudad y día, desactivables
+      en Perfil → Privacidad. Todo lo que guardas (favoritos, historial, avisos programados,
       mapas descargados) permanece en tu dispositivo.</p>
     </div>
 
@@ -117,9 +118,15 @@
           <td>Almacenamiento local</td>
           <td>No</td>
         </tr>
+        <tr>
+          <td>Conteos anónimos de uso (aperturas, salidas consultadas, rutas iniciadas, incidencias vistas, por ciudad y día)</td>
+          <td>Mostrar a ayuntamientos y operadores que Rutivo se usa en su ciudad</td>
+          <td>Almacenamiento local hasta el envío diario</td>
+          <td>A rutivo.eu/api/counts, que solo suma los agregados en un repositorio público de GitHub; sin identificadores, sin ubicación y sin rutas. Desactivable en Perfil → Privacidad</td>
+        </tr>
       </tbody>
     </table>
-    <p>No se recoge: identificador de publicidad, contactos, SMS, llamadas, archivos, cámara,
+    <p>No se recoge: ningún identificador de dispositivo o usuario para los conteos, identificador de publicidad, contactos, SMS, llamadas, archivos, cámara,
     micrófono ni historial de ubicación continuo.</p>
 
     <h2>2. Terceros</h2>

@@ -61,7 +61,7 @@
     <div class="brand"><span class="dot" aria-hidden="true"></span> Rutivo</div>
     <h1>Privacy policy</h1>
     <p class="meta">
-      <strong>Last updated:</strong> 11 December 2026 ·
+      <strong>Last updated:</strong> 12 December 2026 ·
       <strong>Data controller:</strong> Rutivo project (open source, non-profit) ·
       <strong>Contact:</strong> <a href="mailto:privacidad@rutivo.eu">privacidad@rutivo.eu</a> ·
       <a href="privacidad.html">Español</a>
@@ -70,8 +70,9 @@
 
   <div class="card">
     <div class="lead">
-      <p><strong>Summary.</strong> Rutivo has no servers of its own, builds no advertising profiles,
-      uses no analytics and does not require an account. Everything you save (favourites, history,
+      <p><strong>Summary.</strong> Rutivo builds no advertising profiles, uses no third-party analytics and does not
+      require an account. It only sends anonymous aggregate usage counts by city and day,
+      which can be turned off in Profile → Privacy. Everything you save (favourites, history,
       scheduled alerts, downloaded maps) stays on your device.</p>
     </div>
 
@@ -117,9 +118,15 @@
           <td>Local storage</td>
           <td>No</td>
         </tr>
+        <tr>
+          <td>Anonymous usage counts (app opens, departures checked, routes started, incidents viewed, by city and day)</td>
+          <td>Show councils and operators that Rutivo is used in their city</td>
+          <td>Local storage until the daily send</td>
+          <td>To rutivo.eu/api/counts, which only adds the aggregates into a public GitHub repository; no identifiers, no location, no routes. Can be turned off in Profile → Privacy</td>
+        </tr>
       </tbody>
     </table>
-    <p>Not collected: advertising ID, contacts, SMS, calls, files, camera, microphone or
+    <p>Not collected: any device or user identifier for the counts, advertising ID, contacts, SMS, calls, files, camera, microphone or
     continuous location history.</p>
 
     <h2>2. Third parties</h2>
