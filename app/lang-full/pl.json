@@ -183,5 +183,7 @@
   "flDailyError": "Nie udało się wczytać sieci codziennych tras.",
   "flDailyEstimate": "szacunkowy czas przy planowaniu trasy",
   "flScheduledNote": "Typowa zaobserwowana godzina planowa (≈ szacunkowa); opóźnienie szacunkowe, brak bezpłatnego oficjalnego rozkładu.",
-  "cacheStaleUpdating": "Dane sprzed {n} min · aktualizowanie…"
+  "cacheStaleUpdating": "Dane sprzed {n} min · aktualizowanie…",
+  "legalNotice": "Informacja prawna",
+  "legalMarksBody": "Znaki, ikony i symbole transportu pokazywane w Rutivo i na rutivo.eu są własnymi projektami Rutivo, utworzonymi w celu identyfikacji środków transportu i linii; nie są oficjalnymi logotypami żadnego operatora ani władzy transportowej. Rutivo jest niezależną aplikacją, bez powiązania, sponsoringu ani poparcia operatorów, których usługi są pokazywane. Nazwy operatorów, linii i stacji oraz kolory odniesienia każdej linii są używane wyłącznie w celach identyfikacyjnych i informacyjnych i należą do ich właścicieli. Jeśli właściciel uważa, że jakiś element należy usunąć lub poprawić, może napisać na privacidad@rutivo.eu, a zgłoszenie zostanie rozpatrzone."
 }

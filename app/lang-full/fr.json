@@ -463,5 +463,7 @@
   "flDailyError": "Impossible de charger le réseau de routes quotidiennes.",
   "flDailyEstimate": "horaire estimé lors de la planification",
   "flScheduledNote": "Heure programmée typique observée (≈ estimée) ; retard estimé, pas d'horaire officiel gratuit.",
-  "cacheStaleUpdating": "Données d'il y a {n} min · mise à jour…"
+  "cacheStaleUpdating": "Données d'il y a {n} min · mise à jour…",
+  "legalNotice": "Mentions légales",
+  "legalMarksBody": "Les badges, icônes et symboles de transport affichés dans Rutivo et sur rutivo.eu sont des créations propres à Rutivo, conçues pour identifier les modes et les lignes de transport ; ce ne sont pas les logos officiels d’un opérateur ou d’une autorité de transport. Rutivo est une application indépendante, sans affiliation, parrainage ni approbation des opérateurs dont les services sont affichés. Les noms des opérateurs, des lignes et des stations, ainsi que les couleurs de référence de chaque ligne, sont utilisés uniquement à des fins d’identification et d’information et appartiennent à leurs titulaires respectifs. Si un titulaire estime qu’un élément doit être retiré ou corrigé, il peut écrire à privacidad@rutivo.eu et sa demande sera traitée."
 }

@@ -183,5 +183,7 @@
   "flDailyError": "Günlük rota ağı yüklenemedi.",
   "flDailyEstimate": "rota planlamada tahmini saat",
   "flScheduledNote": "Gözlenen tipik planlı saat (≈ tahmini); gecikme tahminidir, ücretsiz resmi tarife yok.",
-  "cacheStaleUpdating": "{n} dk önceki veriler · güncelleniyor…"
+  "cacheStaleUpdating": "{n} dk önceki veriler · güncelleniyor…",
+  "legalNotice": "Yasal bildirim",
+  "legalMarksBody": "Rutivo’da ve rutivo.eu’da gösterilen ulaşım rozetleri, simgeleri ve işaretleri, ulaşım türlerini ve hatları tanımlamak için oluşturulmuş Rutivo’nun kendi tasarımlarıdır; hiçbir işletmecinin veya ulaşım otoritesinin resmi logosu değildir. Rutivo bağımsız bir uygulamadır; hizmetleri gösterilen işletmecilerle bağlantısı, sponsorluğu veya onayı yoktur. İşletmeci, hat ve istasyon adları ile her hattın referans renkleri yalnızca tanımlama ve bilgilendirme amacıyla kullanılır ve ilgili sahiplerine aittir. Bir hak sahibi herhangi bir öğenin kaldırılması veya düzeltilmesi gerektiğini düşünürse privacidad@rutivo.eu adresine yazabilir; başvurusu değerlendirilecektir."
 }

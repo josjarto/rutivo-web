@@ -463,5 +463,7 @@
   "flDailyError": "Non se puido cargar a rede de rutas diarias.",
   "flDailyEstimate": "horario estimado ao planificar a ruta",
   "flScheduledNote": "Hora programada típica observada (≈ estimada); o atraso é estimado, sen horario oficial gratuíto.",
-  "cacheStaleUpdating": "Datos de hai {n} min · actualizando…"
+  "cacheStaleUpdating": "Datos de hai {n} min · actualizando…",
+  "legalNotice": "Aviso legal",
+  "legalMarksBody": "Os distintivos, iconas e símbolos de transporte que se mostran en Rutivo e en rutivo.eu son deseños propios de Rutivo, creados para identificar modos e liñas de transporte; non son os logotipos oficiais de ningún operador nin autoridade de transporte. Rutivo é unha aplicación independente, sen afiliación, patrocinio nin respaldo dos operadores cuxos servizos se mostran. Os nomes de operadores, liñas e estacións, e as cores de referencia de cada liña, úsanse unicamente con fins identificativos e informativos e pertencen aos seus respectivos titulares. Se un titular considera que algún elemento debe retirarse ou corrixirse, pode escribir a privacidad@rutivo.eu e atenderase."
 }

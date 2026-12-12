@@ -463,5 +463,7 @@
   "flDailyError": "No s'ha pogut carregar la xarxa de rutes diàries.",
   "flDailyEstimate": "horari estimat en planificar la ruta",
   "flScheduledNote": "Hora programada típica observada (≈ estimada); el retard és estimat, sense horari oficial gratuït.",
-  "cacheStaleUpdating": "Dades de fa {n} min · actualitzant…"
+  "cacheStaleUpdating": "Dades de fa {n} min · actualitzant…",
+  "legalNotice": "Avís legal",
+  "legalMarksBody": "Els distintius, icones i símbols de transport que es mostren a Rutivo i a rutivo.eu són dissenys propis de Rutivo, creats per identificar modes i línies de transport; no són els logotips oficials de cap operador ni autoritat de transport. Rutivo és una aplicació independent, sense afiliació, patrocini ni suport dels operadors els serveis dels quals es mostren. Els noms d’operadors, línies i estacions, i els colors de referència de cada línia, s’usen únicament amb finalitats identificatives i informatives i pertanyen als seus titulars respectius. Si un titular considera que algun element s’ha de retirar o corregir, pot escriure a privacidad@rutivo.eu i s’atendrà."
 }

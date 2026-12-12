@@ -463,5 +463,7 @@
   "flDailyError": "Das tägliche Streckennetz konnte nicht geladen werden.",
   "flDailyEstimate": "geschätzte Zeit bei der Routenplanung",
   "flScheduledNote": "Typische beobachtete Planzeit (≈ geschätzt); Verspätung geschätzt, kein kostenloser offizieller Fahrplan.",
-  "cacheStaleUpdating": "Daten von vor {n} Min. · wird aktualisiert…"
+  "cacheStaleUpdating": "Daten von vor {n} Min. · wird aktualisiert…",
+  "legalNotice": "Rechtlicher Hinweis",
+  "legalMarksBody": "Die in Rutivo und auf rutivo.eu gezeigten Verkehrszeichen, Symbole und Icons sind eigene Entwürfe von Rutivo zur Kennzeichnung von Verkehrsmitteln und Linien; sie sind nicht die offiziellen Logos eines Betreibers oder einer Verkehrsbehörde. Rutivo ist eine unabhängige App ohne Verbindung, Sponsoring oder Unterstützung der Betreiber, deren Dienste gezeigt werden. Namen von Betreibern, Linien und Stationen sowie die Referenzfarben jeder Linie werden nur zur Identifizierung und Information verwendet und gehören ihren jeweiligen Inhabern. Wenn ein Inhaber meint, ein Element müsse entfernt oder korrigiert werden, kann er an privacidad@rutivo.eu schreiben; die Anfrage wird bearbeitet."
 }

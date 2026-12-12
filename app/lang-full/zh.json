@@ -183,5 +183,7 @@
   "flDailyError": "无法加载每日航线网络。",
   "flDailyEstimate": "规划路线时为估计时间",
   "flScheduledNote": "观测到的典型计划时间（≈估计）；延误为估计，无免费官方时刻表。",
-  "cacheStaleUpdating": "{n} 分钟前的数据 · 更新中…"
+  "cacheStaleUpdating": "{n} 分钟前的数据 · 更新中…",
+  "legalNotice": "法律声明",
+  "legalMarksBody": "Rutivo 和 rutivo.eu 中显示的交通徽标、图标和符号均为 Rutivo 自行设计，用于标识交通方式和线路；它们不是任何运营商或交通管理部门的官方标志。Rutivo 是一款独立应用，与所展示服务的运营商没有任何隶属、赞助或背书关系。运营商、线路和车站名称以及各线路的参考颜色仅用于识别和信息目的，归各自权利人所有。如权利人认为任何元素应予删除或更正，可发送邮件至 privacidad@rutivo.eu，我们会予以处理。"
 }
