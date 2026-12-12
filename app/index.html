@@ -17,7 +17,7 @@
   <link rel="dns-prefetch" href="https://opendata.adsb.fi" />
   <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="vendor.js?v=109" as="script" />
-  <link rel="preload" href="app.js?v=19530" as="script" />
+  <link rel="preload" href="app.js?v=19540" as="script" />
   <link rel="stylesheet" href="styles.css?v=155" />
   <link rel="manifest" href="manifest.webmanifest?v=155" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
@@ -90,7 +90,7 @@
     <script>
       // Puerta de idioma desde el primer pintado: se muestra antes de que
       // cargue la app si aún no se eligió idioma en esta versión.
-      window.__TL_APP_VERSION = "1.9.53";
+      window.__TL_APP_VERSION = "1.9.54";
       function __tlGateNeeded() {
         try {
           var st = JSON.parse(localStorage.getItem("tl.state.v2") || "{}");
@@ -182,6 +182,6 @@
   <!-- vendor.js (MapLibre) se descarga en paralelo con app.js: el mapa está
        listo antes y la app arranca centrada en tu posición. -->
   <script defer src="vendor.js?v=109"></script>
-  <script defer src="app.js?v=19530"></script>
+  <script defer src="app.js?v=19540"></script>
 </body>
 </html>
