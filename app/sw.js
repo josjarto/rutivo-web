@@ -1,6 +1,6 @@
 /* Rutivo · service worker: caché de teselas y del shell para uso sin conexión. */
 
-const SHELL = 'tl-shell-1.9.57';
+const SHELL = 'tl-shell-1.9.58';
 // Teselas con nombre estable entre versiones (1.9.53): antes la caché se
 // llamaba por versión y cada actualización borraba todas las teselas, así
 // que la primera apertura tras actualizar volvía a esperar a la red.
