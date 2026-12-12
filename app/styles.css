@@ -661,25 +661,41 @@ button.live-pill { border: 0; font-family: inherit; cursor: pointer; }
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
 }
 .nav-eta { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; font-variant-numeric: tabular-nums; }
-/* Velocímetro (navegación en coche y chip flotante «siempre en coche») */
-.speedo {
-  flex: 0 0 auto; text-align: center; min-width: 76px;
-  padding: 6px 10px; border-radius: 16px;
-  background: rgba(34, 211, 238, 0.12);
-  border: 1px solid rgba(34, 211, 238, 0.35);
-}
-.speedo-value { display: block; font-size: 30px; font-weight: 800; line-height: 1; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
-.speedo-unit { display: block; font-size: 10.5px; font-weight: 650; color: var(--muted); margin-top: 2px; }
+/* Velocímetro sutil en la esquina inferior izquierda del mapa, con la
+   señal de límite y las señales próximas a su lado (modo coche). Fuera de
+   navegación va sobre el dock; navegando, sobre la tarjeta inferior del
+   HUD. Discreto: fondo translúcido, número legible sin tapar la ruta. */
 #speedo-float {
   position: absolute; left: 12px; bottom: calc(96px + var(--safe-b)); z-index: 29;
-  display: none; text-align: center; min-width: 76px;
-  padding: 8px 12px; border-radius: 18px; pointer-events: none;
-  background: rgba(9, 15, 27, 0.9); color: #fff;
-  border: 1px solid rgba(34, 211, 238, 0.35);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  display: none; align-items: center; gap: 7px;
+  padding: 6px 10px; border-radius: 16px; pointer-events: none;
+  background: rgba(9, 15, 27, 0.78); color: #fff;
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
 }
-#speedo-float.on { display: block; }
-#speedo-float .speedo-value { font-size: 32px; }
+#speedo-float.on { display: flex; }
+body.navigating #speedo-float { bottom: calc(136px + var(--safe-b)); }
+.speedo-main { text-align: center; min-width: 44px; }
+.speedo-value { display: block; font-size: 22px; font-weight: 800; line-height: 1; letter-spacing: -0.5px; font-variant-numeric: tabular-nums; }
+.speedo-unit { display: block; font-size: 9.5px; font-weight: 650; color: rgba(226, 232, 240, 0.72); margin-top: 2px; }
+.speedo-main.over .speedo-value { color: #f87171; }
+.speedo-limit {
+  display: grid; place-items: center; flex: 0 0 auto;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: #fff; color: #111827;
+  border: 4px solid #c8102e;
+  font-size: 13px; font-weight: 800; line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.speedo-sign { display: block; flex: 0 0 auto; width: 32px; height: 32px; }
+.speedo-sign svg { display: block; width: 32px; height: 32px; }
+[data-theme="light"] #speedo-float {
+  background: rgba(255, 255, 255, 0.82); color: #0b1220;
+  border-color: rgba(15, 23, 42, 0.12);
+}
+[data-theme="light"] .speedo-unit { color: rgba(15, 23, 42, 0.6); }
+[data-theme="light"] .speedo-main.over .speedo-value { color: #dc2626; }
 body.web-limited #speedo-float { display: none !important; }
 .nav-meta { font-size: 11px; color: var(--muted); }
 #nav-recenter {

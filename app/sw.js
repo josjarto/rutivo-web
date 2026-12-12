@@ -1,7 +1,7 @@
 /* Rutivo · service worker: caché de teselas y del shell para uso sin conexión. */
 
-const SHELL = 'tl-shell-1.9.46';
-const TILES = 'tl-tiles-1.9.46';
+const SHELL = 'tl-shell-1.9.47';
+const TILES = 'tl-tiles-1.9.47';
 const MAX_TILES = 4000;
 
 const SHELL_FILES = [
