@@ -220,11 +220,11 @@
   "voiceInDistance": "En {d}, {text}",
   "voiceNextStop": "Próxima parada: {stop}",
   "voiceAlightNext": "{stop} é a túa parada. Prepárate para baixar na seguinte.",
-  "voiceTransferNext": "Báixase en {stop} e transfórmate á liña {line}.",
+  "voiceTransferNext": "Baixa en {stop} e enlaza coa liña {line}.",
   "voiceAlightNow": "Baixa agora en {stop}.",
   "transferAlert": "Baixa en {stop} · enlace con {line}",
   "oneStopBefore": "Baixa na seguinte parada: {stop}",
-  "twoStopsBefore": "A túa parada é {stop}, {n} paradas á esquerda",
+  "twoStopsBefore": "A túa parada é {stop}, quedan {n} paradas.",
   "stopsBeforeHelp": "Cantas paradas antes de baixar ou trasladarse.",
   "tripAlertsHelp": "Advírteche a tempo de camiñar ata a parada desde a túa posición GPS.",
   "leaveBy": "Saír ás",
@@ -258,7 +258,7 @@
   "approxLineColor": "Cor aproximada",
   "muteAll": "Silenciar todo",
   "unmuteAll": "Activar todo",
-  "voiceTestPhrase": "Así soa a guía: en 200 metros, xira á dereita.",
+  "voiceTestPhrase": "Así se escoitarán as indicacións: en 200 metros, xira á dereita.",
   "tileProvider": "Provedor de azulexos",
   "activeRegion": "Rexión activa",
   "dataSources": "Fontes de datos",
@@ -465,5 +465,8 @@
   "flScheduledNote": "Hora programada típica observada (≈ estimada); o atraso é estimado, sen horario oficial gratuíto.",
   "cacheStaleUpdating": "Datos de hai {n} min · actualizando…",
   "legalNotice": "Aviso legal",
-  "legalMarksBody": "Os distintivos, iconas e símbolos de transporte que se mostran en Rutivo e en rutivo.eu son deseños propios de Rutivo, creados para identificar modos e liñas de transporte; non son os logotipos oficiais de ningún operador nin autoridade de transporte. Rutivo é unha aplicación independente, sen afiliación, patrocinio nin respaldo dos operadores cuxos servizos se mostran. Os nomes de operadores, liñas e estacións, e as cores de referencia de cada liña, úsanse unicamente con fins identificativos e informativos e pertencen aos seus respectivos titulares. Se un titular considera que algún elemento debe retirarse ou corrixirse, pode escribir a privacidad@rutivo.eu e atenderase."
+  "legalMarksBody": "Os distintivos, iconas e símbolos de transporte que se mostran en Rutivo e en rutivo.eu son deseños propios de Rutivo, creados para identificar modos e liñas de transporte; non son os logotipos oficiais de ningún operador nin autoridade de transporte. Rutivo é unha aplicación independente, sen afiliación, patrocinio nin respaldo dos operadores cuxos servizos se mostran. Os nomes de operadores, liñas e estacións, e as cores de referencia de cada liña, úsanse unicamente con fins identificativos e informativos e pertencen aos seus respectivos titulares. Se un titular considera que algún elemento debe retirarse ou corrixirse, pode escribir a privacidad@rutivo.eu e atenderase.",
+  "voiceMissing": "Non hai unha voz instalada para {lang} neste dispositivo. Instala o paquete de voz dese idioma nos axustes de síntese de voz para escoitar as indicacións.",
+  "voiceInstall": "Instalar voz",
+  "voiceThen": "Despois, {text}"
 }

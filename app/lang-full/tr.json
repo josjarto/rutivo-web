@@ -185,5 +185,15 @@
   "flScheduledNote": "Gözlenen tipik planlı saat (≈ tahmini); gecikme tahminidir, ücretsiz resmi tarife yok.",
   "cacheStaleUpdating": "{n} dk önceki veriler · güncelleniyor…",
   "legalNotice": "Yasal bildirim",
-  "legalMarksBody": "Rutivo’da ve rutivo.eu’da gösterilen ulaşım rozetleri, simgeleri ve işaretleri, ulaşım türlerini ve hatları tanımlamak için oluşturulmuş Rutivo’nun kendi tasarımlarıdır; hiçbir işletmecinin veya ulaşım otoritesinin resmi logosu değildir. Rutivo bağımsız bir uygulamadır; hizmetleri gösterilen işletmecilerle bağlantısı, sponsorluğu veya onayı yoktur. İşletmeci, hat ve istasyon adları ile her hattın referans renkleri yalnızca tanımlama ve bilgilendirme amacıyla kullanılır ve ilgili sahiplerine aittir. Bir hak sahibi herhangi bir öğenin kaldırılması veya düzeltilmesi gerektiğini düşünürse privacidad@rutivo.eu adresine yazabilir; başvurusu değerlendirilecektir."
+  "legalMarksBody": "Rutivo’da ve rutivo.eu’da gösterilen ulaşım rozetleri, simgeleri ve işaretleri, ulaşım türlerini ve hatları tanımlamak için oluşturulmuş Rutivo’nun kendi tasarımlarıdır; hiçbir işletmecinin veya ulaşım otoritesinin resmi logosu değildir. Rutivo bağımsız bir uygulamadır; hizmetleri gösterilen işletmecilerle bağlantısı, sponsorluğu veya onayı yoktur. İşletmeci, hat ve istasyon adları ile her hattın referans renkleri yalnızca tanımlama ve bilgilendirme amacıyla kullanılır ve ilgili sahiplerine aittir. Bir hak sahibi herhangi bir öğenin kaldırılması veya düzeltilmesi gerektiğini düşünürse privacidad@rutivo.eu adresine yazabilir; başvurusu değerlendirilecektir.",
+  "voiceInDistance": "{d} sonra, {text}",
+  "voiceNextStop": "Sonraki durak: {stop}",
+  "voiceAlightNext": "{stop} sizin durağınız. Sonraki durakta inmeye hazırlanın.",
+  "voiceTransferNext": "{stop} durağında inin ve {line} hattına aktarma yapın.",
+  "voiceAlightNow": "Şimdi {stop} durağında inin.",
+  "voiceMissing": "Bu cihazda {lang} için yüklü bir ses yok. Yönergeleri duymak için konuşma sentezi ayarlarından o dilin ses paketini yükleyin.",
+  "voiceInstall": "Sesi yükle",
+  "voiceThen": "Sonra, {text}",
+  "twoStopsBefore": "Durağınız {stop}, {n} durak kaldı.",
+  "voiceTestPhrase": "Yönergeler şöyle duyulacak: 200 metre sonra sağa dönün."
 }

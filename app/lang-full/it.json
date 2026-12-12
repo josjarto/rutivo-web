@@ -220,11 +220,11 @@
   "voiceInDistance": "Tra {d}, {text}",
   "voiceNextStop": "Prossima fermata: {stop}",
   "voiceAlightNext": "{stop} è la tua fermata. Preparati a scendere alla prossima.",
-  "voiceTransferNext": "Scendere alla fermata {stop} e cambiare sulla linea {line}.",
+  "voiceTransferNext": "Scendi a {stop} e cambia per la linea {line}.",
   "voiceAlightNow": "Scendi ora a {stop}.",
   "transferAlert": "Scendi a {stop} · cambio con {line}",
   "oneStopBefore": "Scendi alla prossima fermata: {stop}",
-  "twoStopsBefore": "La tua fermata è {stop}, {n} fermate a sinistra",
+  "twoStopsBefore": "La tua fermata è {stop}, mancano {n} fermate.",
   "stopsBeforeHelp": "Quante fermate prima di scendere o di trasferirsi.",
   "tripAlertsHelp": "Ti avvisa in tempo di raggiungere la fermata dalla tua posizione GPS.",
   "leaveBy": "Partenza alle",
@@ -258,7 +258,7 @@
   "approxLineColor": "Colore approssimativo",
   "muteAll": "Disattiva tutto",
   "unmuteAll": "Riattiva tutto",
-  "voiceTestPhrase": "Ecco come suona la guida: tra 200 metri gira a destra.",
+  "voiceTestPhrase": "Le indicazioni suoneranno così: tra 200 metri, gira a destra.",
   "tileProvider": "Fornitore di piastrelle",
   "activeRegion": "Regione attiva",
   "dataSources": "Origini dei dati",
@@ -465,5 +465,8 @@
   "flScheduledNote": "Orario programmato tipico osservato (≈ stimato); ritardo stimato, nessun orario ufficiale gratuito.",
   "cacheStaleUpdating": "Dati di {n} min fa · aggiornamento…",
   "legalNotice": "Avviso legale",
-  "legalMarksBody": "I distintivi, le icone e i simboli di trasporto mostrati in Rutivo e su rutivo.eu sono disegni propri di Rutivo, creati per identificare modi e linee di trasporto; non sono i loghi ufficiali di alcun operatore o autorità di trasporto. Rutivo è un’app indipendente, senza affiliazione, sponsorizzazione o sostegno degli operatori i cui servizi vengono mostrati. I nomi di operatori, linee e stazioni e i colori di riferimento di ciascuna linea sono usati solo a fini identificativi e informativi e appartengono ai rispettivi titolari. Se un titolare ritiene che un elemento debba essere rimosso o corretto, può scrivere a privacidad@rutivo.eu e la richiesta sarà gestita."
+  "legalMarksBody": "I distintivi, le icone e i simboli di trasporto mostrati in Rutivo e su rutivo.eu sono disegni propri di Rutivo, creati per identificare modi e linee di trasporto; non sono i loghi ufficiali di alcun operatore o autorità di trasporto. Rutivo è un’app indipendente, senza affiliazione, sponsorizzazione o sostegno degli operatori i cui servizi vengono mostrati. I nomi di operatori, linee e stazioni e i colori di riferimento di ciascuna linea sono usati solo a fini identificativi e informativi e appartengono ai rispettivi titolari. Se un titolare ritiene che un elemento debba essere rimosso o corretto, può scrivere a privacidad@rutivo.eu e la richiesta sarà gestita.",
+  "voiceMissing": "Su questo dispositivo non è installata alcuna voce per {lang}. Installa il pacchetto vocale di quella lingua nelle impostazioni di sintesi vocale per ascoltare le indicazioni.",
+  "voiceInstall": "Installa voce",
+  "voiceThen": "Poi, {text}"
 }

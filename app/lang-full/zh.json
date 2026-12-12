@@ -185,5 +185,15 @@
   "flScheduledNote": "观测到的典型计划时间（≈估计）；延误为估计，无免费官方时刻表。",
   "cacheStaleUpdating": "{n} 分钟前的数据 · 更新中…",
   "legalNotice": "法律声明",
-  "legalMarksBody": "Rutivo 和 rutivo.eu 中显示的交通徽标、图标和符号均为 Rutivo 自行设计，用于标识交通方式和线路；它们不是任何运营商或交通管理部门的官方标志。Rutivo 是一款独立应用，与所展示服务的运营商没有任何隶属、赞助或背书关系。运营商、线路和车站名称以及各线路的参考颜色仅用于识别和信息目的，归各自权利人所有。如权利人认为任何元素应予删除或更正，可发送邮件至 privacidad@rutivo.eu，我们会予以处理。"
+  "legalMarksBody": "Rutivo 和 rutivo.eu 中显示的交通徽标、图标和符号均为 Rutivo 自行设计，用于标识交通方式和线路；它们不是任何运营商或交通管理部门的官方标志。Rutivo 是一款独立应用，与所展示服务的运营商没有任何隶属、赞助或背书关系。运营商、线路和车站名称以及各线路的参考颜色仅用于识别和信息目的，归各自权利人所有。如权利人认为任何元素应予删除或更正，可发送邮件至 privacidad@rutivo.eu，我们会予以处理。",
+  "voiceInDistance": "{d}后，{text}",
+  "voiceNextStop": "下一站：{stop}",
+  "voiceAlightNext": "{stop}是您的车站。请准备在下一站下车。",
+  "voiceTransferNext": "在{stop}下车，换乘{line}线。",
+  "voiceAlightNow": "现在在{stop}下车。",
+  "voiceMissing": "此设备上未安装{lang}的语音。请在语音合成设置中安装该语言的语音包，以便收听指示。",
+  "voiceInstall": "安装语音",
+  "voiceThen": "然后，{text}",
+  "twoStopsBefore": "您的车站是{stop}，还剩{n}站。",
+  "voiceTestPhrase": "指示听起来会是这样：200米后右转。"
 }
