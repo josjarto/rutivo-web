@@ -1,7 +1,10 @@
 /* Rutivo · service worker: caché de teselas y del shell para uso sin conexión. */
 
-const SHELL = 'tl-shell-1.9.52';
-const TILES = 'tl-tiles-1.9.52';
+const SHELL = 'tl-shell-1.9.53';
+// Teselas con nombre estable entre versiones (1.9.53): antes la caché se
+// llamaba por versión y cada actualización borraba todas las teselas, así
+// que la primera apertura tras actualizar volvía a esperar a la red.
+const TILES = 'tl-tiles-v1';
 const MAX_TILES = 4000;
 
 const SHELL_FILES = [
@@ -54,19 +57,24 @@ async function cacheFirst(request) {
 }
 
 /**
- * Para el shell de la app: primero red (así una actualización del APK se aplica
- * al instante) y caché como respaldo sin conexión.
+ * Shell: stale-while-revalidate (1.9.53). Se pinta al instante desde la
+ * caché del dispositivo y la red actualiza en segundo plano para la
+ * siguiente apertura; los bundles llevan versión en la URL, así que una
+ * actualización entra en cuanto el index nuevo los pide.
  */
-async function networkFirst(request) {
+async function staleWhileRevalidate(request, event) {
   const cache = await caches.open(SHELL);
-  try {
-    const res = await fetch(request);
+  const hit = await cache.match(request, { ignoreSearch: true });
+  const refresh = fetch(request).then((res) => {
     if (res && res.ok) cache.put(request, res.clone()).catch(() => {});
     return res;
-  } catch (err) {
-    const hit = await cache.match(request, { ignoreSearch: true });
-    return hit || Response.error();
+  }).catch(() => null);
+  if (hit) {
+    if (event) event.waitUntil(refresh);
+    return hit;
   }
+  const res = await refresh;
+  return res || Response.error();
 }
 
 self.addEventListener('fetch', (event) => {
@@ -81,6 +89,6 @@ self.addEventListener('fetch', (event) => {
   // El proxy local nunca se cachea: los datos en vivo deben ser frescos.
   if (url.origin === self.location.origin && url.pathname.startsWith('/proxy')) return;
   if (url.origin === self.location.origin && req.mode !== 'no-cors') {
-    event.respondWith(networkFirst(req));
+    event.respondWith(staleWhileRevalidate(req, event));
   }
 });
