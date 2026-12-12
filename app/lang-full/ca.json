@@ -468,5 +468,20 @@
   "legalMarksBody": "Els distintius, icones i símbols de transport que es mostren a Rutivo i a rutivo.eu són dissenys propis de Rutivo, creats per identificar modes i línies de transport; no són els logotips oficials de cap operador ni autoritat de transport. Rutivo és una aplicació independent, sense afiliació, patrocini ni suport dels operadors els serveis dels quals es mostren. Els noms d’operadors, línies i estacions, i els colors de referència de cada línia, s’usen únicament amb finalitats identificatives i informatives i pertanyen als seus titulars respectius. Si un titular considera que algun element s’ha de retirar o corregir, pot escriure a privacidad@rutivo.eu i s’atendrà.",
   "voiceMissing": "No hi ha cap veu instal·lada per a {lang} en aquest dispositiu. Instal·la el paquet de veu d'aquest idioma als ajustos de síntesi de veu per escoltar les indicacions.",
   "voiceInstall": "Instal·la la veu",
-  "voiceThen": "Després, {text}"
+  "voiceThen": "Després, {text}",
+  "voiceRouteSummary": "Ruta cap a {dest}: {dur}, {dist}.",
+  "voiceArrivalAt": "Arribada a les {time}.",
+  "voiceRemaining": "Queden {dur} i {dist} per arribar.",
+  "voiceAlightAfter": "Baixa a {stop}, d'aquí a {n} parades.",
+  "voiceTransferFull": "Transbord a {stop}: agafa la línia {line}, direcció {head}.",
+  "voiceTransferWalk": "Camina {dist} fins a {stop}.",
+  "voiceWaitEstimate": "Espera estimada de {min} minuts.",
+  "voiceOffRoute": "T'has desviat de la ruta. Recalculant.",
+  "voiceRerouted": "Ruta recalculada.",
+  "voiceDelayed": "Aquest servei porta {min} minuts de retard.",
+  "voiceArrivingIn": "En {d} arribes a {dest}.",
+  "voiceDestLeft": "La destinació queda a la teva esquerra.",
+  "voiceDestRight": "La destinació queda a la teva dreta.",
+  "voiceContinueFor": "Continua per {street} durant {dist}.",
+  "voiceDepartAt": "Surt a les {time}."
 }

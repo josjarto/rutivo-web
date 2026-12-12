@@ -195,5 +195,20 @@
   "voiceInstall": "Sesi yükle",
   "voiceThen": "Sonra, {text}",
   "twoStopsBefore": "Durağınız {stop}, {n} durak kaldı.",
-  "voiceTestPhrase": "Yönergeler şöyle duyulacak: 200 metre sonra sağa dönün."
+  "voiceTestPhrase": "Yönergeler şöyle duyulacak: 200 metre sonra sağa dönün.",
+  "voiceRouteSummary": "{dest} rotası: {dur}, {dist}.",
+  "voiceArrivalAt": "Varış {time}.",
+  "voiceRemaining": "Varışa {dur} ve {dist} kaldı.",
+  "voiceAlightAfter": "{n} durak sonra {stop} durağında in.",
+  "voiceTransferFull": "{stop} durağında aktarma yap: {head} yönünde {line} hattına bin.",
+  "voiceTransferWalk": "{stop} durağına {dist} yürü.",
+  "voiceWaitEstimate": "Tahmini bekleme süresi {min} dakika.",
+  "voiceOffRoute": "Rotadan saptın. Yeniden hesaplanıyor.",
+  "voiceRerouted": "Rota yeniden hesaplandı.",
+  "voiceDelayed": "Bu sefer {min} dakika gecikmeli.",
+  "voiceArrivingIn": "{d} sonra {dest} hedefine varacaksın.",
+  "voiceDestLeft": "Hedef solunda.",
+  "voiceDestRight": "Hedef sağında.",
+  "voiceContinueFor": "{street} üzerinde {dist} devam et.",
+  "voiceDepartAt": "Kalkış {time}."
 }

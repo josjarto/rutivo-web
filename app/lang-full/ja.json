@@ -195,5 +195,20 @@
   "voiceInstall": "音声をインストール",
   "voiceThen": "次に、{text}",
   "twoStopsBefore": "あなたの停留所は{stop}で、あと{n}停留所です。",
-  "voiceTestPhrase": "案内はこのように聞こえます：200メートル先で右に曲がってください。"
+  "voiceTestPhrase": "案内はこのように聞こえます：200メートル先で右に曲がってください。",
+  "voiceRouteSummary": "{dest}へのルート：{dur}、{dist}。",
+  "voiceArrivalAt": "{time}に到着します。",
+  "voiceRemaining": "到着まであと{dur}、{dist}です。",
+  "voiceAlightAfter": "{n}停留所先の{stop}で降りてください。",
+  "voiceTransferFull": "{stop}で乗り換え：{line}線、{head}方面に乗ってください。",
+  "voiceTransferWalk": "{stop}まで{dist}歩いてください。",
+  "voiceWaitEstimate": "待ち時間は約{min}分です。",
+  "voiceOffRoute": "ルートから外れました。再計算しています。",
+  "voiceRerouted": "ルートを再計算しました。",
+  "voiceDelayed": "この便は{min}分遅れています。",
+  "voiceArrivingIn": "あと{d}で{dest}に到着します。",
+  "voiceDestLeft": "目的地は左側です。",
+  "voiceDestRight": "目的地は右側です。",
+  "voiceContinueFor": "{street}を{dist}進んでください。",
+  "voiceDepartAt": "{time}に出発します。"
 }

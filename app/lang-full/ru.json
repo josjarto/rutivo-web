@@ -195,5 +195,20 @@
   "voiceInstall": "Установить голос",
   "voiceThen": "Затем, {text}",
   "twoStopsBefore": "Ваша остановка — {stop}, осталось {n} остановок.",
-  "voiceTestPhrase": "Указания будут звучать так: через 200 метров поверните направо."
+  "voiceTestPhrase": "Указания будут звучать так: через 200 метров поверните направо.",
+  "voiceRouteSummary": "Маршрут до {dest}: {dur}, {dist}.",
+  "voiceArrivalAt": "Прибытие в {time}.",
+  "voiceRemaining": "До прибытия осталось {dur} и {dist}.",
+  "voiceAlightAfter": "Выйдите на остановке {stop} через {n} остановок.",
+  "voiceTransferFull": "Пересадка на {stop}: сядьте на линию {line} в направлении {head}.",
+  "voiceTransferWalk": "Пройдите {dist} до {stop}.",
+  "voiceWaitEstimate": "Ожидаемое время ожидания — {min} минут.",
+  "voiceOffRoute": "Вы отклонились от маршрута. Пересчёт.",
+  "voiceRerouted": "Маршрут пересчитан.",
+  "voiceDelayed": "Этот рейс задерживается на {min} минут.",
+  "voiceArrivingIn": "Через {d} вы прибудете к {dest}.",
+  "voiceDestLeft": "Место назначения слева от вас.",
+  "voiceDestRight": "Место назначения справа от вас.",
+  "voiceContinueFor": "Продолжайте движение по {street} ещё {dist}.",
+  "voiceDepartAt": "Отправление в {time}."
 }

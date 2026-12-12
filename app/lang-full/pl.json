@@ -195,5 +195,20 @@
   "voiceInstall": "Zainstaluj głos",
   "voiceThen": "Następnie, {text}",
   "twoStopsBefore": "Twój przystanek to {stop}, pozostało {n} przystanków.",
-  "voiceTestPhrase": "Wskazówki będą brzmiały tak: za 200 metrów skręć w prawo."
+  "voiceTestPhrase": "Wskazówki będą brzmiały tak: za 200 metrów skręć w prawo.",
+  "voiceRouteSummary": "Trasa do {dest}: {dur}, {dist}.",
+  "voiceArrivalAt": "Przyjazd o {time}.",
+  "voiceRemaining": "Do celu pozostało {dur} i {dist}.",
+  "voiceAlightAfter": "Wysiądź na {stop} za {n} przystanków.",
+  "voiceTransferFull": "Przesiadka na {stop}: wsiądź w linię {line} w kierunku {head}.",
+  "voiceTransferWalk": "Idź {dist} do {stop}.",
+  "voiceWaitEstimate": "Szacowany czas oczekiwania: {min} minut.",
+  "voiceOffRoute": "Zjechałeś z trasy. Przeliczanie.",
+  "voiceRerouted": "Trasa przeliczona.",
+  "voiceDelayed": "Ten kurs ma {min} minut opóźnienia.",
+  "voiceArrivingIn": "Za {d} dotrzesz do {dest}.",
+  "voiceDestLeft": "Cel jest po twojej lewej stronie.",
+  "voiceDestRight": "Cel jest po twojej prawej stronie.",
+  "voiceContinueFor": "Kontynuuj ulicą {street} przez {dist}.",
+  "voiceDepartAt": "Odjazd o {time}."
 }

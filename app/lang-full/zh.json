@@ -195,5 +195,20 @@
   "voiceInstall": "安装语音",
   "voiceThen": "然后，{text}",
   "twoStopsBefore": "您的车站是{stop}，还剩{n}站。",
-  "voiceTestPhrase": "指示听起来会是这样：200米后右转。"
+  "voiceTestPhrase": "指示听起来会是这样：200米后右转。",
+  "voiceRouteSummary": "前往{dest}的路线：{dur}，{dist}。",
+  "voiceArrivalAt": "{time}到达。",
+  "voiceRemaining": "距离到达还有{dur}、{dist}。",
+  "voiceAlightAfter": "在{n}站后的{stop}下车。",
+  "voiceTransferFull": "在{stop}换乘：乘坐{line}线，方向{head}。",
+  "voiceTransferWalk": "步行{dist}到{stop}。",
+  "voiceWaitEstimate": "预计等待{min}分钟。",
+  "voiceOffRoute": "你已偏离路线。正在重新计算。",
+  "voiceRerouted": "路线已重新计算。",
+  "voiceDelayed": "此班次延误{min}分钟。",
+  "voiceArrivingIn": "再过{d}到达{dest}。",
+  "voiceDestLeft": "目的地在你的左侧。",
+  "voiceDestRight": "目的地在你的右侧。",
+  "voiceContinueFor": "沿{street}继续行驶{dist}。",
+  "voiceDepartAt": "{time}出发。"
 }

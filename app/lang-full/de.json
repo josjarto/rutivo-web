@@ -468,5 +468,20 @@
   "legalMarksBody": "Die in Rutivo und auf rutivo.eu gezeigten Verkehrszeichen, Symbole und Icons sind eigene Entwürfe von Rutivo zur Kennzeichnung von Verkehrsmitteln und Linien; sie sind nicht die offiziellen Logos eines Betreibers oder einer Verkehrsbehörde. Rutivo ist eine unabhängige App ohne Verbindung, Sponsoring oder Unterstützung der Betreiber, deren Dienste gezeigt werden. Namen von Betreibern, Linien und Stationen sowie die Referenzfarben jeder Linie werden nur zur Identifizierung und Information verwendet und gehören ihren jeweiligen Inhabern. Wenn ein Inhaber meint, ein Element müsse entfernt oder korrigiert werden, kann er an privacidad@rutivo.eu schreiben; die Anfrage wird bearbeitet.",
   "voiceMissing": "Auf diesem Gerät ist keine Stimme für {lang} installiert. Installiere das Sprachpaket dieser Sprache in den Einstellungen zur Sprachsynthese, um die Anweisungen zu hören.",
   "voiceInstall": "Stimme installieren",
-  "voiceThen": "Danach, {text}"
+  "voiceThen": "Danach, {text}",
+  "voiceRouteSummary": "Route nach {dest}: {dur}, {dist}.",
+  "voiceArrivalAt": "Ankunft um {time}.",
+  "voiceRemaining": "Noch {dur} und {dist} bis zum Ziel.",
+  "voiceAlightAfter": "Steig bei {stop} aus, in {n} Haltestellen.",
+  "voiceTransferFull": "Umsteigen bei {stop}: Nimm die Linie {line} Richtung {head}.",
+  "voiceTransferWalk": "Gehe {dist} bis {stop}.",
+  "voiceWaitEstimate": "Voraussichtliche Wartezeit {min} Minuten.",
+  "voiceOffRoute": "Du hast die Route verlassen. Neuberechnung.",
+  "voiceRerouted": "Route neu berechnet.",
+  "voiceDelayed": "Diese Fahrt hat {min} Minuten Verspätung.",
+  "voiceArrivingIn": "In {d} erreichst du {dest}.",
+  "voiceDestLeft": "Das Ziel ist links von dir.",
+  "voiceDestRight": "Das Ziel ist rechts von dir.",
+  "voiceContinueFor": "Bleib {dist} auf {street}.",
+  "voiceDepartAt": "Abfahrt um {time}."
 }

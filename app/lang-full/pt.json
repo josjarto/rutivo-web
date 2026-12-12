@@ -469,5 +469,20 @@
   "legalMarksBody": "Os distintivos, ícones e símbolos de transporte mostrados no Rutivo e em rutivo.eu são desenhos próprios do Rutivo, criados para identificar modos e linhas de transporte; não são os logótipos oficiais de nenhum operador nem autoridade de transporte. O Rutivo é uma aplicação independente, sem afiliação, patrocínio nem respaldo dos operadores cujos serviços são mostrados. Os nomes de operadores, linhas e estações, e as cores de referência de cada linha, são usados apenas para fins identificativos e informativos e pertencem aos respetivos titulares. Se um titular considerar que algum elemento deve ser retirado ou corrigido, pode escrever para privacidad@rutivo.eu e será atendido.",
   "voiceMissing": "Não há uma voz instalada para {lang} neste dispositivo. Instale o pacote de voz desse idioma nas definições de síntese de voz para ouvir as indicações.",
   "voiceInstall": "Instalar voz",
-  "voiceThen": "Depois, {text}"
+  "voiceThen": "Depois, {text}",
+  "voiceRouteSummary": "Rota para {dest}: {dur}, {dist}.",
+  "voiceArrivalAt": "Chegada às {time}.",
+  "voiceRemaining": "Faltam {dur} e {dist} para chegar.",
+  "voiceAlightAfter": "Desce em {stop}, dentro de {n} paragens.",
+  "voiceTransferFull": "Transbordo em {stop}: apanha a linha {line}, direção {head}.",
+  "voiceTransferWalk": "Caminha {dist} até {stop}.",
+  "voiceWaitEstimate": "Espera estimada de {min} minutos.",
+  "voiceOffRoute": "Desviaste-te da rota. A recalcular.",
+  "voiceRerouted": "Rota recalculada.",
+  "voiceDelayed": "Este serviço tem {min} minutos de atraso.",
+  "voiceArrivingIn": "Em {d} chegas a {dest}.",
+  "voiceDestLeft": "O destino fica à tua esquerda.",
+  "voiceDestRight": "O destino fica à tua direita.",
+  "voiceContinueFor": "Continua por {street} durante {dist}.",
+  "voiceDepartAt": "Parte às {time}."
 }

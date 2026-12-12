@@ -468,5 +468,20 @@
   "legalMarksBody": "Les badges, icônes et symboles de transport affichés dans Rutivo et sur rutivo.eu sont des créations propres à Rutivo, conçues pour identifier les modes et les lignes de transport ; ce ne sont pas les logos officiels d’un opérateur ou d’une autorité de transport. Rutivo est une application indépendante, sans affiliation, parrainage ni approbation des opérateurs dont les services sont affichés. Les noms des opérateurs, des lignes et des stations, ainsi que les couleurs de référence de chaque ligne, sont utilisés uniquement à des fins d’identification et d’information et appartiennent à leurs titulaires respectifs. Si un titulaire estime qu’un élément doit être retiré ou corrigé, il peut écrire à privacidad@rutivo.eu et sa demande sera traitée.",
   "voiceMissing": "Aucune voix n'est installée pour {lang} sur cet appareil. Installez le pack vocal de cette langue dans les paramètres de synthèse vocale pour entendre les indications.",
   "voiceInstall": "Installer la voix",
-  "voiceThen": "Ensuite, {text}"
+  "voiceThen": "Ensuite, {text}",
+  "voiceRouteSummary": "Itinéraire vers {dest} : {dur}, {dist}.",
+  "voiceArrivalAt": "Arrivée à {time}.",
+  "voiceRemaining": "Il reste {dur} et {dist} avant l'arrivée.",
+  "voiceAlightAfter": "Descends à {stop}, dans {n} arrêts.",
+  "voiceTransferFull": "Correspondance à {stop} : prends la ligne {line}, direction {head}.",
+  "voiceTransferWalk": "Marche {dist} jusqu'à {stop}.",
+  "voiceWaitEstimate": "Attente estimée de {min} minutes.",
+  "voiceOffRoute": "Tu t'es écarté de l'itinéraire. Recalcul.",
+  "voiceRerouted": "Itinéraire recalculé.",
+  "voiceDelayed": "Ce service a {min} minutes de retard.",
+  "voiceArrivingIn": "Dans {d}, tu arrives à {dest}.",
+  "voiceDestLeft": "La destination est sur ta gauche.",
+  "voiceDestRight": "La destination est sur ta droite.",
+  "voiceContinueFor": "Continue sur {street} pendant {dist}.",
+  "voiceDepartAt": "Départ à {time}."
 }
