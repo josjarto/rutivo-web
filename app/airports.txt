@@ -6070,3 +6070,6 @@ ZYI|Zunyi Xinzhou Airport|Zunyi|China|27.5895|107.0007
 ZYL|Osmany International Airport|Sylhet Osmani|Bangladesh|24.9632|91.8668
 ZZU|Mzuzu Airport|Mzuzu|Malawi|-11.4447|34.0118
 ZZV|Zanesville Municipal Airport|Zanesville|United States|39.9444|-81.8921
+BER|Berlin Brandenburg Airport|Berlin|Germany|52.3622|13.5006
+TFU|Chengdu Tianfu International Airport|Chengdu|China|30.3125|104.4413
+NQZ|Nursultan Nazarbayev International Airport|Astana|Kazakhstan|51.0222|71.4669
