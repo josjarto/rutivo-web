@@ -348,27 +348,6 @@
   .funcion h3{margin:0 0 7px; font-size:1.12rem; letter-spacing:-.015em}
   .funcion p{margin:0; color:var(--muted); font-size:.96rem}
 
-  /* Precios B2B */
-  .precios{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; perspective:1100px}
-  @media (max-width:980px){ .precios{grid-template-columns:repeat(2,1fr)} }
-  @media (max-width:540px){ .precios{grid-template-columns:1fr} }
-  .precio{
-    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
-    padding:24px 22px; display:flex; flex-direction:column; gap:6px;
-    box-shadow:0 6px 20px rgba(11,21,38,.06);
-    transition:transform .25s ease, box-shadow .25s ease;
-  }
-  .precio:hover{box-shadow:0 20px 38px rgba(11,21,38,.14)}
-  @media (prefers-reduced-motion: reduce){ .precio{transition:none} }
-  .precio.piloto{background:var(--ink); color:var(--bg); border-color:var(--ink)}
-  .precio.piloto .para,.precio.piloto .iva{color:color-mix(in srgb, var(--bg) 72%, transparent)}
-  .precio .plan{font-weight:800; font-size:.85rem; text-transform:uppercase; letter-spacing:.07em; color:var(--cyan)}
-  .precio.piloto .plan{color:var(--cyan-bright)}
-  .precio .cifra{font-size:2rem; font-weight:800; letter-spacing:-.03em; line-height:1.05}
-  .precio .cifra small{font-size:.95rem; font-weight:700; color:var(--muted)}
-  .precio.piloto .cifra small{color:color-mix(in srgb, var(--bg) 72%, transparent)}
-  .precio .para{margin:0; color:var(--muted); font-size:.95rem; flex:1}
-  .precio .iva{font-size:.8rem; font-weight:700; color:var(--muted)}
 
   footer{margin-top:64px; border-top:1px solid var(--line); padding:30px 0 40px; color:var(--muted); font-size:.88rem}
   footer .legal{max-width:820px}
@@ -398,7 +377,7 @@
   .言語 a{text-decoration:none;font-weight:700;font-size:.92rem}
   .言語 a:hover{color:var(--cyan)}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Rutivoは無料ですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。中核機能は無料で、広告も登録もなく、コードはオープンソース（MIT）です。支払うのはサービスを契約する都市や事業者で、旅行者ではありません。"}}, {"@type": "Question", "name": "どの交通をライブで見られますか？", "acceptedAnswer": {"@type": "Answer", "text": "バス、地下鉄、路面電車、列車、公共自転車、飛行機です。220か国・1,979地域で154のライブフィードを利用しています。位置情報が公開されていない場所では、地下鉄は時刻表から推定され、推定であることが明示されます。"}}, {"@type": "Question", "name": "長距離ルートにも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。乗り換えを含むドア・ツー・ドアのルートに加え、長距離では乗り継ぎのあるフライトも利用できます。運航時には実際の時刻を、そうでない場合は明示された推定を表示します。"}}, {"@type": "Question", "name": "オフラインでは？", "acceptedAnswer": {"@type": "Answer", "text": "地図をダウンロードしてルートを保存し、出発アラートを設定して、ウィジェットで次の出発を確認できます。すべてアカウントなしで可能です。"}}, {"@type": "Question", "name": "何語に対応していますか？", "acceptedAnswer": {"@type": "Answer", "text": "98言語に対応しています。カバーするすべての国の言語を含み、案内と音声はあなたの言語で、右から左への表記にも対応しています。"}}, {"@type": "Question", "name": "都市に必要なものは？", "acceptedAnswer": {"@type": "Answer", "text": "€4,900の90日間パイロットで、年間プラン（年額€6,900から、VAT込み）から差し引けます。privacidad@rutivo.eu までご連絡ください。あなたのネットワークで稼働させます。"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Rutivoは無料ですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。中核機能は無料で、広告も登録もなく、コードはオープンソース（MIT）です。支払うのはサービスを契約する都市や事業者で、旅行者ではありません。"}}, {"@type": "Question", "name": "どの交通をライブで見られますか？", "acceptedAnswer": {"@type": "Answer", "text": "バス、地下鉄、路面電車、列車、公共自転車、飛行機です。220か国・1,979地域で154のライブフィードを利用しています。位置情報が公開されていない場所では、地下鉄は時刻表から推定され、推定であることが明示されます。"}}, {"@type": "Question", "name": "長距離ルートにも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。乗り換えを含むドア・ツー・ドアのルートに加え、長距離では乗り継ぎのあるフライトも利用できます。運航時には実際の時刻を、そうでない場合は明示された推定を表示します。"}}, {"@type": "Question", "name": "オフラインでは？", "acceptedAnswer": {"@type": "Answer", "text": "地図をダウンロードしてルートを保存し、出発アラートを設定して、ウィジェットで次の出発を確認できます。すべてアカウントなしで可能です。"}}, {"@type": "Question", "name": "何語に対応していますか？", "acceptedAnswer": {"@type": "Answer", "text": "98言語に対応しています。カバーするすべての国の言語を含み、案内と音声はあなたの言語で、右から左への表記にも対応しています。"}}, {"@type": "Question", "name": "Rutivoへの連絡方法は？", "acceptedAnswer": {"@type": "Answer", "text": "privacidad@rutivo.eu までご連絡ください。Rutivoは無料で、広告も登録もありません。ダウンロードして、リアルタイムで移動しましょう。"}}]}</script>
 </head>
 <body>
 
@@ -526,46 +505,13 @@
         <p>カバーする各国をその言語で：案内、音声、通知を旅行者の言語で。右から左の言語も。</p>
       </article>
       <article class="funcion tilt">
-        <div class="rombo"><div class="caja" style="background:#c8102e"><span class="txt">QR</span></div></div>
-        <h3>フェーズ2：QRとNFC</h3>
-        <p>次のステップに進みたい事業者向け：同じアプリから動的QRとNFCによる乗車券認証。各ネットワークで実装できる可能性として。</p>
+        <div class="rombo"><div class="caja" style="background:#0b1526"><span class="txt">✓</span></div></div>
+        <h3>オフライン・アカウント不要</h3>
+        <p>街の地図をダウンロードし、ルートを保存して、圏外でも移動を続けられます。登録不要、広告なし、MITのオープンソース。あなたのデータはスマートフォンの中にとどまります。</p>
       </article>
     </div>
   </section>
 
-  <!-- ================= PRECIOS B2B ================= -->
-  <section id="precios">
-    <div class="sec-head">
-      <h2>旅行者は払いません。街が払います。</h2>
-      <p>事業者と自治体向け価格、VAT込み：あなたのネットワークを旅行者にライブで。彼らが払ったり登録したりすることなく。</p>
-    </div>
-    <div class="precios">
-      <article class="precio piloto tilt">
-        <span class="plan">90日パイロット</span>
-        <div class="cifra">4.900 €</div>
-        <p class="para">集計利用データであなたのネットワークでRutivoを試すため。継続すれば年間プランから差し引かれます。</p>
-        <span class="iva">VAT込み · 差引可</span>
-      </article>
-      <article class="precio tilt">
-        <span class="plan">エッセンシャル</span>
-        <div class="cifra">6.900 €<small>/年</small></div>
-        <p class="para">アプリを開発せずに交通をライブにしたい小都市と地元事業者。</p>
-        <span class="iva">VAT込み</span>
-      </article>
-      <article class="precio tilt">
-        <span class="plan">シティ</span>
-        <div class="cifra">14.900 €<small>/年</small></div>
-        <p class="para">複数の路線と手段を持つ中規模都市：生きている地図、描かれた交通、都市別利用レポート。</p>
-        <span class="iva">VAT込み</span>
-      </article>
-      <article class="precio tilt">
-        <span class="plan">ネットワーク</span>
-        <div class="cifra">29.900 €<small>/年〜</small></div>
-        <p class="para">サポートと統合優先順位付きの大規模ネットワークと大都市圏コンソーシアム。</p>
-        <span class="iva">VAT込み</span>
-      </article>
-    </div>
-  </section>
 
 
 <!-- extra-info -->
@@ -575,11 +521,11 @@
   </section>
   <section id="para-quien">
     <div class="sec-head"><h2>Rutivoは誰のためか</h2></div>
-    <div class="paraquien"><article><h3>毎日移動する人のために</h3><p>欠かせないものにお金をかけずに時間どおり到着しましょう。バスや地下鉄をライブで確認し、渋滞や障害があるかどうかを知り、出発前にアラートを受け取れます。98言語の中からあなたの言語で。</p></article><article><h3>都市と事業者のために</h3><p>アプリを開発することなく、あなたのネットワークを旅行者にライブで届けましょう。90日間のパイロットは€4,900で、年額€6,900からの年間プラン（VAT込み）から差し引けます。第二段階として、各ネットワークと連携して実装するダイナミックQRとNFCによるチケット認証も用意しています。</p></article></div>
+    <div class="paraquien"><article><h3>毎日移動する人のために</h3><p>欠かせないものにお金をかけずに時間どおり到着しましょう。バスや地下鉄をライブで確認し、渋滞や障害があるかどうかを知り、出発前にアラートを受け取れます。98言語の中からあなたの言語で。</p></article><article><h3>ドア・ツー・ドアのルート</h3><p>徒歩、バス、地下鉄、列車、公共自転車を組み合わせた行程に加え、長距離では飛行機も同じリストで競います。直行便も乗り継ぎ便も。各選択肢には開始ボタンとステップごとの案内があります。</p></article></div>
   </section>
   <section id="faq">
     <div class="sec-head"><h2>よくある質問</h2><p>Rutivoをダウンロードする前によく聞かれること。</p></div>
-    <div class="faq"><details><summary>Rutivoは無料ですか？</summary><p>はい。中核機能は無料で、広告も登録もなく、コードはオープンソース（MIT）です。支払うのはサービスを契約する都市や事業者で、旅行者ではありません。</p></details><details><summary>どの交通をライブで見られますか？</summary><p>バス、地下鉄、路面電車、列車、公共自転車、飛行機です。220か国・1,979地域で154のライブフィードを利用しています。位置情報が公開されていない場所では、地下鉄は時刻表から推定され、推定であることが明示されます。</p></details><details><summary>長距離ルートにも使えますか？</summary><p>はい。乗り換えを含むドア・ツー・ドアのルートに加え、長距離では乗り継ぎのあるフライトも利用できます。運航時には実際の時刻を、そうでない場合は明示された推定を表示します。</p></details><details><summary>オフラインでは？</summary><p>地図をダウンロードしてルートを保存し、出発アラートを設定して、ウィジェットで次の出発を確認できます。すべてアカウントなしで可能です。</p></details><details><summary>何語に対応していますか？</summary><p>98言語に対応しています。カバーするすべての国の言語を含み、案内と音声はあなたの言語で、右から左への表記にも対応しています。</p></details><details><summary>都市に必要なものは？</summary><p>€4,900の90日間パイロットで、年間プラン（年額€6,900から、VAT込み）から差し引けます。privacidad@rutivo.eu までご連絡ください。あなたのネットワークで稼働させます。</p></details></div>
+    <div class="faq"><details><summary>Rutivoは無料ですか？</summary><p>はい。中核機能は無料で、広告も登録もなく、コードはオープンソース（MIT）です。支払うのはサービスを契約する都市や事業者で、旅行者ではありません。</p></details><details><summary>どの交通をライブで見られますか？</summary><p>バス、地下鉄、路面電車、列車、公共自転車、飛行機です。220か国・1,979地域で154のライブフィードを利用しています。位置情報が公開されていない場所では、地下鉄は時刻表から推定され、推定であることが明示されます。</p></details><details><summary>長距離ルートにも使えますか？</summary><p>はい。乗り換えを含むドア・ツー・ドアのルートに加え、長距離では乗り継ぎのあるフライトも利用できます。運航時には実際の時刻を、そうでない場合は明示された推定を表示します。</p></details><details><summary>オフラインでは？</summary><p>地図をダウンロードしてルートを保存し、出発アラートを設定して、ウィジェットで次の出発を確認できます。すべてアカウントなしで可能です。</p></details><details><summary>何語に対応していますか？</summary><p>98言語に対応しています。カバーするすべての国の言語を含み、案内と音声はあなたの言語で、右から左への表記にも対応しています。</p></details><details><summary>Rutivoへの連絡方法は？</summary><p><a href="mailto:privacidad@rutivo.eu">privacidad@rutivo.eu</a> までご連絡ください。Rutivoは無料で、広告も登録もありません。ダウンロードして、リアルタイムで移動しましょう。</p></details></div>
   </section>
 </main>
 
