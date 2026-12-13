@@ -1,0 +1,1188 @@
+<!doctype html>
+<html lang="sr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* Rutivo: idioma del navegador en la portada; la eleccion manual manda. */
+(function(){
+  var SUPPORTED={es:1,en:1,pt:1,fr:1,de:1,it:1,ca:1,gl:1,ru:1,zh:1,ja:1,tr:1,pl:1,nl:1,sv:1,no:1,da:1,fi:1,el:1,cs:1,hu:1,ro:1,uk:1,ar:1,he:1,hi:1,ko:1,th:1,vi:1,id:1,ms:1,tl:1,fa:1,ur:1,bn:1,sw:1,hr:1,sk:1,lt:1,lv:1,et:1,bg:1,sr:1,is:1,eu:1,ka:1,kk:1,am:1,sq:1,sl:1,hy:1,az:1,mn:1,bs:1,cnr:1,be:1,mk:1,mt:1,ga:1,cy:1,lb:1,af:1,uz:1,ky:1,tg:1,tk:1,km:1,lo:1,my:1,ne:1,si:1,ps:1,ckb:1,dv:1,dz:1,ti:1,so:1,mg:1,ha:1,rn:1,rw:1,ny:1,tn:1,st:1,ss:1,ht:1,qu:1,gn:1,pap:1,mi:1,sm:1,to:1,fj:1,bi:1,tpi:1,tet:1,kl:1,fo:1};
+  function primary(tag){return String(tag||'').toLowerCase().split('-')[0];}
+  function stored(){try{var v=localStorage.getItem('rutivo.lang');return SUPPORTED[v]?v:null;}catch(e){return null;}}
+  document.addEventListener('click',function(ev){
+    var a=ev.target&&ev.target.closest?ev.target.closest('.idiomas a'):null;
+    if(!a)return;
+    try{
+      var p=new URL(a.href,location.href).pathname;
+      var m=p.match(/^\/([a-z]{2,3})\/?$/);
+      var lang=m&&SUPPORTED[m[1]]?m[1]:(p==='/'?'es':null);
+      if(lang)localStorage.setItem('rutivo.lang',lang);
+    }catch(e){}
+  },true);
+  var current=primary(document.documentElement.lang)||'es';
+  if(current!=='es')return; /* en una landing no se redirige */
+  if(/bot|crawl|spider|slurp|headless|lighthouse/i.test(navigator.userAgent||''))return;
+  var target=stored();
+  if(!target){
+    var prefs=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];
+    for(var i=0;i<prefs.length;i++){var p=primary(prefs[i]);if(SUPPORTED[p]){target=p;break;}}
+    if(!target)target='en';
+  }
+  if(target&&target!=='es'){
+    location.replace('/'+target+'/'+location.search+location.hash);
+  }
+})();
+</script>
+<title>Rutivo: јавни превоз у реалном времену | Бесплатна апликација</title>
+<meta name="description" content="Бесплатна апликација без огласа за праћење аутобуса, метроа, возова, јавних бицикала и авиона у реалном времену, са рутама, следећим полаsцима, сметњама и мапама ван мреже. 1.979 градова у 220 земаља.">
+<meta name="theme-color" content="#071426">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://rutivo.eu/sr/">
+<link rel="alternate" hreflang="es" href="https://rutivo.eu/">
+<link rel="alternate" hreflang="en" href="https://rutivo.eu/en/">
+<link rel="alternate" hreflang="pt" href="https://rutivo.eu/pt/">
+<link rel="alternate" hreflang="fr" href="https://rutivo.eu/fr/">
+<link rel="alternate" hreflang="de" href="https://rutivo.eu/de/">
+<link rel="alternate" hreflang="it" href="https://rutivo.eu/it/">
+<link rel="alternate" hreflang="ca" href="https://rutivo.eu/ca/">
+<link rel="alternate" hreflang="gl" href="https://rutivo.eu/gl/">
+<link rel="alternate" hreflang="ru" href="https://rutivo.eu/ru/">
+<link rel="alternate" hreflang="zh-Hans" href="https://rutivo.eu/zh/">
+<link rel="alternate" hreflang="ja" href="https://rutivo.eu/ja/">
+<link rel="alternate" hreflang="tr" href="https://rutivo.eu/tr/">
+<link rel="alternate" hreflang="pl" href="https://rutivo.eu/pl/">
+<link rel="alternate" hreflang="nl" href="https://rutivo.eu/nl/">
+<link rel="alternate" hreflang="sv" href="https://rutivo.eu/sv/">
+<link rel="alternate" hreflang="no" href="https://rutivo.eu/no/">
+<link rel="alternate" hreflang="da" href="https://rutivo.eu/da/">
+<link rel="alternate" hreflang="fi" href="https://rutivo.eu/fi/">
+<link rel="alternate" hreflang="el" href="https://rutivo.eu/el/">
+<link rel="alternate" hreflang="cs" href="https://rutivo.eu/cs/">
+<link rel="alternate" hreflang="hu" href="https://rutivo.eu/hu/">
+<link rel="alternate" hreflang="ro" href="https://rutivo.eu/ro/">
+<link rel="alternate" hreflang="uk" href="https://rutivo.eu/uk/">
+<link rel="alternate" hreflang="ar" href="https://rutivo.eu/ar/">
+<link rel="alternate" hreflang="he" href="https://rutivo.eu/he/">
+<link rel="alternate" hreflang="hi" href="https://rutivo.eu/hi/">
+<link rel="alternate" hreflang="ko" href="https://rutivo.eu/ko/">
+<link rel="alternate" hreflang="th" href="https://rutivo.eu/th/">
+<link rel="alternate" hreflang="vi" href="https://rutivo.eu/vi/">
+<link rel="alternate" hreflang="id" href="https://rutivo.eu/id/">
+<link rel="alternate" hreflang="ms" href="https://rutivo.eu/ms/">
+<link rel="alternate" hreflang="tl" href="https://rutivo.eu/tl/">
+<link rel="alternate" hreflang="fa" href="https://rutivo.eu/fa/">
+<link rel="alternate" hreflang="ur" href="https://rutivo.eu/ur/">
+<link rel="alternate" hreflang="bn" href="https://rutivo.eu/bn/">
+<link rel="alternate" hreflang="sw" href="https://rutivo.eu/sw/">
+<link rel="alternate" hreflang="hr" href="https://rutivo.eu/hr/">
+<link rel="alternate" hreflang="sk" href="https://rutivo.eu/sk/">
+<link rel="alternate" hreflang="lt" href="https://rutivo.eu/lt/">
+<link rel="alternate" hreflang="lv" href="https://rutivo.eu/lv/">
+<link rel="alternate" hreflang="et" href="https://rutivo.eu/et/">
+<link rel="alternate" hreflang="bg" href="https://rutivo.eu/bg/">
+<link rel="alternate" hreflang="sr" href="https://rutivo.eu/sr/">
+<link rel="alternate" hreflang="is" href="https://rutivo.eu/is/">
+<link rel="alternate" hreflang="eu" href="https://rutivo.eu/eu/">
+<link rel="alternate" hreflang="ka" href="https://rutivo.eu/ka/">
+<link rel="alternate" hreflang="kk" href="https://rutivo.eu/kk/">
+<link rel="alternate" hreflang="am" href="https://rutivo.eu/am/">
+<link rel="alternate" hreflang="sq" href="https://rutivo.eu/sq/">
+<link rel="alternate" hreflang="sl" href="https://rutivo.eu/sl/">
+<link rel="alternate" hreflang="hy" href="https://rutivo.eu/hy/">
+<link rel="alternate" hreflang="az" href="https://rutivo.eu/az/">
+<link rel="alternate" hreflang="mn" href="https://rutivo.eu/mn/">
+<link rel="alternate" hreflang="bs" href="https://rutivo.eu/bs/">
+<link rel="alternate" hreflang="cnr" href="https://rutivo.eu/cnr/">
+<link rel="alternate" hreflang="be" href="https://rutivo.eu/be/">
+<link rel="alternate" hreflang="mk" href="https://rutivo.eu/mk/">
+<link rel="alternate" hreflang="mt" href="https://rutivo.eu/mt/">
+<link rel="alternate" hreflang="ga" href="https://rutivo.eu/ga/">
+<link rel="alternate" hreflang="cy" href="https://rutivo.eu/cy/">
+<link rel="alternate" hreflang="lb" href="https://rutivo.eu/lb/">
+<link rel="alternate" hreflang="af" href="https://rutivo.eu/af/">
+<link rel="alternate" hreflang="uz" href="https://rutivo.eu/uz/">
+<link rel="alternate" hreflang="ky" href="https://rutivo.eu/ky/">
+<link rel="alternate" hreflang="tg" href="https://rutivo.eu/tg/">
+<link rel="alternate" hreflang="tk" href="https://rutivo.eu/tk/">
+<link rel="alternate" hreflang="km" href="https://rutivo.eu/km/">
+<link rel="alternate" hreflang="lo" href="https://rutivo.eu/lo/">
+<link rel="alternate" hreflang="my" href="https://rutivo.eu/my/">
+<link rel="alternate" hreflang="ne" href="https://rutivo.eu/ne/">
+<link rel="alternate" hreflang="si" href="https://rutivo.eu/si/">
+<link rel="alternate" hreflang="ps" href="https://rutivo.eu/ps/">
+<link rel="alternate" hreflang="ckb" href="https://rutivo.eu/ckb/">
+<link rel="alternate" hreflang="dv" href="https://rutivo.eu/dv/">
+<link rel="alternate" hreflang="dz" href="https://rutivo.eu/dz/">
+<link rel="alternate" hreflang="ti" href="https://rutivo.eu/ti/">
+<link rel="alternate" hreflang="so" href="https://rutivo.eu/so/">
+<link rel="alternate" hreflang="mg" href="https://rutivo.eu/mg/">
+<link rel="alternate" hreflang="ha" href="https://rutivo.eu/ha/">
+<link rel="alternate" hreflang="rn" href="https://rutivo.eu/rn/">
+<link rel="alternate" hreflang="rw" href="https://rutivo.eu/rw/">
+<link rel="alternate" hreflang="ny" href="https://rutivo.eu/ny/">
+<link rel="alternate" hreflang="tn" href="https://rutivo.eu/tn/">
+<link rel="alternate" hreflang="st" href="https://rutivo.eu/st/">
+<link rel="alternate" hreflang="ss" href="https://rutivo.eu/ss/">
+<link rel="alternate" hreflang="ht" href="https://rutivo.eu/ht/">
+<link rel="alternate" hreflang="qu" href="https://rutivo.eu/qu/">
+<link rel="alternate" hreflang="gn" href="https://rutivo.eu/gn/">
+<link rel="alternate" hreflang="pap" href="https://rutivo.eu/pap/">
+<link rel="alternate" hreflang="mi" href="https://rutivo.eu/mi/">
+<link rel="alternate" hreflang="sm" href="https://rutivo.eu/sm/">
+<link rel="alternate" hreflang="to" href="https://rutivo.eu/to/">
+<link rel="alternate" hreflang="fj" href="https://rutivo.eu/fj/">
+<link rel="alternate" hreflang="bi" href="https://rutivo.eu/bi/">
+<link rel="alternate" hreflang="tpi" href="https://rutivo.eu/tpi/">
+<link rel="alternate" hreflang="tet" href="https://rutivo.eu/tet/">
+<link rel="alternate" hreflang="kl" href="https://rutivo.eu/kl/">
+<link rel="alternate" hreflang="fo" href="https://rutivo.eu/fo/">
+<link rel="alternate" hreflang="x-default" href="https://rutivo.eu/">
+<meta property="og:site_name" content="Rutivo">
+<meta property="og:locale" content="sr">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="Vídeo de demostración de Rutivo: un móvil con la app en un paseo junto al río">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://rutivo.eu/#site","url":"https://rutivo.eu/","name":"Rutivo","inLanguage":["es", "en", "pt", "fr", "de", "it", "ca", "gl", "ru", "zh-Hans", "ja", "tr", "pl", "nl", "sv", "no", "da", "fi", "el", "cs", "hu", "ro", "uk", "ar", "he", "hi", "ko", "th", "vi", "id", "ms", "tl", "fa", "ur", "bn", "sw", "hr", "sk", "lt", "lv", "et", "bg", "sr", "is", "eu", "ka", "kk", "am", "sq", "sl", "hy", "az", "mn", "bs", "cnr", "be", "mk", "mt", "ga", "cy", "lb", "af", "uz", "ky", "tg", "tk", "km", "lo", "my", "ne", "si", "ps", "ckb", "dv", "dz", "ti", "so", "mg", "ha", "rn", "rw", "ny", "tn", "st", "ss", "ht", "qu", "gn", "pap", "mi", "sm", "to", "fj", "bi", "tpi", "tet", "kl", "fo"],"sameAs":["https://www.facebook.com/share/1JPJA26NAL/","https://www.instagram.com/rutivoapp","https://www.tiktok.com/@rutivoapp","https://www.youtube.com/@rutivoapp","https://www.linkedin.com/in/rutivo-undefined-0100b4454","https://x.com/rutivoapp","https://www.threads.com/@rutivoapp"]},{"@type":"MobileApplication","name":"Rutivo","url":"https://rutivo.eu/","image":"https://rutivo.eu/og.png","operatingSystem":"Android 7.0+","softwareVersion":"1.9.66","applicationCategory":"TravelApplication","description":"Бесплатна апликација без огласа за праћење аутобуса, метроа, возова, јавних бицикала и авиона у реалном времену, са рутама, следећим полаsцима, сметњама и мапама ван мреже. 1.979 градова у 220 земаља.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"license":"https://opensource.org/license/mit","inLanguage":["es", "en", "pt", "fr", "de", "it", "ca", "gl", "ru", "zh-Hans", "ja", "tr", "pl", "nl", "sv", "no", "da", "fi", "el", "cs", "hu", "ro", "uk", "ar", "he", "hi", "ko", "th", "vi", "id", "ms", "tl", "fa", "ur", "bn", "sw", "hr", "sk", "lt", "lv", "et", "bg", "sr", "is", "eu", "ka", "kk", "am", "sq", "sl", "hy", "az", "mn", "bs", "cnr", "be", "mk", "mt", "ga", "cy", "lb", "af", "uz", "ky", "tg", "tk", "km", "lo", "my", "ne", "si", "ps", "ckb", "dv", "dz", "ti", "so", "mg", "ha", "rn", "rw", "ny", "tn", "st", "ss", "ht", "qu", "gn", "pap", "mi", "sm", "to", "fj", "bi", "tpi", "tet", "kl", "fo"]},{"@type":"VideoObject","name":"Rutivo en acción","description":"Demostración de Rutivo, la app de transporte público en tiempo real.","thumbnailUrl":"https://rutivo.eu/rutivo-demo.jpg","contentUrl":"https://rutivo.eu/rutivo-demo.mp4","uploadDate":"2026-12-02","duration":"PT10S"}]}</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rutivo: јавни превоз у реалном времену | Бесплатна апликација">
+<meta property="og:description" content="Бесплатна апликација без огласа за праћење аутобуса, метроа, возова, јавних бицикала и авиона у реалном времену, са рутама, следећим полаsцима, сметњама и мапама ван мреже. 1.979 градова у 220 земаља.">
+<meta property="og:url" content="https://rutivo.eu/sr/">
+<meta property="og:image" content="https://rutivo.eu/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%20width%3D%22512%22%20height%3D%22512%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230f172a%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23082f49%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22line%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2322d3ee%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2338bdf8%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22url%28%23bg%29%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%22188%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M136%20352c0-58%2042-96%20120-96s120-38%20120-96%22%20fill%3D%22none%22%20stroke%3D%22url%28%23line%29%22%20stroke-width%3D%2230%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22136%22%20cy%3D%22352%22%20r%3D%2234%22%20fill%3D%22%230b1220%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%2218%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22376%22%20cy%3D%22160%22%20r%3D%2234%22%20fill%3D%22%230b1220%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%2218%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%2220%22%20fill%3D%22%23e0feff%22%2F%3E%0A%3C%2Fsvg%3E">
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#eef2f6; --surface:#ffffff; --surface2:#e6edf4;
+    --ink:#0b1526; --muted:#4c5b6e; --line:#d3dde7;
+    --cyan:#0098b8; --cyan-bright:#00c2e0; --cyan-ink:#ffffff;
+    --red:#e2001a; --green:#0a8a4b;
+    --panel:rgba(255,255,255,.92); --panel-line:rgba(11,21,38,.12);
+    --shadow:0 18px 44px rgba(11,21,38,.22);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#081120; --surface:#0e1a2e; --surface2:#13233c;
+      --ink:#eef4fb; --muted:#a7b8cc; --line:#223650;
+      --cyan:#00b7d4; --cyan-bright:#2fd4f2;
+      --panel:rgba(9,18,33,.9); --panel-line:rgba(238,244,251,.16);
+      --shadow:0 18px 44px rgba(0,0,0,.5);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{overflow-x:clip}
+  html{scroll-behavior:smooth; background:#071426}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height:1.5; -webkit-font-smoothing:antialiased;
+    padding-bottom:calc(max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 68px);
+  }
+  @media (min-width:760px){ body{padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))} }
+  a{color:inherit}
+  button{font:inherit; min-height:40px; cursor:pointer}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 20px}
+
+  /* ---------- Todo sobre el fondo: sin barra superior ---------- */
+  .btn{
+    display:inline-flex; align-items:center; gap:9px; justify-content:center;
+    background:var(--cyan); color:var(--cyan-ink); font-weight:800; text-decoration:none;
+    border:0; border-radius:999px; padding:12px 22px; font-size:1rem; min-height:48px;
+    box-shadow:0 10px 26px rgba(0,152,184,.38);
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+  }
+  .btn:hover{background:var(--cyan-bright); transform:translateY(-1px)}
+  .btn:active{transform:translateY(0)}
+  .btn svg{flex:none}
+  .btn-ghost{
+    background:rgba(9,18,33,.55); color:#eaf3fb; border:1px solid rgba(234,243,251,.4);
+    box-shadow:none;
+  }
+  .btn-ghost:hover{background:rgba(14,32,56,.75)}
+
+  /* ---------- Héroe: planeta en rotación, contenido en flujo sobre él ----------
+     En flujo (no anclado en absoluto): el héroe crece con su contenido y nunca
+     recorta ni esconde el titular al abrir, sea cual sea el alto de pantalla. */
+  .hero{
+    position:relative; overflow:hidden; isolation:isolate;
+    display:flex; flex-direction:column;
+    min-height:100vh; min-height:100svh;
+    padding:calc(16px + env(safe-area-inset-top,0px)) max(20px, calc((100vw - 1180px)/2 + 20px)) 26px;
+    background:
+      radial-gradient(1100px 640px at 72% 42%, #14365c 0%, rgba(20,54,92,0) 62%),
+      radial-gradient(700px 500px at 12% 88%, #0d2c4a 0%, rgba(13,44,74,0) 60%),
+      linear-gradient(180deg, #071426 0%, #0a1e38 55%, #081831 100%);
+    color:#eef4fb;
+  }
+  #planeta{
+    position:absolute; inset:0; width:100%; height:100%; display:block; z-index:0;
+    cursor:grab; touch-action:pan-y;
+  }
+  #planeta:active{cursor:grabbing}
+  .hero-scrim{
+    position:absolute; inset:0; pointer-events:none; z-index:1;
+    background:
+      linear-gradient(90deg, rgba(4,12,24,.55) 0%, rgba(4,12,24,.18) 42%, rgba(4,12,24,0) 62%),
+      linear-gradient(0deg, rgba(4,12,24,.55) 0%, rgba(4,12,24,0) 34%),
+      linear-gradient(180deg, rgba(4,12,24,.35) 0%, rgba(4,12,24,0) 18%);
+  }
+  /* Fila superior flotante: marca y controles, sin banda ni fondo */
+  .hero-top{
+    position:relative; z-index:5;
+    display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.3rem;
+    letter-spacing:-.02em; text-decoration:none; color:#fff;
+    text-shadow:0 2px 14px rgba(2,8,18,.6);
+  }
+  .brand svg{display:block; border-radius:9px; box-shadow:0 4px 14px rgba(2,8,18,.5)}
+  .chip-vivo{
+    font-size:.78rem; font-weight:700; color:rgba(214,231,247,.92);
+    border:1px dashed rgba(214,231,247,.45); border-radius:999px; padding:5px 11px; white-space:nowrap;
+    background:rgba(9,18,33,.4);
+  }
+  .hero-top .spacer{flex:1}
+  .planeta-controls{display:flex; align-items:center; gap:8px}
+  .btn-pausa{
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(9,18,33,.65); color:#eaf3fb; font-weight:800; font-size:.9rem;
+    border:1px solid rgba(234,243,251,.32); border-radius:999px; padding:9px 17px; min-height:42px;
+    transition:background .15s ease, border-color .15s ease;
+  }
+  .btn-pausa:hover{background:rgba(14,32,56,.85); border-color:rgba(234,243,251,.55)}
+  .btn-pausa svg{flex:none}
+  .pista-giro{
+    font-size:.76rem; font-weight:700; color:rgba(214,231,247,.85);
+    background:rgba(9,18,33,.45); border-radius:999px; padding:5px 11px;
+  }
+  @media (max-width:760px){ .pista-giro{display:none} .chip-vivo{font-size:.7rem} }
+
+  /* Titular, botón, cifras y redes: directamente sobre el planeta */
+  .hero-content{
+    position:relative; z-index:5; max-width:540px;
+    margin:auto 0; padding:44px 0 30px;
+    text-shadow:0 2px 18px rgba(2,8,18,.55);
+  }
+  .hero-content h1{
+    margin:0 0 12px; font-size:clamp(2.3rem, 5.4vw, 3.6rem); line-height:1.03;
+    letter-spacing:-.03em; font-weight:800; color:#fff;
+  }
+  .hero-content h1 .vivo{color:#2fd4f2; white-space:nowrap}
+  .hero-content p{margin:0 0 22px; font-size:1.1rem; color:rgba(226,238,250,.94); font-weight:500; max-width:48ch}
+  .hero-ctas{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:24px}
+  .stats{
+    display:grid; grid-template-columns:repeat(4,auto); justify-content:start; gap:14px 30px;
+    border-top:1px solid rgba(234,243,251,.28); padding-top:16px;
+  }
+  .stat b{display:block; font-size:1.4rem; font-weight:800; letter-spacing:-.02em; line-height:1.1; color:#fff}
+  .stat span{font-size:.78rem; color:rgba(199,218,238,.9); font-weight:600; line-height:1.25; display:block}
+  .social-hero{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:22px}
+  .social-hero .titulo{font-weight:800; font-size:.92rem; color:#fff}
+  .social-hero .titulo span{color:#2fd4f2}
+  .social-hero ul{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:7px}
+  .social-hero a{
+    width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    color:#eaf3fb; border:1px solid rgba(234,243,251,.35); background:rgba(9,18,33,.5);
+    text-decoration:none; transition:color .15s ease, border-color .15s ease, transform .15s ease, background .15s ease;
+  }
+  .social-hero a:hover{color:#2fd4f2; border-color:#2fd4f2; background:rgba(14,32,56,.8); transform:translateY(-1px)}
+  .social-hero svg{width:17px; height:17px; display:block}
+
+  .hero-bottom{position:relative; z-index:5; display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+  .nota-simulados{
+    background:rgba(9,18,33,.7); color:#eaf3fb; font-size:.8rem; font-weight:700;
+    border:1px solid rgba(234,243,251,.18); border-radius:999px; padding:8px 14px;
+    display:flex; align-items:center; gap:8px; max-width:100%;
+  }
+  .nota-simulados .punto{width:8px; height:8px; border-radius:50%; background:#ffb020; flex:none}
+
+  @media (max-width:760px){
+    .hero{padding-left:16px; padding-right:16px; padding-bottom:104px} /* hueco para la franja de descarga */
+    .planeta-controls{margin-left:auto}
+    .btn-pausa{font-size:.82rem; padding:7px 13px; min-height:38px}
+    .hero-content{margin-top:auto; padding:23svh 0 18px; max-width:none}
+    .hero-content h1{font-size:2.05rem; margin-bottom:8px}
+    .hero-content p{font-size:1rem; margin-bottom:16px}
+    .hero-ctas{flex-wrap:nowrap; margin-bottom:18px}
+    .hero-ctas .btn{padding:11px 16px; font-size:.95rem; white-space:nowrap}
+    .stats{grid-template-columns:repeat(4,1fr); gap:8px; padding-top:13px}
+    .stat b{font-size:1.12rem}
+    .stat span{font-size:.68rem}
+    .social-hero{margin-top:16px}
+    .nota-simulados{font-size:.74rem}
+  }
+  /* Pantallas bajas: menos aire, todo sigue visible al abrir */
+  @media (max-height:560px){
+    .hero-content{padding-top:20px; padding-bottom:16px}
+    .hero-content h1{font-size:2rem}
+  }
+
+  /* Rombos de línea (distintivo propio, estilo señalética) */
+  .rombo{width:40px; height:40px; filter:drop-shadow(0 5px 7px rgba(11,21,38,.35))}
+  .rombo .caja{
+    width:30px; height:30px; margin:5px; border-radius:7px; transform:rotate(45deg);
+    display:flex; align-items:center; justify-content:center; border:2px solid #fff;
+  }
+  .rombo .txt{transform:rotate(-45deg); color:#fff; font-weight:800; font-size:.8rem; line-height:1; letter-spacing:-.02em}
+
+  /* ---------- Secciones ---------- */
+  section{padding:64px 0 8px; scroll-margin-top:12px}
+  .sec-head{max-width:720px; margin-bottom:28px}
+  .sec-head h2{margin:0 0 10px; font-size:clamp(1.7rem,3.6vw,2.3rem); letter-spacing:-.025em; line-height:1.12; font-weight:800}
+  .sec-head p{margin:0; color:var(--muted); font-size:1.05rem; font-weight:500}
+
+  .funciones{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; perspective:1100px}
+  @media (max-width:900px){ .funciones{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:580px){ .funciones{grid-template-columns:1fr} }
+  .funcion{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px; box-shadow:0 6px 20px rgba(11,21,38,.06);
+    transition:transform .25s ease, box-shadow .25s ease;
+    transform-style:preserve-3d;
+  }
+  .funcion:hover{box-shadow:0 20px 38px rgba(11,21,38,.14)}
+  @media (prefers-reduced-motion: reduce){ .funcion{transition:none} }
+  .funcion .rombo{margin-bottom:14px}
+  .funcion h3{margin:0 0 7px; font-size:1.12rem; letter-spacing:-.015em}
+  .funcion p{margin:0; color:var(--muted); font-size:.96rem}
+
+  /* Precios B2B */
+  .precios{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; perspective:1100px}
+  @media (max-width:980px){ .precios{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:540px){ .precios{grid-template-columns:1fr} }
+  .precio{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:24px 22px; display:flex; flex-direction:column; gap:6px;
+    box-shadow:0 6px 20px rgba(11,21,38,.06);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .precio:hover{box-shadow:0 20px 38px rgba(11,21,38,.14)}
+  @media (prefers-reduced-motion: reduce){ .precio{transition:none} }
+  .precio.piloto{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+  .precio.piloto .para,.precio.piloto .iva{color:color-mix(in srgb, var(--bg) 72%, transparent)}
+  .precio .plan{font-weight:800; font-size:.85rem; text-transform:uppercase; letter-spacing:.07em; color:var(--cyan)}
+  .precio.piloto .plan{color:var(--cyan-bright)}
+  .precio .cifra{font-size:2rem; font-weight:800; letter-spacing:-.03em; line-height:1.05}
+  .precio .cifra small{font-size:.95rem; font-weight:700; color:var(--muted)}
+  .precio.piloto .cifra small{color:color-mix(in srgb, var(--bg) 72%, transparent)}
+  .precio .para{margin:0; color:var(--muted); font-size:.95rem; flex:1}
+  .precio .iva{font-size:.8rem; font-weight:700; color:var(--muted)}
+
+  footer{margin-top:64px; border-top:1px solid var(--line); padding:30px 0 40px; color:var(--muted); font-size:.88rem}
+  footer .legal{max-width:820px}
+  footer p{margin:0 0 10px}
+  footer a{font-weight:700}
+  .redes-pie{display:flex; flex-wrap:wrap; gap:8px 18px; margin:0 0 18px; padding:0; list-style:none}
+  .redes-pie a{
+    display:inline-flex; align-items:center; gap:7px; text-decoration:none; color:var(--ink);
+    font-size:.92rem; min-height:36px;
+  }
+  .redes-pie a:hover{color:var(--cyan)}
+  .redes-pie svg{width:16px; height:16px; display:block; flex:none}
+
+  /* Franja de descarga (móvil), como en la web limitada */
+  .franja{
+    position:fixed; left:0; right:0; bottom:0; z-index:50;
+    background:var(--surface); border-top:1px solid var(--panel-line);
+    padding:10px 16px calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    display:flex; align-items:center; gap:12px;
+  }
+  .franja .txt{flex:1; min-width:0}
+  .franja .txt b{display:block; font-size:.95rem; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .franja .txt span{font-size:.79rem; color:var(--muted); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block}
+  .franja .btn{padding:11px 18px; min-height:46px}
+  @media (min-width:760px){ .franja{display:none} }
+  .idiomas{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 18px;padding:0;list-style:none}
+  .idiomas a{text-decoration:none;font-weight:700;font-size:.92rem}
+  .idiomas a:hover{color:var(--cyan)}
+</style>
+</head>
+<body>
+
+<!-- ================= HÉROE: TODO SOBRE EL PLANETA, SIN BARRA SUPERIOR ================= -->
+<div class="hero" id="hero">
+  <canvas id="planeta" role="img" aria-label="Planeta Tierra ilustrativo en rotación suave, con aviones volando entre ciudades y rombos de colores de líneas flotando alrededor"></canvas>
+  <div class="hero-scrim"></div>
+
+  <div class="hero-top">
+    <a class="brand" href="#hero" aria-label="Rutivo, inicio">
+      <!-- Logo oficial de la app (app/public/icon.svg), sin redibujar -->
+      <svg width="38" height="38" viewBox="0 0 512 512" role="img" aria-label="Logo de Rutivo">
+<defs>
+    <linearGradient id="rutivo-bg-1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#082f49"/>
+    </linearGradient>
+    <linearGradient id="rutivo-line-1" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#rutivo-bg-1)"/>
+  <circle cx="256" cy="256" r="188" fill="none" stroke="#22d3ee" stroke-opacity=".14" stroke-width="2"/>
+  <path d="M136 352c0-58 42-96 120-96s120-38 120-96" fill="none" stroke="url(#rutivo-line-1)" stroke-width="30" stroke-linecap="round"/>
+  <circle cx="136" cy="352" r="34" fill="#0b1220" stroke="#22d3ee" stroke-width="18"/>
+  <circle cx="376" cy="160" r="34" fill="#0b1220" stroke="#38bdf8" stroke-width="18"/>
+  <circle cx="256" cy="256" r="20" fill="#e0feff"/>
+      </svg>
+      Rutivo
+    </a>
+    <span class="chip-vivo">Превоз уживо · бесплатно</span>
+    <div class="spacer"></div>
+    <div class="planeta-controls">
+      <span class="pista-giro">Превуците планету да је окренете</span>
+      <button type="button" class="btn-pausa" id="btnPausa" aria-pressed="false">
+        <svg id="iconoPausa" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+        <span id="textoPausa">Паузирај ротацију</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <h1>Ваш град, <span class="vivo">уживо.</span></h1>
+    <p>Метро, аутобус, воз и авион крећу се по мапи у 220 земаља, у реалном времену. Бесплатно, без регистрације и без огласа. Веб вам показује живи свет; апликација вас води.</p>
+    <div class="hero-ctas">
+      <a class="btn" href="https://play.google.com/store/apps/details?id=eu.rutivo" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3.5v17c0 .8.9 1.3 1.6.9l13.7-8.5c.6-.4.6-1.4 0-1.8L5.6 2.6C4.9 2.2 4 2.7 4 3.5z"/></svg>
+        Преузмите апликацију
+      </a>
+      <a class="btn btn-ghost" href="#funciones">Погледајте шта ради</a>
+    </div>
+    <div class="stats" aria-label="Cobertura de Rutivo">
+      <div class="stat"><b>1.979</b><span>региона</span></div>
+      <div class="stat"><b>220</b><span>земаља</span></div>
+      <div class="stat"><b>154</b><span>извора уживо</span></div>
+      <div class="stat"><b>98</b><span>језика</span></div>
+    </div>
+    <nav class="social-hero" aria-label="Rutivo en redes sociales">
+      <span class="titulo">Rutivo на друштвеним мрежама</span>
+      <ul>
+        <li><a href="https://www.facebook.com/share/1JPJA26NAL/" target="_blank" rel="noopener" aria-label="Rutivo en Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg></a></li>
+        <li><a href="https://www.instagram.com/rutivoapp" target="_blank" rel="noopener" aria-label="Rutivo en Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r="1.15" fill="currentColor" stroke="none"/></svg></a></li>
+        <li><a href="https://www.tiktok.com/@rutivoapp" target="_blank" rel="noopener" aria-label="Rutivo en TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2 1.8 3.4 3.9 3.6v3c-1.5 0-2.9-.5-3.9-1.3v6.2c0 3.4-2.4 5.5-5.4 5.5A5.3 5.3 0 0 1 5.9 14.7c0-3 2.3-5.3 5.4-5.3l1 .1v3.1a2.3 2.3 0 1 0 1.3 2.2V3h3z"/></svg></a></li>
+        <li><a href="https://www.youtube.com/@rutivoapp" target="_blank" rel="noopener" aria-label="Rutivo en YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8zM10 15.2V8.8L15.5 12z"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/rutivo-undefined-0100b4454" target="_blank" rel="noopener" aria-label="Rutivo en LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.6H4V20h2.9zM5.4 7.3a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4zM20 13.4c0-3-1.6-4.9-4.2-4.9-1.5 0-2.4.7-3 1.5V8.6H10V20h2.9v-5.7c0-1.2.5-2 1.7-2 1.1 0 1.6.8 1.6 2V20H20z"/></svg></a></li>
+        <li><a href="https://x.com/rutivoapp" target="_blank" rel="noopener" aria-label="Rutivo en X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L2.5 3h6.4l4.4 5.9L17.8 3zm-1.1 16.1h1.7L7.6 4.8H5.8l10.9 14.3z"/></svg></a></li>
+        <li><a href="https://www.threads.com/@rutivoapp" target="_blank" rel="noopener" aria-label="Rutivo en Threads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-3-2-5-4.5-5S12 9.2 12 12.2s1.8 4.3 4 4.3c1.8 0 3-1.3 3-3"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="hero-bottom">
+    <div class="nota-simulados"><span class="punto"></span> Илустративна планета · превоз уживо, у апликацији</div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ================= FUNCIONES ================= -->
+  <section id="funciones">
+    <div class="sec-head">
+      <h2>Суштинско, без плаћања и регистрације</h2>
+      <p>Веб садржи само мапу уживо и преузимање. Све остало је у апликацији, бесплатно од првог додира.</p>
+    </div>
+    <div class="funciones">
+      <article class="funcion tilt">
+        <div class="rombo"><div class="caja" style="background:#009bd8"><span class="txt">1</span></div></div>
+        <h3>Возила уживо</h3>
+        <p>154 отворена извора у 220 земаља: аутобуси, метро, трамваји и возови крећу се по мапи, са ромбом своје линије.</p>
+      </article>
+      <article class="funcion tilt">
+        <div class="rombo"><div class="caja" style="background:#e2001a"><span class="txt">2</span></div></div>
+        <h3>Метро процењен према реду вожње</h3>
+        <p>Где превозник не објављује положаје, возови се процењују према првом и последњем поласку и стварним учесталостима. Ван радног времена нема измишљених возова.</p>
+      </article>
+      <article class="funcion tilt">
+        <div class="rombo"><div class="caja" style="background:#f28c00"><span class="txt">!</span></div></div>
+        <h3>Саобраћај нацртан на улици</h3>
+        <p>Гужва се црта као цео и непрекидан део, наранџаст или црвен, замућен преко пута, а превоз пролази изнад.</p>
+      </article>
+      <article class="funcion tilt">
+        <div class="rombo"><div class="caja" style="background:#009a44"><span class="txt">5</span></div></div>
+        <h3>Од врата до врата, и авионом</h3>
+        <p>Руте са преседањима, а на дугим удаљеностима авион се такмичи на листи са преседањима, стварним временима када лети и означеном проценом када не лети.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= PRECIOS B2B ================= -->
+  <section id="precios">
+    <div class="sec-head">
+      <h2>Путник не плаћа. Плаћа град.</h2>
+      <p>Цене за превознике и општине, са укљученим ПДВ-ом: ваша мрежа уживо за ваше путнике, без њиховог плаћања и регистрације.</p>
+    </div>
+    <div class="precios">
+      <article class="precio piloto tilt">
+        <span class="plan">Пилот од 90 дана</span>
+        <div class="cifra">4.900 €</div>
+        <p class="para">Да испробате Rutivo у вашој мрежи са збирним подацима о коришћењу. Може се одбити од годишњег плана ако се настави.</p>
+        <span class="iva">ПДВ укључен</span>
+      </article>
+      <article class="precio tilt">
+        <span class="plan">Суштински</span>
+        <div class="cifra">6.900 €<small>/годишње</small></div>
+        <p class="para">Цене за превознике и општине, са укљученим ПДВ-ом: ваша мрежа уживо за ваше путнике, без њиховог плаћања и регистрације.</p>
+        <span class="iva">ПДВ укључен</span>
+      </article>
+      <article class="precio tilt">
+        <span class="plan">Град</span>
+        <div class="cifra">14.900 €<small>/годишње</small></div>
+        <p class="para">Цене за превознике и општине, са укљученим ПДВ-ом: ваша мрежа уживо за ваше путнике, без њиховог плаћања и регистрације.</p>
+        <span class="iva">ПДВ укључен</span>
+      </article>
+      <article class="precio tilt">
+        <span class="plan">Мрежа</span>
+        <div class="cifra">29.900 €<small>/годишње</small></div>
+        <p class="para">Цене за превознике и општине, са укљученим ПДВ-ом: ваша мрежа уживо за ваше путнике, без њиховог плаћања и регистрације.</p>
+        <span class="iva">ПДВ укључен</span>
+      </article>
+    </div>
+  </section>
+
+
+</main>
+
+<footer>
+  <div class="wrap legal">
+    <ul class="redes-pie" aria-label="Rutivo en redes sociales">
+      <li><a href="https://www.facebook.com/share/1JPJA26NAL/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg>Facebook</a></li>
+      <li><a href="https://www.instagram.com/rutivoapp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r="1.15" fill="currentColor" stroke="none"/></svg>Instagram</a></li>
+      <li><a href="https://www.tiktok.com/@rutivoapp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2 1.8 3.4 3.9 3.6v3c-1.5 0-2.9-.5-3.9-1.3v6.2c0 3.4-2.4 5.5-5.4 5.5A5.3 5.3 0 0 1 5.9 14.7c0-3 2.3-5.3 5.4-5.3l1 .1v3.1a2.3 2.3 0 1 0 1.3 2.2V3h3z"/></svg>TikTok</a></li>
+      <li><a href="https://www.youtube.com/@rutivoapp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8zM10 15.2V8.8L15.5 12z"/></svg>YouTube</a></li>
+      <li><a href="https://www.linkedin.com/in/rutivo-undefined-0100b4454" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.6H4V20h2.9zM5.4 7.3a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4zM20 13.4c0-3-1.6-4.9-4.2-4.9-1.5 0-2.4.7-3 1.5V8.6H10V20h2.9v-5.7c0-1.2.5-2 1.7-2 1.1 0 1.6.8 1.6 2V20H20z"/></svg>LinkedIn</a></li>
+      <li><a href="https://x.com/rutivoapp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L2.5 3h6.4l4.4 5.9L17.8 3zm-1.1 16.1h1.7L7.6 4.8H5.8l10.9 14.3z"/></svg>X</a></li>
+      <li><a href="https://www.threads.com/@rutivoapp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-3-2-5-4.5-5S12 9.2 12 12.2s1.8 4.3 4 4.3c1.8 0 3-1.3 3-3"/></svg>Threads</a></li>
+    </ul>
+    <p><b>Правна обавештења.</b> Знакови, иконе и симболи превоза приказани у Rutivo и на rutivo.eu сопствени су дизајни Rutivo-а за препознавање врста превоза и линија; нису званични логотипи ниједног превозника ни саобраћајне власти. Rutivo је независна апликација, без повезаности, спонзорства или подршке превозника чије се услуге приказују. Називи превозника, линија и станица и референтне боје линија користе се само за идентификацију и информисање и припадају власницима. Ако власник сматра да елемент треба уклонити или исправити, може писати на privacidad@rutivo.eu. <a href="/privacidad.html#aviso-legal">Правна обавештења</a>.</p>
+    <p><a href="/privacidad.html">Приватност</a> · <a href="/app/">Мапа уживо</a> · Contacto: <a href="mailto:privacidad@rutivo.eu">privacidad@rutivo.eu</a></p>
+    <ul class="idiomas" aria-label="Rutivo en otros idiomas"><li><a href="/">Español</a></li><li><a href="/en/">English</a></li><li><a href="/pt/">Português</a></li><li><a href="/fr/">Français</a></li><li><a href="/de/">Deutsch</a></li><li><a href="/it/">Italiano</a></li><li><a href="/ca/">Català</a></li><li><a href="/gl/">Galego</a></li><li><a href="/ru/">Русский</a></li><li><a href="/zh/">中文</a></li><li><a href="/ja/">日本語</a></li><li><a href="/tr/">Türkçe</a></li><li><a href="/pl/">Polski</a></li><li><a href="/nl/">Nederlands</a></li><li><a href="/sv/">Svenska</a></li><li><a href="/no/">Norsk</a></li><li><a href="/da/">Dansk</a></li><li><a href="/fi/">Suomi</a></li><li><a href="/el/">Ελληνικά</a></li><li><a href="/cs/">Čeština</a></li><li><a href="/hu/">Magyar</a></li><li><a href="/ro/">Română</a></li><li><a href="/uk/">Українська</a></li><li><a href="/ar/">العربية</a></li><li><a href="/he/">עברית</a></li><li><a href="/hi/">हिन्दी</a></li><li><a href="/ko/">한국어</a></li><li><a href="/th/">ไทย</a></li><li><a href="/vi/">Tiếng Việt</a></li><li><a href="/id/">Bahasa Indonesia</a></li><li><a href="/ms/">Bahasa Melayu</a></li><li><a href="/tl/">Filipino</a></li><li><a href="/fa/">فارسی</a></li><li><a href="/ur/">اردو</a></li><li><a href="/bn/">বাংলা</a></li><li><a href="/sw/">Kiswahili</a></li><li><a href="/hr/">Hrvatski</a></li><li><a href="/sk/">Slovenčina</a></li><li><a href="/lt/">Lietuvių</a></li><li><a href="/lv/">Latviešu</a></li><li><a href="/et/">Eesti</a></li><li><a href="/bg/">Български</a></li><li><a href="/sr/">Српски</a></li><li><a href="/is/">Íslenska</a></li><li><a href="/eu/">Euskara</a></li><li><a href="/ka/">ქართული</a></li><li><a href="/kk/">Қазақша</a></li><li><a href="/am/">አማርኛ</a></li><li><a href="/sq/">Shqip</a></li><li><a href="/sl/">Slovenščina</a></li><li><a href="/hy/">Հայերեն</a></li><li><a href="/az/">Azərbaycanca</a></li><li><a href="/mn/">Монгол</a></li><li><a href="/bs/">Bosanski</a></li><li><a href="/cnr/">Crnogorski</a></li><li><a href="/be/">Беларуская</a></li><li><a href="/mk/">Македонски</a></li><li><a href="/mt/">Malti</a></li><li><a href="/ga/">Gaeilge</a></li><li><a href="/cy/">Cymraeg</a></li><li><a href="/lb/">Lëtzebuergesch</a></li><li><a href="/af/">Afrikaans</a></li><li><a href="/uz/">Oʻzbekcha</a></li><li><a href="/ky/">Кыргызча</a></li><li><a href="/tg/">Тоҷикӣ</a></li><li><a href="/tk/">Türkmençe</a></li><li><a href="/km/">ខ្មែរ</a></li><li><a href="/lo/">ລາວ</a></li><li><a href="/my/">မြန်မာ</a></li><li><a href="/ne/">नेपाली</a></li><li><a href="/si/">සිංහල</a></li><li><a href="/ps/">پښتو</a></li><li><a href="/ckb/">کوردی</a></li><li><a href="/dv/">ދިވެހި</a></li><li><a href="/dz/">རྫོང་ཁ</a></li><li><a href="/ti/">ትግርኛ</a></li><li><a href="/so/">Soomaali</a></li><li><a href="/mg/">Malagasy</a></li><li><a href="/ha/">Hausa</a></li><li><a href="/rn/">Ikirundi</a></li><li><a href="/rw/">Ikinyarwanda</a></li><li><a href="/ny/">Chichewa</a></li><li><a href="/tn/">Setswana</a></li><li><a href="/st/">Sesotho</a></li><li><a href="/ss/">SiSwati</a></li><li><a href="/ht/">Kreyòl ayisyen</a></li><li><a href="/qu/">Runasimi</a></li><li><a href="/gn/">Avañe&#x27;ẽ</a></li><li><a href="/pap/">Papiamentu</a></li><li><a href="/mi/">Te reo Māori</a></li><li><a href="/sm/">Gagana Samoa</a></li><li><a href="/to/">Lea fakatonga</a></li><li><a href="/fj/">Vosa Vakaviti</a></li><li><a href="/bi/">Bislama</a></li><li><a href="/tpi/">Tok Pisin</a></li><li><a href="/tet/">Tetun</a></li><li><a href="/kl/">Kalaallisut</a></li><li><a href="/fo/">Føroyskt</a></li></ul>
+    <p>Rutivo · јавни превоз уживо, бесплатно и отвореног кода.</p>
+  </div>
+</footer>
+
+<div class="franja">
+  <svg width="38" height="38" viewBox="0 0 512 512" aria-hidden="true" style="flex:none;border-radius:10px">
+<defs>
+    <linearGradient id="rutivo-bg-2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#082f49"/>
+    </linearGradient>
+    <linearGradient id="rutivo-line-2" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#rutivo-bg-2)"/>
+  <circle cx="256" cy="256" r="188" fill="none" stroke="#22d3ee" stroke-opacity=".14" stroke-width="2"/>
+  <path d="M136 352c0-58 42-96 120-96s120-38 120-96" fill="none" stroke="url(#rutivo-line-2)" stroke-width="30" stroke-linecap="round"/>
+  <circle cx="136" cy="352" r="34" fill="#0b1220" stroke="#22d3ee" stroke-width="18"/>
+  <circle cx="376" cy="160" r="34" fill="#0b1220" stroke="#38bdf8" stroke-width="18"/>
+  <circle cx="256" cy="256" r="20" fill="#e0feff"/>
+      </svg>
+  <div class="txt"><b>Rutivo, бесплатно</b><span>Без регистрације, уживо</span></div>
+  <a class="btn" href="https://play.google.com/store/apps/details?id=eu.rutivo" target="_blank" rel="noopener">Преузмите апликацију</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  /* Planeta ligero y defensivo (2026-12-13, tras «se pone a temblar y se cierra»):
+     - El canvas se dimensiona UNA vez; solo se redimensiona si cambia el ANCHO
+       (girar el móvil). Los cambios de alto de la barra del navegador se ignoran:
+       nada de reasignar el canvas en cascada, que era el temblor.
+     - DPR 1 en móvil, puntos reducidos y precalculados, sin shadowBlur,
+       fps limitados, pausa al hacer scroll / salir de pantalla / ocultar la página.
+     - Si el dispositivo va justo (dibujo lento sostenido) o algo falla,
+       planeta estático o fondo degradado: la vista nunca se cierra. */
+  var hero = document.getElementById('hero');
+  var canvas = document.getElementById('planeta');
+  var btnPausa = document.getElementById('btnPausa');
+  var textoPausa = document.getElementById('textoPausa');
+  var iconoPausa = document.getElementById('iconoPausa');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var isMobile = window.innerWidth <= 760;
+  var weakDevice = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) ||
+                   (navigator.deviceMemory && navigator.deviceMemory <= 2) ||
+                   (navigator.connection && navigator.connection.saveData);
+  var FRAME_MS = isMobile ? 50 : 33;          /* 20 fps en móvil, 30 en escritorio */
+  var DRAW_BUDGET_MS = isMobile ? 24 : 18;    /* si dibujar cuesta más, degradar */
+
+  /* ---------- Continentes esquemáticos (lon, lat), para el planeta de puntos ---------- */
+  var LAND = [
+    [[-168,66],[-140,70],[-125,71],[-110,68],[-95,69],[-85,66],[-80,73],[-75,72],[-68,58],[-55,52],[-60,46],[-70,44],[-74,40],[-76,35],[-80,32],[-81,26],[-84,30],[-89,29],[-94,29],[-97,26],[-97,22],[-94,18],[-90,21],[-87,21],[-88,16],[-83,9],[-79,9],[-83,15],[-87,13],[-92,15],[-97,16],[-102,18],[-105,20],[-110,24],[-114,29],[-117,33],[-122,37],[-124,42],[-124,48],[-130,54],[-140,60],[-152,60],[-162,61]],
+    [[-45,60],[-30,68],[-22,70],[-25,76],[-35,80],[-55,76],[-58,68],[-53,62]],
+    [[-79,9],[-72,12],[-64,10],[-52,5],[-50,0],[-44,-3],[-35,-8],[-39,-13],[-40,-22],[-48,-26],[-52,-33],[-58,-39],[-62,-41],[-65,-45],[-67,-50],[-69,-54],[-71,-54],[-74,-50],[-73,-44],[-72,-37],[-70,-30],[-70,-20],[-75,-15],[-77,-12],[-80,-5],[-80,1],[-77,4]],
+    [[-9,37],[-9,43],[-2,44],[-1,46],[-5,48],[0,49],[2,51],[5,53],[8,54],[8,57],[10,59],[5,59],[5,62],[10,64],[14,67],[18,69],[25,71],[31,70],[40,67],[45,68],[40,60],[32,55],[28,50],[30,46],[28,41],[23,40],[23,36],[21,38],[19,42],[14,45],[7,44],[3,42],[0,39],[-2,37]],
+    [[8,44],[12,44],[14,42],[16,40],[18,40],[16,38],[15,38],[16,39],[14,41],[11,43]],
+    [[-5,50],[-3,53],[-5,55],[-3,58],[-1,57],[0,53],[1,51]],
+    [[-10,52],[-6,52],[-6,55],[-10,54]],
+    [[-6,35],[10,37],[11,34],[20,32],[30,31],[35,28],[38,22],[40,15],[43,12],[48,11],[51,12],[48,5],[42,-2],[40,-10],[39,-18],[35,-24],[32,-29],[27,-34],[20,-35],[17,-32],[14,-22],[12,-15],[13,-10],[9,-1],[9,4],[4,6],[-2,5],[-8,5],[-13,8],[-17,15],[-16,21],[-15,27],[-10,31]],
+    [[44,-12],[50,-16],[47,-24],[45,-25],[43,-18]],
+    [[27,37],[30,41],[36,42],[41,41],[48,42],[40,67],[50,69],[66,69],[80,73],[95,76],[110,74],[125,72],[140,72],[155,70],[170,66],[178,65],[170,60],[162,56],[156,51],[142,50],[141,45],[132,43],[130,38],[126,38],[122,37],[120,34],[121,29],[118,25],[110,20],[108,14],[109,11],[104,8],[100,6],[98,9],[97,15],[93,17],[91,22],[87,21],[80,15],[77,8],[73,16],[72,20],[66,25],[61,25],[57,27],[51,28],[48,30],[39,36],[36,36]],
+    [[35,28],[39,21],[43,12],[45,12],[52,15],[55,17],[59,22],[57,26],[50,29],[48,30],[42,32],[36,36]],
+    [[130,31],[133,34],[137,35],[140,36],[141,40],[142,44],[140,44],[139,38],[135,34],[131,33]],
+    [[95,5],[100,0],[104,-3],[106,-6],[102,-4],[97,2]],
+    [[109,1],[113,4],[117,6],[119,1],[117,-3],[110,-3]],
+    [[131,-1],[136,-2],[141,-3],[146,-6],[150,-9],[147,-9],[142,-8],[136,-4],[132,-3]],
+    [[113,-22],[114,-28],[115,-34],[118,-35],[124,-33],[130,-32],[136,-35],[140,-38],[145,-38],[150,-37],[153,-32],[153,-27],[151,-24],[149,-20],[146,-19],[143,-15],[142,-11],[141,-13],[141,-17],[136,-15],[135,-12],[132,-11],[126,-14],[122,-17],[118,-20]],
+    [[167,-45],[172,-41],[174,-37],[178,-37],[176,-40],[174,-42],[169,-46]]
+  ];
+
+  function inPolygon(lon, lat, poly){
+    var inside = false;
+    for (var i = 0, j = poly.length - 1; i < poly.length; j = i++){
+      var xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1];
+      if (((yi > lat) !== (yj > lat)) && (lon < (xj - xi) * (lat - yi) / (yj - yi) + xi)) inside = !inside;
+    }
+    return inside;
+  }
+  function isLand(lon, lat){
+    for (var i = 0; i < LAND.length; i++) if (inPolygon(lon, lat, LAND[i])) return true;
+    return false;
+  }
+
+  var DEG = Math.PI / 180;
+  var TILT = 14 * DEG, COS_T = Math.cos(TILT), SIN_T = Math.sin(TILT);
+  var centerLon = 10;           /* Europa y África de frente al abrir */
+  var simTime = 0;
+
+  function vec(lon, lat){
+    var la = lat * DEG, lo = lon * DEG;
+    return [Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)];
+  }
+
+  /* Puntos de tierra precalculados una sola vez como vectores unitarios,
+     ordenados por color para pintar con 3 cambios de relleno por fotograma.
+     Móvil: paso 3,4° (~900 puntos, antes ~2.034 con arco propio cada uno). */
+  var DOT_COLORS = ['#35a3c9', '#4db8dd', '#7dd3fc'];
+  var landDots = [];
+  (function buildDots(){
+    var step = isMobile ? 3.4 : 1.9;
+    for (var lat = -56; lat <= 83; lat += step){
+      var lonStep = step / Math.max(0.28, Math.cos(lat * DEG));
+      for (var lon = -180; lon < 180; lon += lonStep){
+        if (isLand(lon, lat)){
+          var shade = ((Math.sin(lon * 12.9898 + lat * 78.233) * 43758.5453) % 1 + 1) % 1;
+          var v = vec(lon, lat);
+          landDots.push({ v: v, c: shade > 0.72 ? 2 : (shade > 0.4 ? 1 : 0) });
+        }
+      }
+    }
+    landDots.sort(function(a, b){ return a.c - b.c; });
+  })();
+
+  /* Retícula precalculada */
+  var graticule = [];
+  (function buildGraticule(){
+    var lon, lat, line;
+    for (lon = -180; lon < 180; lon += 30){
+      line = [];
+      for (lat = -80; lat <= 80; lat += 5) line.push(vec(lon, lat));
+      graticule.push(line);
+    }
+    for (lat = -60; lat <= 60; lat += 30){
+      line = [];
+      for (lon = -180; lon <= 180; lon += 5) line.push(vec(lon, lat));
+      graticule.push(line);
+    }
+  })();
+
+  /* ---------- Ciudades y vuelos simulados ---------- */
+  var CITIES = {
+    madrid:    { name:'Madrid',          lon:-3.7,  lat:40.4, label:true },
+    barcelona: { name:'Barcelona',       lon:2.2,   lat:41.4 },
+    lisboa:    { name:'Lisboa',          lon:-9.1,  lat:38.7 },
+    paris:     { name:'París',           lon:2.35,  lat:48.9, label:true },
+    londres:   { name:'Londres',         lon:-0.1,  lat:51.5, label:true },
+    roma:      { name:'Roma',            lon:12.5,  lat:41.9 },
+    berlin:    { name:'Berlín',          lon:13.4,  lat:52.5 },
+    estambul:  { name:'Estambul',        lon:29.0,  lat:41.0 },
+    cairo:     { name:'El Cairo',        lon:31.2,  lat:30.0, label:true },
+    lagos:     { name:'Lagos',           lon:3.4,   lat:6.5 },
+    dubai:     { name:'Dubái',           lon:55.3,  lat:25.2, label:true },
+    delhi:     { name:'Delhi',           lon:77.2,  lat:28.6 },
+    bangkok:   { name:'Bangkok',         lon:100.5, lat:13.8 },
+    tokio:     { name:'Tokio',           lon:139.7, lat:35.7, label:true },
+    sidney:    { name:'Sídney',          lon:151.2, lat:-33.9, label:true },
+    nuevayork: { name:'Nueva York',      lon:-74.0, lat:40.7, label:true },
+    mexico:    { name:'Ciudad de México',lon:-99.1, lat:19.4 },
+    bogota:    { name:'Bogotá',          lon:-74.1, lat:4.7,  label:true },
+    saopaulo:  { name:'São Paulo',       lon:-46.6, lat:-23.5, label:true }
+  };
+  var ALL_FLIGHTS = [
+    ['madrid','nuevayork', 0.10, 26], ['madrid','bogota', 0.55, 34],
+    ['saopaulo','madrid', 0.30, 30], ['londres','dubai', 0.45, 22],
+    ['paris','tokio', 0.15, 38],     ['cairo','delhi', 0.65, 20],
+    ['madrid','roma', 0.35, 14],     ['barcelona','berlin', 0.75, 12],
+    ['dubai','bangkok', 0.25, 24],   ['sidney','tokio', 0.50, 28],
+    ['mexico','madrid', 0.85, 32],   ['lisboa','nuevayork', 0.65, 27],
+    ['estambul','madrid', 0.05, 16], ['lagos','londres', 0.40, 24]
+  ];
+  /* En móvil, 8 vuelos bastan para el mismo efecto con la mitad de trazos */
+  var FLIGHTS = isMobile
+    ? [ALL_FLIGHTS[0], ALL_FLIGHTS[1], ALL_FLIGHTS[3], ALL_FLIGHTS[4],
+       ALL_FLIGHTS[6], ALL_FLIGHTS[9], ALL_FLIGHTS[10], ALL_FLIGHTS[12]]
+    : ALL_FLIGHTS;
+  var SEG = isMobile ? 16 : 24;
+
+  function slerp(a, b, t){
+    var dot = Math.max(-1, Math.min(1, a[0]*b[0] + a[1]*b[1] + a[2]*b[2]));
+    var ang = Math.acos(dot);
+    if (ang < 0.0001) return a.slice();
+    var sa = Math.sin((1 - t) * ang) / Math.sin(ang);
+    var sb = Math.sin(t * ang) / Math.sin(ang);
+    return [a[0]*sa + b[0]*sb, a[1]*sa + b[1]*sb, a[2]*sa + b[2]*sb];
+  }
+  /* Arcos precalculados una vez: por fotograma solo se proyectan */
+  var flightData = FLIGHTS.map(function(f){
+    var a = CITIES[f[0]], b = CITIES[f[1]];
+    var va = vec(a.lon, a.lat), vb = vec(b.lon, b.lat), pts = [];
+    for (var s = 0; s <= SEG; s++){
+      var tt = s / SEG;
+      pts.push({ v: slerp(va, vb, tt), alt: Math.sin(Math.PI * tt) * 0.16 });
+    }
+    return { pts: pts, offset: f[2], period: f[3] };
+  });
+  var cityList = Object.keys(CITIES).map(function(key){
+    var c = CITIES[key];
+    return { name: c.name, label: !!c.label, madrid: key === 'madrid', v: vec(c.lon, c.lat) };
+  });
+
+  var RHOMBI = [
+    { label:'1',  color:'#009bd8', ink:'#ffffff' },
+    { label:'2',  color:'#e2001a', ink:'#ffffff' },
+    { label:'5',  color:'#009a44', ink:'#ffffff' },
+    { label:'7',  color:'#7a3b8f', ink:'#ffffff' },
+    { label:'27', color:'#0057a8', ink:'#ffffff' },
+    { label:'C1', color:'#c8102e', ink:'#ffffff' },
+    { label:'3',  color:'#f2c200', ink:'#0b1526' }
+  ];
+
+  var stars = [];
+  (function buildStars(){
+    var seed = 1234567, n = isMobile ? 60 : 140;
+    function rnd(){ seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+    for (var i = 0; i < n; i++) stars.push({ x: rnd(), y: rnd(), r: 0.6 + rnd() * 1.1, a: 0.25 + rnd() * 0.65 });
+  })();
+
+  /* ---------- Lienzo: tamaño fijo, sin reaccionar a la barra del navegador ---------- */
+  var ctx = canvas.getContext('2d');
+  var W = 0, H = 0, sizedW = 0;
+  var glowGrad = null, oceanGrad = null, shadeGrad = null;
+
+  function view(){
+    if (W > 760) return { cx: W * 0.69, cy: H * 0.5, r: Math.min(H * 0.42, W * 0.295) };
+    return { cx: W * 0.5, cy: Math.min(H * 0.26, 300), r: Math.min(W * 0.42, 210) };
+  }
+  function cacheGradients(){
+    var v = view();
+    glowGrad = ctx.createRadialGradient(v.cx, v.cy, v.r * 0.92, v.cx, v.cy, v.r * 1.22);
+    glowGrad.addColorStop(0, 'rgba(56,189,248,.34)');
+    glowGrad.addColorStop(0.55, 'rgba(56,189,248,.12)');
+    glowGrad.addColorStop(1, 'rgba(56,189,248,0)');
+    oceanGrad = ctx.createRadialGradient(
+      v.cx - v.r * 0.38, v.cy - v.r * 0.42, v.r * 0.1, v.cx, v.cy, v.r * 1.05);
+    oceanGrad.addColorStop(0, '#1d527f');
+    oceanGrad.addColorStop(0.55, '#123a5e');
+    oceanGrad.addColorStop(1, '#081c33');
+    shadeGrad = ctx.createRadialGradient(
+      v.cx - v.r * 0.45, v.cy - v.r * 0.5, v.r * 0.55, v.cx, v.cy, v.r * 1.02);
+    shadeGrad.addColorStop(0, 'rgba(3,10,22,0)');
+    shadeGrad.addColorStop(0.78, 'rgba(3,10,22,.08)');
+    shadeGrad.addColorStop(1, 'rgba(3,10,22,.5)');
+  }
+  function sizeCanvas(force){
+    var rect = hero.getBoundingClientRect();
+    var w = Math.round(rect.width);
+    /* Solo el ancho manda: si solo cambia el alto (barra de URL que se
+       oculta/muestra al hacer scroll), no se toca el canvas. */
+    if (!force && Math.abs(w - sizedW) < 2) return;
+    sizedW = w;
+    W = Math.max(1, w);
+    H = Math.max(1, Math.round(rect.height));
+    var dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+    if (W * H * dpr * dpr > 2200000) dpr = Math.sqrt(2200000 / (W * H));
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cacheGradients();
+    safeDraw();
+  }
+
+  /* Proyección con la rotación ya calculada (cosC/sinC por fotograma) */
+  var cosC = 1, sinC = 0;
+  function projectVec(v, view, alt, out){
+    var x = v[0] * cosC - v[2] * sinC;
+    var z = v[0] * sinC + v[2] * cosC;
+    var y2 = v[1] * COS_T - z * SIN_T;
+    var k = view.r * (1 + (alt || 0));
+    out.x = view.cx + x * k;
+    out.y = view.cy - y2 * k;
+    out.z = v[1] * SIN_T + z * COS_T;
+    return out;
+  }
+
+  function drawRhombus(x, y, size, item, alpha, bob){
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(x, y + bob);
+    /* Sombra barata: copia oscura desplazada, sin shadowBlur (carísimo en GPU móvil) */
+    ctx.save();
+    ctx.translate(0, 5);
+    ctx.rotate(Math.PI / 4);
+    var s = size / 2, rad = size * 0.2;
+    ctx.beginPath();
+    ctx.moveTo(-s + rad, -s);
+    ctx.arcTo(s, -s, s, s, rad); ctx.arcTo(s, s, -s, s, rad);
+    ctx.arcTo(-s, s, -s, -s, rad); ctx.arcTo(-s, -s, s, -s, rad);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(2,8,18,.45)';
+    ctx.fill();
+    ctx.restore();
+    ctx.rotate(Math.PI / 4);
+    ctx.beginPath();
+    ctx.moveTo(-s + rad, -s);
+    ctx.arcTo(s, -s, s, s, rad); ctx.arcTo(s, s, -s, s, rad);
+    ctx.arcTo(-s, s, -s, -s, rad); ctx.arcTo(-s, -s, s, -s, rad);
+    ctx.closePath();
+    ctx.fillStyle = item.color;
+    ctx.fill();
+    ctx.lineWidth = Math.max(1.6, size * 0.07);
+    ctx.strokeStyle = '#ffffff';
+    ctx.stroke();
+    ctx.rotate(-Math.PI / 4);
+    ctx.fillStyle = item.ink;
+    ctx.font = '800 ' + Math.round(size * 0.42) + 'px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(item.label, 0, 1);
+    ctx.restore();
+  }
+
+  function drawPlane(x, y, angle, scale, alpha){
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+    ctx.scale(scale, scale);
+    ctx.beginPath();
+    ctx.moveTo(0, -13);
+    ctx.lineTo(2.6, -2); ctx.lineTo(12, 4.5); ctx.lineTo(12, 7.5);
+    ctx.lineTo(2.6, 4.5); ctx.lineTo(2.6, 10); ctx.lineTo(5.5, 13.5);
+    ctx.lineTo(5.5, 15.5); ctx.lineTo(0, 14); ctx.lineTo(-5.5, 15.5);
+    ctx.lineTo(-5.5, 13.5); ctx.lineTo(-2.6, 10); ctx.lineTo(-2.6, 4.5);
+    ctx.lineTo(-12, 7.5); ctx.lineTo(-12, 4.5); ctx.lineTo(-2.6, -2);
+    ctx.closePath();
+    ctx.fillStyle = '#ffffff';
+    ctx.fill();
+    ctx.lineWidth = 1.1;
+    ctx.strokeStyle = '#0b4a5e';
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function orbitPoint(view, angle){
+    var rx = view.r * 1.24, ry = view.r * 0.42;
+    var x = Math.cos(angle) * rx;
+    var y = Math.sin(angle) * ry;
+    var tilt = -0.32;
+    return {
+      x: view.cx + x * Math.cos(tilt) - y * Math.sin(tilt),
+      y: view.cy + x * Math.sin(tilt) + y * Math.cos(tilt),
+      z: Math.sin(angle)
+    };
+  }
+
+  var P = { x: 0, y: 0, z: 0 }, P2 = { x: 0, y: 0, z: 0 };
+  function draw(){
+    if (!W || !H) return;
+    var v = view();
+    cosC = Math.cos(centerLon * DEG);
+    sinC = Math.sin(centerLon * DEG);
+    ctx.clearRect(0, 0, W, H);
+
+    ctx.fillStyle = '#cfe6f7';
+    for (var i = 0; i < stars.length; i++){
+      var st = stars[i];
+      ctx.globalAlpha = st.a;
+      ctx.fillRect(st.x * W, st.y * H, st.r, st.r);
+    }
+    ctx.globalAlpha = 1;
+
+    var orbitSpeed = simTime * 0.07;
+    var rhombi = RHOMBI.map(function(item, idx){
+      var ang = orbitSpeed + idx * (Math.PI * 2 / RHOMBI.length);
+      return { item: item, p: orbitPoint(v, ang), idx: idx };
+    });
+    rhombi.forEach(function(rb){
+      if (rb.p.z < 0){
+        var size = Math.max(20, v.r * 0.085) * (0.8 + 0.2 * (rb.p.z + 1) / 2);
+        drawRhombus(rb.p.x, rb.p.y, size, rb.item, 0.45, Math.sin(simTime * 0.9 + rb.idx * 1.7) * 3);
+      }
+    });
+
+    ctx.fillStyle = glowGrad;
+    ctx.beginPath();
+    ctx.arc(v.cx, v.cy, v.r * 1.22, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = oceanGrad;
+    ctx.beginPath();
+    ctx.arc(v.cx, v.cy, v.r, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(v.cx, v.cy, v.r, 0, Math.PI * 2);
+    ctx.clip();
+
+    ctx.strokeStyle = 'rgba(148,197,255,.13)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (var g = 0; g < graticule.length; g++){
+      var line = graticule[g], started = false;
+      for (var q = 0; q < line.length; q++){
+        projectVec(line[q], v, 0, P);
+        if (P.z > 0){
+          if (!started){ ctx.moveTo(P.x, P.y); started = true; }
+          else ctx.lineTo(P.x, P.y);
+        } else started = false;
+      }
+    }
+    ctx.stroke();
+
+    /* Continentes: rectángulos pequeños agrupados por color */
+    var dotD = Math.max(2.1, v.r * 0.0124);
+    var currentColor = -1;
+    ctx.globalAlpha = 0.92;
+    for (var d = 0; d < landDots.length; d++){
+      var dot = landDots[d];
+      projectVec(dot.v, v, 0, P);
+      if (P.z <= 0.02) continue;
+      if (dot.c !== currentColor){ currentColor = dot.c; ctx.fillStyle = DOT_COLORS[currentColor]; }
+      var size = dotD * (0.55 + 0.5 * Math.min(1, P.z * 2.4));
+      ctx.fillRect(P.x - size / 2, P.y - size / 2, size, size);
+    }
+    ctx.globalAlpha = 1;
+
+    ctx.fillStyle = shadeGrad;
+    ctx.fillRect(v.cx - v.r, v.cy - v.r, v.r * 2, v.r * 2);
+    ctx.restore();
+
+    ctx.strokeStyle = 'rgba(125,211,252,.55)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.arc(v.cx, v.cy, v.r, 0, Math.PI * 2);
+    ctx.stroke();
+
+    /* Vuelos: arco completo tenue + estela brillante, 2 trazos por vuelo */
+    ctx.lineCap = 'round';
+    flightData.forEach(function(fl){
+      var t = ((simTime / fl.period) + fl.offset) % 1;
+      var head = Math.floor(t * SEG);
+      var pass, started;
+      for (pass = 0; pass < 2; pass++){
+        ctx.strokeStyle = pass === 0 ? 'rgba(103,232,249,.14)' : 'rgba(103,232,249,.65)';
+        ctx.lineWidth = pass === 0 ? 1.3 : 2.1;
+        ctx.beginPath();
+        started = false;
+        var upto = pass === 0 ? SEG : head;
+        for (var s = 0; s <= upto; s++){
+          projectVec(fl.pts[s].v, v, fl.pts[s].alt, P);
+          if (P.z > -0.06){
+            if (!started){ ctx.moveTo(P.x, P.y); started = true; }
+            else ctx.lineTo(P.x, P.y);
+          } else started = false;
+        }
+        ctx.stroke();
+      }
+      var idx = Math.min(SEG, head), nxt = Math.min(SEG, idx + 1);
+      projectVec(fl.pts[idx].v, v, fl.pts[idx].alt, P);
+      projectVec(fl.pts[nxt].v, v, fl.pts[nxt].alt, P2);
+      if (P.z > -0.02){
+        var alpha = Math.max(0, Math.min(1, (P.z + 0.02) / 0.18));
+        var ang = Math.atan2(P2.y - P.y, P2.x - P.x) + Math.PI / 2;
+        drawPlane(P.x, P.y, ang, Math.max(0.62, v.r / 340), alpha);
+      }
+    });
+
+    cityList.forEach(function(city){
+      projectVec(city.v, v, 0, P);
+      if (P.z <= 0.04) return;
+      var alpha = Math.min(1, P.z * 2.2);
+      ctx.globalAlpha = alpha * 0.35;
+      ctx.fillStyle = city.madrid ? '#ffb020' : '#67e8f9';
+      ctx.beginPath();
+      ctx.arc(P.x, P.y, city.madrid ? 9 : 6.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = city.madrid ? '#ffd166' : '#e0f7ff';
+      ctx.beginPath();
+      ctx.arc(P.x, P.y, city.madrid ? 3.1 : 2.2, 0, Math.PI * 2);
+      ctx.fill();
+      if (city.label && P.z > 0.42){
+        ctx.globalAlpha = alpha * 0.92;
+        ctx.font = '700 11px system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = 'rgba(5,16,30,.75)';
+        ctx.strokeText(city.name, P.x + 7, P.y - 1);
+        ctx.fillStyle = '#eaf6ff';
+        ctx.fillText(city.name, P.x + 7, P.y - 1);
+      }
+      ctx.globalAlpha = 1;
+    });
+
+    rhombi.forEach(function(rb){
+      if (rb.p.z >= 0){
+        var size = Math.max(22, v.r * 0.09) * (0.9 + 0.22 * rb.p.z);
+        drawRhombus(rb.p.x, rb.p.y, size, rb.item, 0.96, Math.sin(simTime * 0.9 + rb.idx * 1.7) * 3.5);
+      }
+    });
+  }
+
+  /* ---------- Animación: pausa total fuera del héroe, al hacer scroll y al ocultar ---------- */
+  var userPaused = reduceMotion || weakDevice;
+  var heroVisible = true;
+  var scrolling = false;
+  var rafId = null;
+  var lastTs = 0, lastDraw = 0;
+  var dragging = false;
+  var drawnFrames = 0, slowFrames = 0;
+
+  function stopLoop(){
+    if (rafId !== null){ cancelAnimationFrame(rafId); rafId = null; }
+  }
+  function safeDraw(){
+    try { draw(); return true; }
+    catch (e){
+      /* Si algo falla, fondo degradado bonito y contenido legible: nunca se cierra */
+      stopLoop();
+      userPaused = true;
+      canvas.style.display = 'none';
+      updatePauseButton();
+      return false;
+    }
+  }
+  function updatePauseButton(){
+    btnPausa.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
+    textoPausa.textContent = userPaused ? 'Настави ротацију' : 'Паузирај ротацију';
+    iconoPausa.innerHTML = userPaused
+      ? '<path d="M7 4l13 8-13 8z"/>'
+      : '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
+  }
+  function degradeToStatic(){
+    /* Dispositivo justo: planeta estático, todo lo demás igual */
+    userPaused = true;
+    stopLoop();
+    updatePauseButton();
+    safeDraw();
+  }
+  function frame(ts){
+    rafId = null;
+    if (userPaused || !heroVisible || scrolling || document.hidden) return;
+    if (ts - lastDraw < FRAME_MS){ rafId = requestAnimationFrame(frame); return; }
+    lastDraw = ts;
+    var dt = Math.min(0.05, (ts - lastTs) / 1000 || 0);
+    lastTs = ts;
+    if (!dragging){
+      simTime += dt;
+      centerLon = (centerLon + dt * 1.6) % 360;
+    }
+    var t0 = performance.now();
+    if (!safeDraw()) return;
+    var cost = performance.now() - t0;
+    drawnFrames++;
+    if (cost > DRAW_BUDGET_MS) slowFrames++;
+    if (drawnFrames >= 60){
+      if (slowFrames > drawnFrames * 0.5){ degradeToStatic(); return; }
+      drawnFrames = 0; slowFrames = 0;
+    }
+    rafId = requestAnimationFrame(frame);
+  }
+  function kick(){
+    if (rafId === null && !userPaused && heroVisible && !scrolling && !document.hidden){
+      lastTs = performance.now();
+      lastDraw = 0;
+      rafId = requestAnimationFrame(frame);
+    }
+  }
+  btnPausa.addEventListener('click', function(){
+    userPaused = !userPaused;
+    drawnFrames = 0; slowFrames = 0;
+    updatePauseButton();
+    if (userPaused){ stopLoop(); safeDraw(); } else kick();
+  });
+  document.addEventListener('visibilitychange', function(){
+    if (document.hidden) stopLoop(); else kick();
+  });
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver(function(entries){
+      heroVisible = entries[0].isIntersecting;
+      if (heroVisible) kick(); else stopLoop();
+    }, { threshold: 0.02 }).observe(hero);
+  }
+  /* Pausa mientras se hace scroll: la animación nunca compite con el desplazamiento */
+  var scrollTimer = null;
+  window.addEventListener('scroll', function(){
+    scrolling = true;
+    stopLoop();
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(function(){ scrolling = false; kick(); }, 180);
+  }, { passive: true });
+
+  /* Arrastrar para girar, con el redibujo limitado a un fotograma */
+  var dragX = 0, dragRaf = null;
+  canvas.addEventListener('pointerdown', function(ev){
+    dragging = true;
+    dragX = ev.clientX;
+    try { canvas.setPointerCapture(ev.pointerId); } catch (e) {}
+  });
+  canvas.addEventListener('pointermove', function(ev){
+    if (!dragging) return;
+    var dx = ev.clientX - dragX;
+    dragX = ev.clientX;
+    centerLon = (centerLon - dx * 0.22) % 360;
+    if (userPaused && dragRaf === null){
+      dragRaf = requestAnimationFrame(function(){ dragRaf = null; safeDraw(); });
+    }
+  });
+  function endDrag(){ dragging = false; kick(); }
+  canvas.addEventListener('pointerup', endDrag);
+  canvas.addEventListener('pointercancel', endDrag);
+
+  /* Solo resize de ventana, con espera larga y filtro por ancho (ver sizeCanvas).
+     Sin ResizeObserver ni orientationchange: eran la cascada que hacía temblar. */
+  var resizeTimer = null;
+  window.addEventListener('resize', function(){
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function(){ sizeCanvas(false); kick(); }, 250);
+  });
+
+  try {
+    updatePauseButton();
+    sizeCanvas(true);   /* un único dimensionado y primer pintado inmediato */
+    kick();
+  } catch (e) {
+    canvas.style.display = 'none';
+  }
+
+  /* Inclinación ligera de tarjetas al pasar el ratón (solo puntero fino) */
+  if (!reduceMotion && window.matchMedia('(pointer: fine)').matches){
+    document.querySelectorAll('.tilt').forEach(function(card){
+      card.addEventListener('pointermove', function(ev){
+        var r = card.getBoundingClientRect();
+        var x = (ev.clientX - r.left) / r.width - 0.5;
+        var y = (ev.clientY - r.top) / r.height - 0.5;
+        card.style.transform = 'rotateY(' + (x * 5) + 'deg) rotateX(' + (-y * 5) + 'deg) translateY(-2px)';
+      });
+      card.addEventListener('pointerleave', function(){ card.style.transform = ''; });
+    });
+  }
+})();
+</script>
+</body>
+</html>
