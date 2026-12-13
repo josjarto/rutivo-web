@@ -1209,5 +1209,76 @@
   }
 })();
 </script>
+<!-- langpick: desplegable de idioma -->
+<style>
+.langpick{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));inset-inline-end:12px;z-index:80;font-family:inherit}
+.langpick-btn{display:flex;align-items:center;gap:7px;min-height:44px;padding:9px 14px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(7,20,38,.78);color:#fff;font:inherit;font-weight:700;font-size:.92rem;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.35)}
+.langpick-btn:focus-visible,.langpick-search:focus-visible,.langpick a:focus-visible{outline:2px solid var(--cyan,#22d3ee);outline-offset:2px}
+.langpick-btn .chev{transition:transform .18s}
+.langpick.open .chev{transform:rotate(180deg)}
+.langpick-panel{position:absolute;top:calc(100% + 8px);inset-inline-end:0;width:min(290px,86vw);max-height:min(62vh,500px);display:none;flex-direction:column;background:rgba(7,20,38,.97);border:1px solid rgba(255,255,255,.22);border-radius:16px;box-shadow:0 18px 44px rgba(0,0,0,.5);overflow:hidden}
+.langpick.open .langpick-panel{display:flex}
+.langpick-search{margin:10px;padding:11px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:.95rem}
+.langpick-search::placeholder{color:rgba(255,255,255,.55)}
+.langpick .idiomas{display:block;margin:0;padding:0 6px 8px;overflow-y:auto;-webkit-overflow-scrolling:touch;list-style:none}
+.langpick .idiomas li{list-style:none}
+.langpick .idiomas a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;color:#eaf6ff;text-decoration:none;font-weight:600;font-size:.95rem}
+.langpick .idiomas a:hover,.langpick .idiomas a:active{background:rgba(34,211,238,.16);color:#fff}
+.langpick .idiomas a[aria-current="true"]{background:rgba(34,211,238,.22);color:#fff}
+.langpick .idiomas a[hidden]{display:none}
+.langpick-empty{padding:12px;color:rgba(255,255,255,.65);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){.langpick-btn .chev{transition:none}}
+</style>
+<script>
+(function(){
+  try{
+    if(document.querySelector('.langpick'))return;
+    var LANGS=[["/","Español"],["/en/","English"],["/pt/","Português"],["/fr/","Français"],["/de/","Deutsch"],["/it/","Italiano"],["/ca/","Català"],["/gl/","Galego"],["/ru/","Русский"],["/zh/","中文"],["/ja/","日本語"],["/tr/","Türkçe"],["/pl/","Polski"],["/nl/","Nederlands"],["/sv/","Svenska"],["/no/","Norsk"],["/da/","Dansk"],["/fi/","Suomi"],["/el/","Ελληνικά"],["/cs/","Čeština"],["/hu/","Magyar"],["/ro/","Română"],["/uk/","Українська"],["/ar/","العربية"],["/he/","עברית"],["/hi/","हिन्दी"],["/ko/","한국어"],["/th/","ไทย"],["/vi/","Tiếng Việt"],["/id/","Bahasa Indonesia"],["/ms/","Bahasa Melayu"],["/tl/","Filipino"],["/fa/","فارسی"],["/ur/","اردو"],["/bn/","বাংলা"],["/sw/","Kiswahili"],["/hr/","Hrvatski"],["/sk/","Slovenčina"],["/lt/","Lietuvių"],["/lv/","Latviešu"],["/et/","Eesti"],["/bg/","Български"],["/sr/","Српски"],["/is/","Íslenska"],["/eu/","Euskara"],["/ka/","ქართული"],["/kk/","Қазақша"],["/am/","አማርኛ"],["/sq/","Shqip"],["/sl/","Slovenščina"],["/hy/","Հայերեն"],["/az/","Azərbaycanca"],["/mn/","Монгол"],["/bs/","Bosanski"],["/cnr/","Crnogorski"],["/be/","Беларуская"],["/mk/","Македонски"],["/mt/","Malti"],["/ga/","Gaeilge"],["/cy/","Cymraeg"],["/lb/","Lëtzebuergesch"],["/af/","Afrikaans"],["/uz/","Oʻzbekcha"],["/ky/","Кыргызча"],["/tg/","Тоҷикӣ"],["/tk/","Türkmençe"],["/km/","ខ្មែរ"],["/lo/","ລາວ"],["/my/","မြန်မာ"],["/ne/","नेपाली"],["/si/","සිංහල"],["/ps/","پښتو"],["/ckb/","کوردی"],["/dv/","ދިވެހި"],["/dz/","རྫོང་ཁ"],["/ti/","ትግርኛ"],["/so/","Soomaali"],["/mg/","Malagasy"],["/ha/","Hausa"],["/rn/","Ikirundi"],["/rw/","Ikinyarwanda"],["/ny/","Chichewa"],["/tn/","Setswana"],["/st/","Sesotho"],["/ss/","SiSwati"],["/ht/","Kreyòl ayisyen"],["/qu/","Runasimi"],["/gn/","Avañe&#x27;ẽ"],["/pap/","Papiamentu"],["/mi/","Te reo Māori"],["/sm/","Gagana Samoa"],["/to/","Lea fakatonga"],["/fj/","Vosa Vakaviti"],["/bi/","Bislama"],["/tpi/","Tok Pisin"],["/tet/","Tetun"],["/kl/","Kalaallisut"],["/fo/","Føroyskt"]];
+    var path=location.pathname.replace(/index\.html$/,'');
+    var cur=null;
+    LANGS.forEach(function(l){if(l[0]===path)cur=l;});
+    var wrap=document.createElement('div');wrap.className='langpick';
+    var btn=document.createElement('button');btn.type='button';btn.className='langpick-btn';
+    btn.setAttribute('aria-haspopup','true');btn.setAttribute('aria-expanded','false');
+    btn.setAttribute('aria-label','Idioma / Language');
+    var globe=document.createElement('span');globe.setAttribute('aria-hidden','true');globe.textContent='\uD83C\uDF10';
+    var label=document.createElement('span');label.textContent=cur?cur[1]:'Idioma';
+    var chev=document.createElement('span');chev.className='chev';chev.setAttribute('aria-hidden','true');chev.textContent='\u25BE';
+    btn.appendChild(globe);btn.appendChild(label);btn.appendChild(chev);
+    var panel=document.createElement('div');panel.className='langpick-panel';panel.setAttribute('role','menu');
+    var search=document.createElement('input');search.type='search';search.className='langpick-search';
+    search.placeholder='Idioma / Language\u2026';search.setAttribute('aria-label','Idioma / Language');
+    var ul=document.createElement('ul');ul.className='idiomas';
+    LANGS.forEach(function(l){
+      var li=document.createElement('li');
+      var b=document.createElement('a');b.href=l[0];b.textContent=l[1];
+      if(cur&&l[0]===cur[0]){b.setAttribute('aria-current','true');var ck=document.createElement('span');ck.setAttribute('aria-hidden','true');ck.textContent='\u2713';b.appendChild(ck);}
+      li.appendChild(b);ul.appendChild(li);
+    });
+    var empty=document.createElement('div');empty.className='langpick-empty';empty.hidden=true;empty.textContent='\u2014';
+    panel.appendChild(search);panel.appendChild(ul);panel.appendChild(empty);
+    wrap.appendChild(btn);wrap.appendChild(panel);document.body.appendChild(wrap);
+    function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+    function close(){wrap.classList.remove('open');btn.setAttribute('aria-expanded','false');}
+    function filter(q){
+      q=norm(q.trim());var shown=0;
+      [].forEach.call(ul.querySelectorAll('a'),function(a){
+        var hit=!q||norm(a.textContent).indexOf(q)>-1;
+        a.hidden=!hit;if(hit)shown++;
+      });
+      empty.hidden=shown>0;
+    }
+    btn.addEventListener('click',function(ev){
+      ev.stopPropagation();
+      var open=wrap.classList.toggle('open');
+      btn.setAttribute('aria-expanded',open?'true':'false');
+      if(open){search.value='';filter('');var c=ul.querySelector('[aria-current="true"]');if(c)c.scrollIntoView({block:'center'});}
+    });
+    document.addEventListener('click',function(ev){if(!wrap.contains(ev.target))close();});
+    document.addEventListener('keydown',function(ev){if(ev.key==='Escape')close();});
+    search.addEventListener('input',function(){filter(search.value);});
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
