@@ -348,27 +348,6 @@
   .funcion h3{margin:0 0 7px; font-size:1.12rem; letter-spacing:-.015em}
   .funcion p{margin:0; color:var(--muted); font-size:.96rem}
 
-  /* Precios B2B */
-  .precios{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; perspective:1100px}
-  @media (max-width:980px){ .precios{grid-template-columns:repeat(2,1fr)} }
-  @media (max-width:540px){ .precios{grid-template-columns:1fr} }
-  .precio{
-    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
-    padding:24px 22px; display:flex; flex-direction:column; gap:6px;
-    box-shadow:0 6px 20px rgba(11,21,38,.06);
-    transition:transform .25s ease, box-shadow .25s ease;
-  }
-  .precio:hover{box-shadow:0 20px 38px rgba(11,21,38,.14)}
-  @media (prefers-reduced-motion: reduce){ .precio{transition:none} }
-  .precio.piloto{background:var(--ink); color:var(--bg); border-color:var(--ink)}
-  .precio.piloto .para,.precio.piloto .iva{color:color-mix(in srgb, var(--bg) 72%, transparent)}
-  .precio .plan{font-weight:800; font-size:.85rem; text-transform:uppercase; letter-spacing:.07em; color:var(--cyan)}
-  .precio.piloto .plan{color:var(--cyan-bright)}
-  .precio .cifra{font-size:2rem; font-weight:800; letter-spacing:-.03em; line-height:1.05}
-  .precio .cifra small{font-size:.95rem; font-weight:700; color:var(--muted)}
-  .precio.piloto .cifra small{color:color-mix(in srgb, var(--bg) 72%, transparent)}
-  .precio .para{margin:0; color:var(--muted); font-size:.95rem; flex:1}
-  .precio .iva{font-size:.8rem; font-weight:700; color:var(--muted)}
 
   footer{margin-top:64px; border-top:1px solid var(--line); padding:30px 0 40px; color:var(--muted); font-size:.88rem}
   footer .legal{max-width:820px}
@@ -398,7 +377,7 @@
   .Sprachen a{text-decoration:none;font-weight:700;font-size:.92rem}
   .Sprachen a:hover{color:var(--cyan)}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ist Rutivo kostenlos?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Der Kern ist kostenlos, ohne Werbung und ohne Registrierung, und der Code ist Open Source (MIT). Die Stadt oder der Betreiber, der den Dienst beauftragt, zahlt, nicht der Fahrgast."}}, {"@type": "Question", "name": "Welche Verkehrsmittel sehe ich live?", "acceptedAnswer": {"@type": "Answer", "text": "Busse, U-Bahn, Straßenbahnen, Züge, öffentliche Fahrräder und Flugzeuge, mit 154 Live-Feeds in 220 Ländern und 1.979 Regionen. Wo keine Positionen veröffentlicht werden, wird die U-Bahn anhand der Fahrpläne geschätzt und als Schätzung gekennzeichnet."}}, {"@type": "Question", "name": "Geht es auch für lange Strecken?", "acceptedAnswer": {"@type": "Answer", "text": "Ja: Routen von Tür zu Tür mit Umstiegen und auf langen Strecken Flüge mit Zwischenstopps, mit echten Zeiten im Betrieb und einer gekennzeichneten Schätzung, wenn nicht."}}, {"@type": "Question", "name": "Und offline?", "acceptedAnswer": {"@type": "Answer", "text": "Sie können Karten herunterladen und Routen speichern, Abfahrtshinweise planen und die nächsten Abfahrten im Widget sehen, alles ohne Konto."}}, {"@type": "Question", "name": "In welchen Sprachen gibt es die App?", "acceptedAnswer": {"@type": "Answer", "text": "In 98 Sprachen, darunter die jedes abgedeckten Landes, mit Anweisungen und Sprache in Ihrer Sprache sowie Unterstützung für Rechts-nach-links-Schrift."}}, {"@type": "Question", "name": "Was braucht eine Stadt dafür?", "acceptedAnswer": {"@type": "Answer", "text": "Ein 90-tägiges Pilotprojekt für 4.900 €, anrechenbar auf den Jahresplan (ab 6.900 €/Jahr, inkl. MwSt.). Schreiben Sie an privacidad@rutivo.eu, und wir bringen es in Ihrem Netz zum Laufen."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ist Rutivo kostenlos?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Der Kern ist kostenlos, ohne Werbung und ohne Registrierung, und der Code ist Open Source (MIT)."}}, {"@type": "Question", "name": "Welche Verkehrsmittel sehe ich live?", "acceptedAnswer": {"@type": "Answer", "text": "Busse, U-Bahn, Straßenbahnen, Züge, öffentliche Fahrräder und Flugzeuge, mit 154 Live-Feeds in 220 Ländern und 1.979 Regionen. Wo keine Positionen veröffentlicht werden, wird die U-Bahn anhand der Fahrpläne geschätzt und als Schätzung gekennzeichnet."}}, {"@type": "Question", "name": "Geht es auch für lange Strecken?", "acceptedAnswer": {"@type": "Answer", "text": "Ja: Routen von Tür zu Tür mit Umstiegen und auf langen Strecken Flüge mit Zwischenstopps, mit echten Zeiten im Betrieb und einer gekennzeichneten Schätzung, wenn nicht."}}, {"@type": "Question", "name": "Und offline?", "acceptedAnswer": {"@type": "Answer", "text": "Sie können Karten herunterladen und Routen speichern, Abfahrtshinweise planen und die nächsten Abfahrten im Widget sehen, alles ohne Konto."}}, {"@type": "Question", "name": "In welchen Sprachen gibt es die App?", "acceptedAnswer": {"@type": "Answer", "text": "In 98 Sprachen, darunter die jedes abgedeckten Landes, mit Anweisungen und Sprache in Ihrer Sprache sowie Unterstützung für Rechts-nach-links-Schrift."}}, {"@type": "Question", "name": "Wie kann ich Rutivo kontaktieren?", "acceptedAnswer": {"@type": "Answer", "text": "Schreiben Sie an privacidad@rutivo.eu. Rutivo ist kostenlos, ohne Werbung und ohne Registrierung: herunterladen und live losfahren."}}]}</script>
 </head>
 <body>
 
@@ -526,46 +505,13 @@
         <p>Jedes abgedeckte Land in seiner Sprache: Anweisungen, Stimme und Hinweise in der Sprache der Reisenden, auch in Rechts-nach-links-Sprachen.</p>
       </article>
       <article class="funcion tilt">
-        <div class="rombo"><div class="caja" style="background:#c8102e"><span class="txt">QR</span></div></div>
-        <h3>Phase zwei: QR und NFC</h3>
-        <p>Für Betreiber, die den nächsten Schritt gehen wollen: Ticketvalidierung mit dynamischem QR und NFC aus derselben App, als Möglichkeit zur Umsetzung mit jedem Netz.</p>
+        <div class="rombo"><div class="caja" style="background:#0b1526"><span class="txt">✓</span></div></div>
+        <h3>Offline und ohne Konto</h3>
+        <p>Laden Sie die Karten Ihrer Stadt herunter, speichern Sie Routen und reisen Sie auch ohne Empfang weiter. Ohne Registrierung, ohne Werbung und als MIT-Open-Source: Ihre Daten bleiben auf Ihrem Handy.</p>
       </article>
     </div>
   </section>
 
-  <!-- ================= PRECIOS B2B ================= -->
-  <section id="precios">
-    <div class="sec-head">
-      <h2>Der Fahrgast zahlt nicht. Die Stadt zahlt.</h2>
-      <p>Preise für Betreiber und Kommunen, inkl. MwSt.: dein Netz live für deine Fahrgäste, ohne dass sie zahlen oder sich registrieren.</p>
-    </div>
-    <div class="precios">
-      <article class="precio piloto tilt">
-        <span class="plan">Pilot 90 Tage</span>
-        <div class="cifra">4.900 €</div>
-        <p class="para">Um Rutivo in deinem Netz mit aggregierten Nutzungsdaten zu testen. Bei Fortsetzung auf den Jahresplan anrechenbar.</p>
-        <span class="iva">Inkl. MwSt. · anrechenbar</span>
-      </article>
-      <article class="precio tilt">
-        <span class="plan">Basis</span>
-        <div class="cifra">6.900 €<small>/Jahr</small></div>
-        <p class="para">Kleine Städte und lokale Betreiber, die ihren Nahverkehr live wollen, ohne eine App zu entwickeln.</p>
-        <span class="iva">Inkl. MwSt.</span>
-      </article>
-      <article class="precio tilt">
-        <span class="plan">Stadt</span>
-        <div class="cifra">14.900 €<small>/Jahr</small></div>
-        <p class="para">Mittlere Städte mit mehreren Linien und Verkehrsmitteln: lebendige Karte, gemalter Verkehr und Nutzungsberichte pro Stadt.</p>
-        <span class="iva">Inkl. MwSt.</span>
-      </article>
-      <article class="precio tilt">
-        <span class="plan">Netz</span>
-        <div class="cifra">29.900 €<small>/Jahr ab</small></div>
-        <p class="para">Große Netze und Metropolverbünde, mit Begleitung und Integrationsprioritäten.</p>
-        <span class="iva">Inkl. MwSt.</span>
-      </article>
-    </div>
-  </section>
 
 
 <!-- extra-info -->
@@ -575,11 +521,11 @@
   </section>
   <section id="para-quien">
     <div class="sec-head"><h2>Für wen Rutivo ist</h2></div>
-    <div class="paraquien"><article><h3>Für tägliche Fahrgäste</h3><p>Pünktlich ankommen, ohne für das Wesentliche zu zahlen: Sehen Sie Ihren Bus oder Ihre U-Bahn live, erfahren Sie, ob es Stau oder eine Störung gibt, und erhalten Sie den Hinweis vor dem Losgehen, in Ihrer Sprache unter 98.</p></article><article><h3>Für Städte und Betreiber</h3><p>Ihr Netz live für Ihre Fahrgäste, ohne eine App zu entwickeln: ein 90-tägiges Pilotprojekt für 4.900 €, anrechenbar auf den Jahresplan ab 6.900 €/Jahr, inkl. MwSt. Als zweite Phase eine Ticketvalidierung mit dynamischem QR und NFC, die mit jedem Netz umgesetzt wird.</p></article></div>
+    <div class="paraquien"><article><h3>Für tägliche Fahrgäste</h3><p>Pünktlich ankommen, ohne für das Wesentliche zu zahlen: Sehen Sie Ihren Bus oder Ihre U-Bahn live, erfahren Sie, ob es Stau oder eine Störung gibt, und erhalten Sie den Hinweis vor dem Losgehen, in Ihrer Sprache unter 98.</p></article><article><h3>Routen von Tür zu Tür</h3><p>Verbindungen aus Fußweg, Bus, U-Bahn, Zug und öffentlichen Fahrrädern, und auf langen Strecken konkurriert das Flugzeug in derselben Liste, direkt oder mit Zwischenstopps. Eine Starttaste bei jeder Option und Wegbeschreibungen Schritt für Schritt.</p></article></div>
   </section>
   <section id="faq">
     <div class="sec-head"><h2>Häufige Fragen</h2><p>Was vor dem Herunterladen von Rutivo am meisten gefragt wird.</p></div>
-    <div class="faq"><details><summary>Ist Rutivo kostenlos?</summary><p>Ja. Der Kern ist kostenlos, ohne Werbung und ohne Registrierung, und der Code ist Open Source (MIT). Die Stadt oder der Betreiber, der den Dienst beauftragt, zahlt, nicht der Fahrgast.</p></details><details><summary>Welche Verkehrsmittel sehe ich live?</summary><p>Busse, U-Bahn, Straßenbahnen, Züge, öffentliche Fahrräder und Flugzeuge, mit 154 Live-Feeds in 220 Ländern und 1.979 Regionen. Wo keine Positionen veröffentlicht werden, wird die U-Bahn anhand der Fahrpläne geschätzt und als Schätzung gekennzeichnet.</p></details><details><summary>Geht es auch für lange Strecken?</summary><p>Ja: Routen von Tür zu Tür mit Umstiegen und auf langen Strecken Flüge mit Zwischenstopps, mit echten Zeiten im Betrieb und einer gekennzeichneten Schätzung, wenn nicht.</p></details><details><summary>Und offline?</summary><p>Sie können Karten herunterladen und Routen speichern, Abfahrtshinweise planen und die nächsten Abfahrten im Widget sehen, alles ohne Konto.</p></details><details><summary>In welchen Sprachen gibt es die App?</summary><p>In 98 Sprachen, darunter die jedes abgedeckten Landes, mit Anweisungen und Sprache in Ihrer Sprache sowie Unterstützung für Rechts-nach-links-Schrift.</p></details><details><summary>Was braucht eine Stadt dafür?</summary><p>Ein 90-tägiges Pilotprojekt für 4.900 €, anrechenbar auf den Jahresplan (ab 6.900 €/Jahr, inkl. MwSt.). Schreiben Sie an privacidad@rutivo.eu, und wir bringen es in Ihrem Netz zum Laufen.</p></details></div>
+    <div class="faq"><details><summary>Ist Rutivo kostenlos?</summary><p>Ja. Der Kern ist kostenlos, ohne Werbung und ohne Registrierung, und der Code ist Open Source (MIT).</p></details><details><summary>Welche Verkehrsmittel sehe ich live?</summary><p>Busse, U-Bahn, Straßenbahnen, Züge, öffentliche Fahrräder und Flugzeuge, mit 154 Live-Feeds in 220 Ländern und 1.979 Regionen. Wo keine Positionen veröffentlicht werden, wird die U-Bahn anhand der Fahrpläne geschätzt und als Schätzung gekennzeichnet.</p></details><details><summary>Geht es auch für lange Strecken?</summary><p>Ja: Routen von Tür zu Tür mit Umstiegen und auf langen Strecken Flüge mit Zwischenstopps, mit echten Zeiten im Betrieb und einer gekennzeichneten Schätzung, wenn nicht.</p></details><details><summary>Und offline?</summary><p>Sie können Karten herunterladen und Routen speichern, Abfahrtshinweise planen und die nächsten Abfahrten im Widget sehen, alles ohne Konto.</p></details><details><summary>In welchen Sprachen gibt es die App?</summary><p>In 98 Sprachen, darunter die jedes abgedeckten Landes, mit Anweisungen und Sprache in Ihrer Sprache sowie Unterstützung für Rechts-nach-links-Schrift.</p></details><details><summary>Wie kann ich Rutivo kontaktieren?</summary><p>Schreiben Sie an <a href="mailto:privacidad@rutivo.eu">privacidad@rutivo.eu</a>. Rutivo ist kostenlos, ohne Werbung und ohne Registrierung: herunterladen und live losfahren.</p></details></div>
   </section>
 </main>
 
