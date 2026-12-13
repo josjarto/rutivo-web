@@ -398,6 +398,7 @@
   .languages a{text-decoration:none;font-weight:700;font-size:.92rem}
   .languages a:hover{color:var(--cyan)}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Rutivo free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The core is free, with no ads and no sign-up, and the code is open source (MIT). The city or operator contracting the service pays, not the traveller."}}, {"@type": "Question", "name": "What transport can I see live?", "acceptedAnswer": {"@type": "Answer", "text": "Buses, metro, trams, trains, public bikes and planes, with 154 live feeds in 220 countries and 1,979 regions. Where no positions are published, the metro is estimated from timetables, marked as an estimate."}}, {"@type": "Question", "name": "Does it work for long routes?", "acceptedAnswer": {"@type": "Answer", "text": "Yes: door-to-door routes with transfers and, over long distances, flights with stopovers, with real times when operating and a marked estimate when not."}}, {"@type": "Question", "name": "What about offline?", "acceptedAnswer": {"@type": "Answer", "text": "You can download maps and save routes, schedule departure alerts and see the next departures in the widget, all without an account."}}, {"@type": "Question", "name": "Which languages is it in?", "acceptedAnswer": {"@type": "Answer", "text": "98 languages, including that of every covered country, with directions and voice in your language and right-to-left support."}}, {"@type": "Question", "name": "What does a city need to have it?", "acceptedAnswer": {"@type": "Answer", "text": "A 90-day pilot for €4,900, deductible from the annual plan (from €6,900/year, VAT included). Write to privacidad@rutivo.eu and we will get it running on your network."}}]}</script>
 </head>
 <body>
 
@@ -567,6 +568,19 @@
   </section>
 
 
+<!-- extra-info -->
+  <section id="detalle">
+    <div class="sec-head"><h2>Everything Rutivo does, in detail</h2><p>One app for the daily commute and the long trip: your city's transit and the world's, live and in your language.</p></div>
+    <div class="detalle"><article><h3>Truly live</h3><p>Buses, metro, trams, trains, public bikes and planes on the map, with 154 open feeds in 220 countries and 1,979 regions. Where the operator publishes no positions, the metro is estimated from timetables and marked as an estimate: nothing made up.</p></article><article><h3>Door-to-door routes</h3><p>Itineraries combining walking, bus, metro, train and public bikes, and over long distances the plane competes in the same list, direct or with stopovers. A start button on every option and step-by-step directions.</p></article><article><h3>Next departures and alerts</h3><p>Live and scheduled departures from your stop, station or airport, scheduled alerts by day and time, favourites and a widget with the next departures without opening the app.</p></article><article><h3>Full voice and Android Auto</h3><p>Spoken directions in your language with a trip summary, transfers and your stop to get off. In the car, its own map on Android Auto and a subtle speedometer with the road limit when recorded and nearby signs.</p></article><article><h3>Traffic and incidents on the map</h3><p>Congestion painted as one continuous orange or red stretch over the street, with transit passing on top, plus transit and road incidents without flicker.</p></article><article><h3>Offline and account-free</h3><p>Download your city's maps, save routes and keep travelling without coverage. No sign-up, no ads and MIT open source: your data stays on your phone.</p></article></div>
+  </section>
+  <section id="para-quien">
+    <div class="sec-head"><h2>Who Rutivo is for</h2></div>
+    <div class="paraquien"><article><h3>For everyday travellers</h3><p>Arrive on time without paying for the essentials: see your bus or metro live, know if there is congestion or an incident and get the alert before you leave, in your language among 98.</p></article><article><h3>For cities and operators</h3><p>Your network live for your travellers without building an app: a 90-day pilot for €4,900, deductible from the annual plan from €6,900/year, VAT included. As phase two, dynamic QR and NFC ticket validation to implement with each network.</p></article></div>
+  </section>
+  <section id="faq">
+    <div class="sec-head"><h2>Frequently asked questions</h2><p>What people ask most before downloading Rutivo.</p></div>
+    <div class="faq"><details><summary>Is Rutivo free?</summary><p>Yes. The core is free, with no ads and no sign-up, and the code is open source (MIT). The city or operator contracting the service pays, not the traveller.</p></details><details><summary>What transport can I see live?</summary><p>Buses, metro, trams, trains, public bikes and planes, with 154 live feeds in 220 countries and 1,979 regions. Where no positions are published, the metro is estimated from timetables, marked as an estimate.</p></details><details><summary>Does it work for long routes?</summary><p>Yes: door-to-door routes with transfers and, over long distances, flights with stopovers, with real times when operating and a marked estimate when not.</p></details><details><summary>What about offline?</summary><p>You can download maps and save routes, schedule departure alerts and see the next departures in the widget, all without an account.</p></details><details><summary>Which languages is it in?</summary><p>98 languages, including that of every covered country, with directions and voice in your language and right-to-left support.</p></details><details><summary>What does a city need to have it?</summary><p>A 90-day pilot for €4,900, deductible from the annual plan (from €6,900/year, VAT included). Write to privacidad@rutivo.eu and we will get it running on your network.</p></details></div>
+  </section>
 </main>
 
 <footer>
@@ -1213,23 +1227,46 @@
 </script>
 <!-- langpick: desplegable de idioma -->
 <style>
-.langpick{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));inset-inline-end:12px;z-index:80;font-family:inherit}
-.langpick-btn{display:flex;align-items:center;gap:7px;min-height:44px;padding:9px 14px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(7,20,38,.78);color:#fff;font:inherit;font-weight:700;font-size:.92rem;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.35)}
+/* Selector en flujo dentro del héroe: reserva su hueco, no flota sobre nada */
+.langpick{position:relative;z-index:90;flex:none;font-family:inherit}
+.langpick-btn{display:flex;align-items:center;gap:7px;min-height:44px;max-width:46vw;padding:9px 14px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(7,20,38,.78);color:#fff;font:inherit;font-weight:700;font-size:.92rem;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .langpick-btn:focus-visible,.langpick-search:focus-visible,.langpick a:focus-visible{outline:2px solid var(--cyan,#22d3ee);outline-offset:2px}
-.langpick-btn .chev{transition:transform .18s}
+.langpick-btn .chev{transition:transform .18s;flex:none}
 .langpick.open .chev{transform:rotate(180deg)}
-.langpick-panel{position:absolute;top:calc(100% + 8px);inset-inline-end:0;width:min(290px,86vw);max-height:min(62vh,500px);display:none;flex-direction:column;background:rgba(7,20,38,.97);border:1px solid rgba(255,255,255,.22);border-radius:16px;box-shadow:0 18px 44px rgba(0,0,0,.5);overflow:hidden}
+.langpick-panel{position:absolute;top:calc(100% + 8px);inset-inline-end:0;width:min(290px,calc(100vw - 32px));max-height:min(58svh,500px);display:none;flex-direction:column;background:rgba(7,20,38,.97);border:1px solid rgba(255,255,255,.22);border-radius:16px;box-shadow:0 18px 44px rgba(0,0,0,.5);overflow:hidden}
 .langpick.open .langpick-panel{display:flex}
-.langpick-search{margin:10px;padding:11px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:.95rem}
+.langpick-search{margin:10px;padding:11px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:.95rem;min-width:0}
 .langpick-search::placeholder{color:rgba(255,255,255,.55)}
-.langpick .idiomas{display:block;margin:0;padding:0 6px 8px;overflow-y:auto;-webkit-overflow-scrolling:touch;list-style:none}
+.langpick .idiomas{display:block;margin:0;padding:0 6px 8px;overflow-y:auto;-webkit-overflow-scrolling:touch;list-style:none;overscroll-behavior:contain}
 .langpick .idiomas li{list-style:none}
 .langpick .idiomas a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;color:#eaf6ff;text-decoration:none;font-weight:600;font-size:.95rem}
 .langpick .idiomas a:hover,.langpick .idiomas a:active{background:rgba(34,211,238,.16);color:#fff}
 .langpick .idiomas a[aria-current="true"]{background:rgba(34,211,238,.22);color:#fff}
 .langpick .idiomas a[hidden]{display:none}
 .langpick-empty{padding:12px;color:rgba(255,255,255,.65);font-size:.9rem}
+@media (max-width:760px){
+  .hero-top{gap:8px}
+  .langpick{order:3;margin-inline-start:auto}
+  .planeta-controls{order:4;margin-left:0!important;margin-inline-start:0}
+  .langpick-btn{font-size:.85rem;padding:8px 11px;min-height:40px}
+}
+@media (max-width:430px){.chip-vivo{display:none}}
 @media (prefers-reduced-motion:reduce){.langpick-btn .chev{transition:none}}
+/* Información ampliada */
+.detalle{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media (max-width:760px){.detalle{grid-template-columns:1fr}}
+.detalle article{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 6px 20px rgba(11,21,38,.06)}
+.detalle h3{margin:0 0 7px;font-size:1.12rem}
+.detalle p{margin:0;color:var(--muted);font-size:.96rem}
+.paraquien{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media (max-width:760px){.paraquien{grid-template-columns:1fr}}
+.paraquien article{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:var(--surface)}
+.paraquien h3{margin:0 0 8px;font-size:1.2rem}
+.paraquien p{margin:0;color:var(--muted)}
+.faq{display:grid;gap:10px;max-width:860px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.faq summary{font-weight:800;cursor:pointer;min-height:28px}
+.faq p{margin:10px 0 2px;color:var(--muted)}
 </style>
 <script>
 (function(){
@@ -1259,7 +1296,7 @@
     });
     var empty=document.createElement('div');empty.className='langpick-empty';empty.hidden=true;empty.textContent='\u2014';
     panel.appendChild(search);panel.appendChild(ul);panel.appendChild(empty);
-    wrap.appendChild(btn);wrap.appendChild(panel);document.body.appendChild(wrap);
+    wrap.appendChild(btn);wrap.appendChild(panel);var top=document.querySelector('.hero-top');var controls=top?top.querySelector('.planeta-controls'):null;if(top&&controls)top.insertBefore(wrap,controls);else if(top)top.appendChild(wrap);else document.body.appendChild(wrap);
     function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
     function close(){wrap.classList.remove('open');btn.setAttribute('aria-expanded','false');}
     function filter(q){
@@ -1274,7 +1311,7 @@
       ev.stopPropagation();
       var open=wrap.classList.toggle('open');
       btn.setAttribute('aria-expanded',open?'true':'false');
-      if(open){search.value='';filter('');var c=ul.querySelector('[aria-current="true"]');if(c)c.scrollIntoView({block:'center'});}
+      if(open){search.value='';filter('');var c=ul.querySelector('[aria-current="true"]');if(c)ul.scrollTop=Math.max(0,c.offsetTop-ul.clientHeight/2);}
     });
     document.addEventListener('click',function(ev){if(!wrap.contains(ev.target))close();});
     document.addEventListener('keydown',function(ev){if(ev.key==='Escape')close();});
