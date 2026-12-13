@@ -5,7 +5,7 @@
 <script>
 /* Rutivo: idioma del navegador en la portada; la eleccion manual manda. */
 (function(){
-  var SUPPORTED={es:1,en:1,pt:1,fr:1,it:1,de:1,nl:1,pl:1,tr:1,ja:1,zh:1,ko:1,ru:1,id:1,hi:1};
+  var SUPPORTED={es:1,en:1,pt:1,fr:1,de:1,it:1,ca:1,gl:1,ru:1,zh:1,ja:1,tr:1,pl:1,nl:1,sv:1,no:1,da:1,fi:1,el:1,cs:1,hu:1,ro:1,uk:1,ar:1,he:1,hi:1,ko:1,th:1,vi:1,id:1,ms:1,tl:1,fa:1,ur:1,bn:1,sw:1,hr:1,sk:1,lt:1,lv:1,et:1,bg:1,sr:1,is:1,eu:1,ka:1,kk:1,am:1,sq:1,sl:1,hy:1,az:1,mn:1,bs:1,cnr:1,be:1,mk:1,mt:1,ga:1,cy:1,lb:1,af:1,uz:1,ky:1,tg:1,tk:1,km:1,lo:1,my:1,ne:1,si:1,ps:1,ckb:1,dv:1,dz:1,ti:1,so:1,mg:1,ha:1,rn:1,rw:1,ny:1,tn:1,st:1,ss:1,ht:1,qu:1,gn:1,pap:1,mi:1,sm:1,to:1,fj:1,bi:1,tpi:1,tet:1,kl:1,fo:1};
   function primary(tag){return String(tag||'').toLowerCase().split('-')[0];}
   function stored(){try{var v=localStorage.getItem('rutivo.lang');return SUPPORTED[v]?v:null;}catch(e){return null;}}
   document.addEventListener('click',function(ev){
@@ -13,7 +13,7 @@
     if(!a)return;
     try{
       var p=new URL(a.href,location.href).pathname;
-      var m=p.match(/^\/([a-z]{2})\/?$/);
+      var m=p.match(/^\/([a-z]{2,3})\/?$/);
       var lang=m&&SUPPORTED[m[1]]?m[1]:(p==='/'?'es':null);
       if(lang)localStorage.setItem('rutivo.lang',lang);
     }catch(e){}
@@ -41,24 +41,107 @@
 <link rel="alternate" hreflang="en" href="https://rutivo.eu/en/">
 <link rel="alternate" hreflang="pt" href="https://rutivo.eu/pt/">
 <link rel="alternate" hreflang="fr" href="https://rutivo.eu/fr/">
-<link rel="alternate" hreflang="it" href="https://rutivo.eu/it/">
 <link rel="alternate" hreflang="de" href="https://rutivo.eu/de/">
-<link rel="alternate" hreflang="nl" href="https://rutivo.eu/nl/">
-<link rel="alternate" hreflang="pl" href="https://rutivo.eu/pl/">
-<link rel="alternate" hreflang="tr" href="https://rutivo.eu/tr/">
-<link rel="alternate" hreflang="ja" href="https://rutivo.eu/ja/">
-<link rel="alternate" hreflang="zh-Hans" href="https://rutivo.eu/zh/">
-<link rel="alternate" hreflang="ko" href="https://rutivo.eu/ko/">
+<link rel="alternate" hreflang="it" href="https://rutivo.eu/it/">
+<link rel="alternate" hreflang="ca" href="https://rutivo.eu/ca/">
+<link rel="alternate" hreflang="gl" href="https://rutivo.eu/gl/">
 <link rel="alternate" hreflang="ru" href="https://rutivo.eu/ru/">
-<link rel="alternate" hreflang="id" href="https://rutivo.eu/id/">
+<link rel="alternate" hreflang="zh-Hans" href="https://rutivo.eu/zh/">
+<link rel="alternate" hreflang="ja" href="https://rutivo.eu/ja/">
+<link rel="alternate" hreflang="tr" href="https://rutivo.eu/tr/">
+<link rel="alternate" hreflang="pl" href="https://rutivo.eu/pl/">
+<link rel="alternate" hreflang="nl" href="https://rutivo.eu/nl/">
+<link rel="alternate" hreflang="sv" href="https://rutivo.eu/sv/">
+<link rel="alternate" hreflang="no" href="https://rutivo.eu/no/">
+<link rel="alternate" hreflang="da" href="https://rutivo.eu/da/">
+<link rel="alternate" hreflang="fi" href="https://rutivo.eu/fi/">
+<link rel="alternate" hreflang="el" href="https://rutivo.eu/el/">
+<link rel="alternate" hreflang="cs" href="https://rutivo.eu/cs/">
+<link rel="alternate" hreflang="hu" href="https://rutivo.eu/hu/">
+<link rel="alternate" hreflang="ro" href="https://rutivo.eu/ro/">
+<link rel="alternate" hreflang="uk" href="https://rutivo.eu/uk/">
+<link rel="alternate" hreflang="ar" href="https://rutivo.eu/ar/">
+<link rel="alternate" hreflang="he" href="https://rutivo.eu/he/">
 <link rel="alternate" hreflang="hi" href="https://rutivo.eu/hi/">
+<link rel="alternate" hreflang="ko" href="https://rutivo.eu/ko/">
+<link rel="alternate" hreflang="th" href="https://rutivo.eu/th/">
+<link rel="alternate" hreflang="vi" href="https://rutivo.eu/vi/">
+<link rel="alternate" hreflang="id" href="https://rutivo.eu/id/">
+<link rel="alternate" hreflang="ms" href="https://rutivo.eu/ms/">
+<link rel="alternate" hreflang="tl" href="https://rutivo.eu/tl/">
+<link rel="alternate" hreflang="fa" href="https://rutivo.eu/fa/">
+<link rel="alternate" hreflang="ur" href="https://rutivo.eu/ur/">
+<link rel="alternate" hreflang="bn" href="https://rutivo.eu/bn/">
+<link rel="alternate" hreflang="sw" href="https://rutivo.eu/sw/">
+<link rel="alternate" hreflang="hr" href="https://rutivo.eu/hr/">
+<link rel="alternate" hreflang="sk" href="https://rutivo.eu/sk/">
+<link rel="alternate" hreflang="lt" href="https://rutivo.eu/lt/">
+<link rel="alternate" hreflang="lv" href="https://rutivo.eu/lv/">
+<link rel="alternate" hreflang="et" href="https://rutivo.eu/et/">
+<link rel="alternate" hreflang="bg" href="https://rutivo.eu/bg/">
+<link rel="alternate" hreflang="sr" href="https://rutivo.eu/sr/">
+<link rel="alternate" hreflang="is" href="https://rutivo.eu/is/">
+<link rel="alternate" hreflang="eu" href="https://rutivo.eu/eu/">
+<link rel="alternate" hreflang="ka" href="https://rutivo.eu/ka/">
+<link rel="alternate" hreflang="kk" href="https://rutivo.eu/kk/">
+<link rel="alternate" hreflang="am" href="https://rutivo.eu/am/">
+<link rel="alternate" hreflang="sq" href="https://rutivo.eu/sq/">
+<link rel="alternate" hreflang="sl" href="https://rutivo.eu/sl/">
+<link rel="alternate" hreflang="hy" href="https://rutivo.eu/hy/">
+<link rel="alternate" hreflang="az" href="https://rutivo.eu/az/">
+<link rel="alternate" hreflang="mn" href="https://rutivo.eu/mn/">
+<link rel="alternate" hreflang="bs" href="https://rutivo.eu/bs/">
+<link rel="alternate" hreflang="cnr" href="https://rutivo.eu/cnr/">
+<link rel="alternate" hreflang="be" href="https://rutivo.eu/be/">
+<link rel="alternate" hreflang="mk" href="https://rutivo.eu/mk/">
+<link rel="alternate" hreflang="mt" href="https://rutivo.eu/mt/">
+<link rel="alternate" hreflang="ga" href="https://rutivo.eu/ga/">
+<link rel="alternate" hreflang="cy" href="https://rutivo.eu/cy/">
+<link rel="alternate" hreflang="lb" href="https://rutivo.eu/lb/">
+<link rel="alternate" hreflang="af" href="https://rutivo.eu/af/">
+<link rel="alternate" hreflang="uz" href="https://rutivo.eu/uz/">
+<link rel="alternate" hreflang="ky" href="https://rutivo.eu/ky/">
+<link rel="alternate" hreflang="tg" href="https://rutivo.eu/tg/">
+<link rel="alternate" hreflang="tk" href="https://rutivo.eu/tk/">
+<link rel="alternate" hreflang="km" href="https://rutivo.eu/km/">
+<link rel="alternate" hreflang="lo" href="https://rutivo.eu/lo/">
+<link rel="alternate" hreflang="my" href="https://rutivo.eu/my/">
+<link rel="alternate" hreflang="ne" href="https://rutivo.eu/ne/">
+<link rel="alternate" hreflang="si" href="https://rutivo.eu/si/">
+<link rel="alternate" hreflang="ps" href="https://rutivo.eu/ps/">
+<link rel="alternate" hreflang="ckb" href="https://rutivo.eu/ckb/">
+<link rel="alternate" hreflang="dv" href="https://rutivo.eu/dv/">
+<link rel="alternate" hreflang="dz" href="https://rutivo.eu/dz/">
+<link rel="alternate" hreflang="ti" href="https://rutivo.eu/ti/">
+<link rel="alternate" hreflang="so" href="https://rutivo.eu/so/">
+<link rel="alternate" hreflang="mg" href="https://rutivo.eu/mg/">
+<link rel="alternate" hreflang="ha" href="https://rutivo.eu/ha/">
+<link rel="alternate" hreflang="rn" href="https://rutivo.eu/rn/">
+<link rel="alternate" hreflang="rw" href="https://rutivo.eu/rw/">
+<link rel="alternate" hreflang="ny" href="https://rutivo.eu/ny/">
+<link rel="alternate" hreflang="tn" href="https://rutivo.eu/tn/">
+<link rel="alternate" hreflang="st" href="https://rutivo.eu/st/">
+<link rel="alternate" hreflang="ss" href="https://rutivo.eu/ss/">
+<link rel="alternate" hreflang="ht" href="https://rutivo.eu/ht/">
+<link rel="alternate" hreflang="qu" href="https://rutivo.eu/qu/">
+<link rel="alternate" hreflang="gn" href="https://rutivo.eu/gn/">
+<link rel="alternate" hreflang="pap" href="https://rutivo.eu/pap/">
+<link rel="alternate" hreflang="mi" href="https://rutivo.eu/mi/">
+<link rel="alternate" hreflang="sm" href="https://rutivo.eu/sm/">
+<link rel="alternate" hreflang="to" href="https://rutivo.eu/to/">
+<link rel="alternate" hreflang="fj" href="https://rutivo.eu/fj/">
+<link rel="alternate" hreflang="bi" href="https://rutivo.eu/bi/">
+<link rel="alternate" hreflang="tpi" href="https://rutivo.eu/tpi/">
+<link rel="alternate" hreflang="tet" href="https://rutivo.eu/tet/">
+<link rel="alternate" hreflang="kl" href="https://rutivo.eu/kl/">
+<link rel="alternate" hreflang="fo" href="https://rutivo.eu/fo/">
 <link rel="alternate" hreflang="x-default" href="https://rutivo.eu/">
 <meta property="og:site_name" content="Rutivo">
 <meta property="og:locale" content="es_ES">
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="500">
 <meta property="og:image:alt" content="Vídeo de demostración de Rutivo: un móvil con la app en un paseo junto al río">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://rutivo.eu/#site","url":"https://rutivo.eu/","name":"Rutivo","inLanguage":["es","en","pt","fr","it","de","nl","pl","tr","ja","zh-Hans","ko","ru","id","hi"],"sameAs":["https://www.facebook.com/share/1JPJA26NAL/","https://www.instagram.com/rutivoapp","https://www.tiktok.com/@rutivoapp","https://www.youtube.com/@rutivoapp","https://www.linkedin.com/in/rutivo-undefined-0100b4454","https://x.com/rutivoapp","https://www.threads.com/@rutivoapp"]},{"@type":"MobileApplication","name":"Rutivo","url":"https://rutivo.eu/","image":"https://rutivo.eu/og.png","operatingSystem":"Android 7.0+","softwareVersion":"1.9.66","applicationCategory":"TravelApplication","description":"App gratuita y sin anuncios para ver autobuses, metros, trenes y aviones en tiempo real, con rutas, próximas salidas y mapas sin conexión.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"license":"https://opensource.org/license/mit","inLanguage":["es","en","pt","fr","it","de","nl","pl","tr","ja","zh-Hans","ko","ru","id","hi"]},{"@type":"VideoObject","name":"Rutivo en acción","description":"Demostración de Rutivo, la app de transporte público en tiempo real.","thumbnailUrl":"https://rutivo.eu/rutivo-demo.jpg","contentUrl":"https://rutivo.eu/rutivo-demo.mp4","uploadDate":"2026-12-02","duration":"PT10S"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://rutivo.eu/#site","url":"https://rutivo.eu/","name":"Rutivo","inLanguage":["es", "en", "pt", "fr", "de", "it", "ca", "gl", "ru", "zh-Hans", "ja", "tr", "pl", "nl", "sv", "no", "da", "fi", "el", "cs", "hu", "ro", "uk", "ar", "he", "hi", "ko", "th", "vi", "id", "ms", "tl", "fa", "ur", "bn", "sw", "hr", "sk", "lt", "lv", "et", "bg", "sr", "is", "eu", "ka", "kk", "am", "sq", "sl", "hy", "az", "mn", "bs", "cnr", "be", "mk", "mt", "ga", "cy", "lb", "af", "uz", "ky", "tg", "tk", "km", "lo", "my", "ne", "si", "ps", "ckb", "dv", "dz", "ti", "so", "mg", "ha", "rn", "rw", "ny", "tn", "st", "ss", "ht", "qu", "gn", "pap", "mi", "sm", "to", "fj", "bi", "tpi", "tet", "kl", "fo"],"sameAs":["https://www.facebook.com/share/1JPJA26NAL/","https://www.instagram.com/rutivoapp","https://www.tiktok.com/@rutivoapp","https://www.youtube.com/@rutivoapp","https://www.linkedin.com/in/rutivo-undefined-0100b4454","https://x.com/rutivoapp","https://www.threads.com/@rutivoapp"]},{"@type":"MobileApplication","name":"Rutivo","url":"https://rutivo.eu/","image":"https://rutivo.eu/og.png","operatingSystem":"Android 7.0+","softwareVersion":"1.9.66","applicationCategory":"TravelApplication","description":"App gratuita y sin anuncios para ver autobuses, metros, trenes y aviones en tiempo real, con rutas, próximas salidas y mapas sin conexión.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"license":"https://opensource.org/license/mit","inLanguage":["es", "en", "pt", "fr", "de", "it", "ca", "gl", "ru", "zh-Hans", "ja", "tr", "pl", "nl", "sv", "no", "da", "fi", "el", "cs", "hu", "ro", "uk", "ar", "he", "hi", "ko", "th", "vi", "id", "ms", "tl", "fa", "ur", "bn", "sw", "hr", "sk", "lt", "lv", "et", "bg", "sr", "is", "eu", "ka", "kk", "am", "sq", "sl", "hy", "az", "mn", "bs", "cnr", "be", "mk", "mt", "ga", "cy", "lb", "af", "uz", "ky", "tg", "tk", "km", "lo", "my", "ne", "si", "ps", "ckb", "dv", "dz", "ti", "so", "mg", "ha", "rn", "rw", "ny", "tn", "st", "ss", "ht", "qu", "gn", "pap", "mi", "sm", "to", "fj", "bi", "tpi", "tet", "kl", "fo"]},{"@type":"VideoObject","name":"Rutivo en acción","description":"Demostración de Rutivo, la app de transporte público en tiempo real.","thumbnailUrl":"https://rutivo.eu/rutivo-demo.jpg","contentUrl":"https://rutivo.eu/rutivo-demo.mp4","uploadDate":"2026-12-02","duration":"PT10S"}]}</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Rutivo: transporte público en tiempo real | App gratis">
 <meta property="og:description" content="App gratuita y sin anuncios para ver autobuses, metros, trenes y aviones en tiempo real, con rutas, próximas salidas y mapas sin conexión.">
@@ -499,9 +582,7 @@
     </ul>
     <p><b>Aviso legal.</b> Los rombos de colores son distintivos propios de Rutivo, inspirados en la señalética del transporte, y no son logotipos oficiales de ningún operador. Rutivo es una aplicación independiente, sin afiliación ni respaldo de ningún operador o administración. <a href="/privacidad.html#aviso-legal">Aviso legal completo</a>.</p>
     <p><a href="/privacidad.html">Privacidad</a> · <a href="/app/">Mapa en directo</a> · Contacto: <a href="mailto:privacidad@rutivo.eu">privacidad@rutivo.eu</a></p>
-    <ul class="idiomas" aria-label="Rutivo en otros idiomas">
-      <li><a href="/">Español</a></li><li><a href="/en/">English</a></li><li><a href="/pt/">Português</a></li><li><a href="/fr/">Français</a></li><li><a href="/it/">Italiano</a></li><li><a href="/de/">Deutsch</a></li><li><a href="/nl/">Nederlands</a></li><li><a href="/pl/">Polski</a></li><li><a href="/tr/">Türkçe</a></li><li><a href="/ja/">日本語</a></li><li><a href="/zh/">中文</a></li><li><a href="/ko/">한국어</a></li><li><a href="/ru/">Русский</a></li><li><a href="/id/">Bahasa Indonesia</a></li><li><a href="/hi/">हिन्दी</a></li>
-    </ul>
+    <ul class="idiomas" aria-label="Rutivo en otros idiomas"><li><a href="/">Español</a></li><li><a href="/en/">English</a></li><li><a href="/pt/">Português</a></li><li><a href="/fr/">Français</a></li><li><a href="/de/">Deutsch</a></li><li><a href="/it/">Italiano</a></li><li><a href="/ca/">Català</a></li><li><a href="/gl/">Galego</a></li><li><a href="/ru/">Русский</a></li><li><a href="/zh/">中文</a></li><li><a href="/ja/">日本語</a></li><li><a href="/tr/">Türkçe</a></li><li><a href="/pl/">Polski</a></li><li><a href="/nl/">Nederlands</a></li><li><a href="/sv/">Svenska</a></li><li><a href="/no/">Norsk</a></li><li><a href="/da/">Dansk</a></li><li><a href="/fi/">Suomi</a></li><li><a href="/el/">Ελληνικά</a></li><li><a href="/cs/">Čeština</a></li><li><a href="/hu/">Magyar</a></li><li><a href="/ro/">Română</a></li><li><a href="/uk/">Українська</a></li><li><a href="/ar/">العربية</a></li><li><a href="/he/">עברית</a></li><li><a href="/hi/">हिन्दी</a></li><li><a href="/ko/">한국어</a></li><li><a href="/th/">ไทย</a></li><li><a href="/vi/">Tiếng Việt</a></li><li><a href="/id/">Bahasa Indonesia</a></li><li><a href="/ms/">Bahasa Melayu</a></li><li><a href="/tl/">Filipino</a></li><li><a href="/fa/">فارسی</a></li><li><a href="/ur/">اردو</a></li><li><a href="/bn/">বাংলা</a></li><li><a href="/sw/">Kiswahili</a></li><li><a href="/hr/">Hrvatski</a></li><li><a href="/sk/">Slovenčina</a></li><li><a href="/lt/">Lietuvių</a></li><li><a href="/lv/">Latviešu</a></li><li><a href="/et/">Eesti</a></li><li><a href="/bg/">Български</a></li><li><a href="/sr/">Српски</a></li><li><a href="/is/">Íslenska</a></li><li><a href="/eu/">Euskara</a></li><li><a href="/ka/">ქართული</a></li><li><a href="/kk/">Қазақша</a></li><li><a href="/am/">አማርኛ</a></li><li><a href="/sq/">Shqip</a></li><li><a href="/sl/">Slovenščina</a></li><li><a href="/hy/">Հայերեն</a></li><li><a href="/az/">Azərbaycanca</a></li><li><a href="/mn/">Монгол</a></li><li><a href="/bs/">Bosanski</a></li><li><a href="/cnr/">Crnogorski</a></li><li><a href="/be/">Беларуская</a></li><li><a href="/mk/">Македонски</a></li><li><a href="/mt/">Malti</a></li><li><a href="/ga/">Gaeilge</a></li><li><a href="/cy/">Cymraeg</a></li><li><a href="/lb/">Lëtzebuergesch</a></li><li><a href="/af/">Afrikaans</a></li><li><a href="/uz/">Oʻzbekcha</a></li><li><a href="/ky/">Кыргызча</a></li><li><a href="/tg/">Тоҷикӣ</a></li><li><a href="/tk/">Türkmençe</a></li><li><a href="/km/">ខ្មែរ</a></li><li><a href="/lo/">ລາວ</a></li><li><a href="/my/">မြန်မာ</a></li><li><a href="/ne/">नेपाली</a></li><li><a href="/si/">සිංහල</a></li><li><a href="/ps/">پښتو</a></li><li><a href="/ckb/">کوردی</a></li><li><a href="/dv/">ދިވެހި</a></li><li><a href="/dz/">རྫོང་ཁ</a></li><li><a href="/ti/">ትግርኛ</a></li><li><a href="/so/">Soomaali</a></li><li><a href="/mg/">Malagasy</a></li><li><a href="/ha/">Hausa</a></li><li><a href="/rn/">Ikirundi</a></li><li><a href="/rw/">Ikinyarwanda</a></li><li><a href="/ny/">Chichewa</a></li><li><a href="/tn/">Setswana</a></li><li><a href="/st/">Sesotho</a></li><li><a href="/ss/">SiSwati</a></li><li><a href="/ht/">Kreyòl ayisyen</a></li><li><a href="/qu/">Runasimi</a></li><li><a href="/gn/">Avañe&#x27;ẽ</a></li><li><a href="/pap/">Papiamentu</a></li><li><a href="/mi/">Te reo Māori</a></li><li><a href="/sm/">Gagana Samoa</a></li><li><a href="/to/">Lea fakatonga</a></li><li><a href="/fj/">Vosa Vakaviti</a></li><li><a href="/bi/">Bislama</a></li><li><a href="/tpi/">Tok Pisin</a></li><li><a href="/tet/">Tetun</a></li><li><a href="/kl/">Kalaallisut</a></li><li><a href="/fo/">Føroyskt</a></li></ul>
     <p>Rutivo · transporte público en directo, gratis y de código abierto.</p>
   </div>
 </footer>
