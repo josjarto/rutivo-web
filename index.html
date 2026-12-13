@@ -348,27 +348,6 @@
   .funcion h3{margin:0 0 7px; font-size:1.12rem; letter-spacing:-.015em}
   .funcion p{margin:0; color:var(--muted); font-size:.96rem}
 
-  /* Precios B2B */
-  .precios{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; perspective:1100px}
-  @media (max-width:980px){ .precios{grid-template-columns:repeat(2,1fr)} }
-  @media (max-width:540px){ .precios{grid-template-columns:1fr} }
-  .precio{
-    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
-    padding:24px 22px; display:flex; flex-direction:column; gap:6px;
-    box-shadow:0 6px 20px rgba(11,21,38,.06);
-    transition:transform .25s ease, box-shadow .25s ease;
-  }
-  .precio:hover{box-shadow:0 20px 38px rgba(11,21,38,.14)}
-  @media (prefers-reduced-motion: reduce){ .precio{transition:none} }
-  .precio.piloto{background:var(--ink); color:var(--bg); border-color:var(--ink)}
-  .precio.piloto .para,.precio.piloto .iva{color:color-mix(in srgb, var(--bg) 72%, transparent)}
-  .precio .plan{font-weight:800; font-size:.85rem; text-transform:uppercase; letter-spacing:.07em; color:var(--cyan)}
-  .precio.piloto .plan{color:var(--cyan-bright)}
-  .precio .cifra{font-size:2rem; font-weight:800; letter-spacing:-.03em; line-height:1.05}
-  .precio .cifra small{font-size:.95rem; font-weight:700; color:var(--muted)}
-  .precio.piloto .cifra small{color:color-mix(in srgb, var(--bg) 72%, transparent)}
-  .precio .para{margin:0; color:var(--muted); font-size:.95rem; flex:1}
-  .precio .iva{font-size:.8rem; font-weight:700; color:var(--muted)}
 
   footer{margin-top:64px; border-top:1px solid var(--line); padding:30px 0 40px; color:var(--muted); font-size:.88rem}
   footer .legal{max-width:820px}
@@ -398,7 +377,7 @@
   .idiomas a{text-decoration:none;font-weight:700;font-size:.92rem}
   .idiomas a:hover{color:var(--cyan)}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Rutivo es gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. El núcleo es gratuito, sin anuncios y sin registro, y el código es abierto (MIT). Paga la ciudad o el operador que contrata el servicio, no el viajero."}}, {"@type": "Question", "name": "¿Qué transportes veo en directo?", "acceptedAnswer": {"@type": "Answer", "text": "Autobuses, metro, tranvía, tren, bicicletas públicas y aviones, con 154 feeds en directo en 220 países y 1.979 regiones. Donde no hay posiciones publicadas, el metro se estima por horarios, marcado como estimación."}}, {"@type": "Question", "name": "¿Sirve para rutas largas?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: rutas puerta a puerta con transbordos y, en distancias largas, avión con escalas, con horas reales cuando opera y estimación marcada cuando no."}}, {"@type": "Question", "name": "¿Y sin conexión?", "acceptedAnswer": {"@type": "Answer", "text": "Puedes descargar mapas y guardar rutas, programar avisos de salida y ver las próximas salidas en el widget, todo sin cuenta."}}, {"@type": "Question", "name": "¿En qué idiomas está?", "acceptedAnswer": {"@type": "Answer", "text": "En 98 idiomas, incluido el de cada país con cobertura, con indicaciones y voz en tu lengua y soporte de derecha a izquierda."}}, {"@type": "Question", "name": "¿Qué necesita una ciudad para tenerlo?", "acceptedAnswer": {"@type": "Answer", "text": "Un piloto de 90 días por 4.900 €, descontable del plan anual (desde 6.900 €/año, IVA incluido). Escríbenos a privacidad@rutivo.eu y lo ponemos en marcha en tu red."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Rutivo es gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. El núcleo es gratuito, sin anuncios y sin registro, y el código es abierto (MIT)."}}, {"@type": "Question", "name": "¿Qué transportes veo en directo?", "acceptedAnswer": {"@type": "Answer", "text": "Autobuses, metro, tranvía, tren, bicicletas públicas y aviones, con 154 feeds en directo en 220 países y 1.979 regiones. Donde no hay posiciones publicadas, el metro se estima por horarios, marcado como estimación."}}, {"@type": "Question", "name": "¿Sirve para rutas largas?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: rutas puerta a puerta con transbordos y, en distancias largas, avión con escalas, con horas reales cuando opera y estimación marcada cuando no."}}, {"@type": "Question", "name": "¿Y sin conexión?", "acceptedAnswer": {"@type": "Answer", "text": "Puedes descargar mapas y guardar rutas, programar avisos de salida y ver las próximas salidas en el widget, todo sin cuenta."}}, {"@type": "Question", "name": "¿En qué idiomas está?", "acceptedAnswer": {"@type": "Answer", "text": "En 98 idiomas, incluido el de cada país con cobertura, con indicaciones y voz en tu lengua y soporte de derecha a izquierda."}}, {"@type": "Question", "name": "¿Cómo puedo contactar con Rutivo?", "acceptedAnswer": {"@type": "Answer", "text": "Escríbenos a privacidad@rutivo.eu. Rutivo es gratuito, sin anuncios y sin registro: descárgala y empieza a viajar en directo."}}]}</script>
 </head>
 <body>
 
@@ -526,46 +505,13 @@
         <p>Cada país con cobertura, en su idioma: indicaciones, voz y avisos en la lengua de quien viaja, también en lenguas de derecha a izquierda.</p>
       </article>
       <article class="funcion tilt">
-        <div class="rombo"><div class="caja" style="background:#c8102e"><span class="txt">QR</span></div></div>
-        <h3>Fase dos: QR y NFC</h3>
-        <p>Para operadores que quieran dar el siguiente paso: validación del título con QR dinámico y NFC desde la misma app, como posibilidad a implementar con cada red.</p>
+        <div class="rombo"><div class="caja" style="background:#0b1526"><span class="txt">✓</span></div></div>
+        <h3>Sin conexión y sin cuenta</h3>
+        <p>Descarga mapas de tu ciudad, guarda rutas y sigue viajando sin cobertura. Sin registro, sin anuncios y de código abierto MIT: tus datos se quedan en tu móvil.</p>
       </article>
     </div>
   </section>
 
-  <!-- ================= PRECIOS B2B ================= -->
-  <section id="precios">
-    <div class="sec-head">
-      <h2>El viajero no paga. Paga la ciudad.</h2>
-      <p>Precios para operadores y ayuntamientos, con IVA incluido: tu red en directo para tus viajeros, sin que paguen ni se registren.</p>
-    </div>
-    <div class="precios">
-      <article class="precio piloto tilt">
-        <span class="plan">Piloto 90 días</span>
-        <div class="cifra">4.900 €</div>
-        <p class="para">Para probar Rutivo en tu red con datos de uso agregados. Descontable del plan anual si se continúa.</p>
-        <span class="iva">IVA incluido · descontable</span>
-      </article>
-      <article class="precio tilt">
-        <span class="plan">Esencial</span>
-        <div class="cifra">6.900 €<small>/año</small></div>
-        <p class="para">Ciudades pequeñas y operadores locales que quieren su transporte en directo sin desarrollar una app.</p>
-        <span class="iva">IVA incluido</span>
-      </article>
-      <article class="precio tilt">
-        <span class="plan">Ciudad</span>
-        <div class="cifra">14.900 €<small>/año</small></div>
-        <p class="para">Ciudades medias con varias líneas y modos: mapa vivo, tráfico pintado e informes de uso por ciudad.</p>
-        <span class="iva">IVA incluido</span>
-      </article>
-      <article class="precio tilt">
-        <span class="plan">Red</span>
-        <div class="cifra">29.900 €<small>/año desde</small></div>
-        <p class="para">Grandes redes y consorcios metropolitanos, con acompañamiento y prioridades de integración.</p>
-        <span class="iva">IVA incluido</span>
-      </article>
-    </div>
-  </section>
 
 
 <!-- extra-info -->
@@ -575,11 +521,11 @@
   </section>
   <section id="para-quien">
     <div class="sec-head"><h2>Para quién es Rutivo</h2></div>
-    <div class="paraquien"><article><h3>Para quien viaja cada día</h3><p>Llegar a tiempo sin pagar por lo esencial: ver tu bus o tu metro en directo, saber si hay atasco o incidencia y recibir el aviso antes de salir, en tu idioma entre 98.</p></article><article><h3>Para ciudades y operadores</h3><p>Tu red en directo para tus viajeros sin desarrollar una app: piloto de 90 días por 4.900 € descontable y planes desde 6.900 €/año, IVA incluido. Como fase dos, validación con QR dinámico y NFC a implementar con cada red.</p></article></div>
+    <div class="paraquien"><article><h3>Para quien viaja cada día</h3><p>Llegar a tiempo sin pagar por lo esencial: ver tu bus o tu metro en directo, saber si hay atasco o incidencia y recibir el aviso antes de salir, en tu idioma entre 98.</p></article><article><h3>Rutas puerta a puerta</h3><p>Itinerarios con transbordos a pie, bus, metro, tren y bici pública, y en distancias largas el avión compite en la misma lista, directo o con escalas. Botón de iniciar en cada opción e indicaciones paso a paso.</p></article></div>
   </section>
   <section id="faq">
     <div class="sec-head"><h2>Preguntas frecuentes</h2><p>Lo que más se pregunta antes de descargar Rutivo.</p></div>
-    <div class="faq"><details><summary>¿Rutivo es gratis?</summary><p>Sí. El núcleo es gratuito, sin anuncios y sin registro, y el código es abierto (MIT). Paga la ciudad o el operador que contrata el servicio, no el viajero.</p></details><details><summary>¿Qué transportes veo en directo?</summary><p>Autobuses, metro, tranvía, tren, bicicletas públicas y aviones, con 154 feeds en directo en 220 países y 1.979 regiones. Donde no hay posiciones publicadas, el metro se estima por horarios, marcado como estimación.</p></details><details><summary>¿Sirve para rutas largas?</summary><p>Sí: rutas puerta a puerta con transbordos y, en distancias largas, avión con escalas, con horas reales cuando opera y estimación marcada cuando no.</p></details><details><summary>¿Y sin conexión?</summary><p>Puedes descargar mapas y guardar rutas, programar avisos de salida y ver las próximas salidas en el widget, todo sin cuenta.</p></details><details><summary>¿En qué idiomas está?</summary><p>En 98 idiomas, incluido el de cada país con cobertura, con indicaciones y voz en tu lengua y soporte de derecha a izquierda.</p></details><details><summary>¿Qué necesita una ciudad para tenerlo?</summary><p>Un piloto de 90 días por 4.900 €, descontable del plan anual (desde 6.900 €/año, IVA incluido). Escríbenos a privacidad@rutivo.eu y lo ponemos en marcha en tu red.</p></details></div>
+    <div class="faq"><details><summary>¿Rutivo es gratis?</summary><p>Sí. El núcleo es gratuito, sin anuncios y sin registro, y el código es abierto (MIT).</p></details><details><summary>¿Qué transportes veo en directo?</summary><p>Autobuses, metro, tranvía, tren, bicicletas públicas y aviones, con 154 feeds en directo en 220 países y 1.979 regiones. Donde no hay posiciones publicadas, el metro se estima por horarios, marcado como estimación.</p></details><details><summary>¿Sirve para rutas largas?</summary><p>Sí: rutas puerta a puerta con transbordos y, en distancias largas, avión con escalas, con horas reales cuando opera y estimación marcada cuando no.</p></details><details><summary>¿Y sin conexión?</summary><p>Puedes descargar mapas y guardar rutas, programar avisos de salida y ver las próximas salidas en el widget, todo sin cuenta.</p></details><details><summary>¿En qué idiomas está?</summary><p>En 98 idiomas, incluido el de cada país con cobertura, con indicaciones y voz en tu lengua y soporte de derecha a izquierda.</p></details><details><summary>¿Cómo puedo contactar con Rutivo?</summary><p>Escríbenos a <a href="mailto:privacidad@rutivo.eu">privacidad@rutivo.eu</a>. Rutivo es gratuito, sin anuncios y sin registro: descárgala y empieza a viajar en directo.</p></details></div>
   </section>
 </main>
 
