@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://rutivo.eu/sitemap.xml
