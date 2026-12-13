@@ -35,7 +35,7 @@
 <meta property="og:url" content="https://rutivo.eu/id/">
 <meta property="og:image" content="https://rutivo.eu/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Cpath d='M17 44c0-7 5-12 15-12s15-5 15-12' fill='none' stroke='%2322d3ee' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='17' cy='44' r='5' fill='%230b1220' stroke='%2322d3ee' stroke-width='3'/%3E%3Ccircle cx='47' cy='20' r='5' fill='%230b1220' stroke='%2338bdf8' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%20width%3D%22512%22%20height%3D%22512%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230f172a%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23082f49%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22line%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2322d3ee%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2338bdf8%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22url%28%23bg%29%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%22188%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M136%20352c0-58%2042-96%20120-96s120-38%20120-96%22%20fill%3D%22none%22%20stroke%3D%22url%28%23line%29%22%20stroke-width%3D%2230%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22136%22%20cy%3D%22352%22%20r%3D%2234%22%20fill%3D%22%230b1220%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%2218%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22376%22%20cy%3D%22160%22%20r%3D%2234%22%20fill%3D%22%230b1220%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%2218%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%2220%22%20fill%3D%22%23e0feff%22%2F%3E%0A%3C%2Fsvg%3E">
 <style>
   :root{
     color-scheme: light dark;
@@ -296,12 +296,24 @@
 
   <div class="hero-top">
     <a class="brand" href="#hero" aria-label="Rutivo, beranda">
-      <!-- Logo oficial recreado en SVG: cuadrado oscuro, ruta cian entre dos paradas -->
-      <svg width="38" height="38" viewBox="0 0 64 64" role="img" aria-label="Logo Rutivo">
-        <rect width="64" height="64" rx="15" fill="#0b1526"/>
-        <path d="M16 46 L30 30 L40 38 L50 18" fill="none" stroke="#00c2e0" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="16" cy="46" r="6" fill="#0b1526" stroke="#ffffff" stroke-width="4"/>
-        <circle cx="50" cy="18" r="6" fill="#0b1526" stroke="#ffffff" stroke-width="4"/>
+      <!-- Logo oficial de la app (app/public/icon.svg), sin redibujar -->
+      <svg width="38" height="38" viewBox="0 0 512 512" role="img" aria-label="Logo Rutivo">
+<defs>
+    <linearGradient id="rutivo-bg-1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#082f49"/>
+    </linearGradient>
+    <linearGradient id="rutivo-line-1" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#rutivo-bg-1)"/>
+  <circle cx="256" cy="256" r="188" fill="none" stroke="#22d3ee" stroke-opacity=".14" stroke-width="2"/>
+  <path d="M136 352c0-58 42-96 120-96s120-38 120-96" fill="none" stroke="url(#rutivo-line-1)" stroke-width="30" stroke-linecap="round"/>
+  <circle cx="136" cy="352" r="34" fill="#0b1220" stroke="#22d3ee" stroke-width="18"/>
+  <circle cx="376" cy="160" r="34" fill="#0b1220" stroke="#38bdf8" stroke-width="18"/>
+  <circle cx="256" cy="256" r="20" fill="#e0feff"/>
       </svg>
       Rutivo
     </a>
@@ -466,12 +478,24 @@
 </footer>
 
 <div class="franja">
-  <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true" style="flex:none;border-radius:10px">
-    <rect width="64" height="64" rx="15" fill="#0b1526"/>
-    <path d="M16 46 L30 30 L40 38 L50 18" fill="none" stroke="#00c2e0" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="16" cy="46" r="6" fill="#0b1526" stroke="#fff" stroke-width="4"/>
-    <circle cx="50" cy="18" r="6" fill="#0b1526" stroke="#fff" stroke-width="4"/>
-  </svg>
+  <svg width="38" height="38" viewBox="0 0 512 512" aria-hidden="true" style="flex:none;border-radius:10px">
+<defs>
+    <linearGradient id="rutivo-bg-2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#082f49"/>
+    </linearGradient>
+    <linearGradient id="rutivo-line-2" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#rutivo-bg-2)"/>
+  <circle cx="256" cy="256" r="188" fill="none" stroke="#22d3ee" stroke-opacity=".14" stroke-width="2"/>
+  <path d="M136 352c0-58 42-96 120-96s120-38 120-96" fill="none" stroke="url(#rutivo-line-2)" stroke-width="30" stroke-linecap="round"/>
+  <circle cx="136" cy="352" r="34" fill="#0b1220" stroke="#22d3ee" stroke-width="18"/>
+  <circle cx="376" cy="160" r="34" fill="#0b1220" stroke="#38bdf8" stroke-width="18"/>
+  <circle cx="256" cy="256" r="20" fill="#e0feff"/>
+      </svg>
   <div class="txt"><b>Rutivo, gratis</b><span>Tanpa daftar, langsung</span></div>
   <a class="btn" href="https://play.google.com/store/apps/details?id=eu.rutivo" target="_blank" rel="noopener">Unduh</a>
 </div>
