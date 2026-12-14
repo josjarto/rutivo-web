@@ -194,6 +194,8 @@
   }
   .btn:hover{background:var(--cyan-bright); transform:translateY(-1px)}
   .btn:active{transform:translateY(0)}
+  .btn-pronto{cursor:default}
+  .btn-pronto:hover{background:var(--cyan); transform:none}
   .btn svg{flex:none}
   .btn-ghost{
     background:rgba(9,18,33,.55); color:#eaf3fb; border:1px solid rgba(234,243,251,.4);
@@ -306,7 +308,7 @@
     .hero-content h1{font-size:2.05rem; margin-bottom:8px}
     .hero-content p{font-size:1rem; margin-bottom:16px}
     .hero-ctas{flex-wrap:nowrap; margin-bottom:18px}
-    .hero-ctas .btn{padding:11px 16px; font-size:.95rem; white-space:nowrap}
+    .hero-ctas .btn{padding:11px 16px; font-size:.95rem; white-space:normal; text-align:center}
     .stats{grid-template-columns:repeat(4,1fr); gap:8px; padding-top:13px}
     .stat b{font-size:1.12rem}
     .stat span{font-size:.68rem}
@@ -424,10 +426,7 @@
     <h1>Birnin ku, <span class="vivo">kai tsaye.</span></h1>
     <p>Metro, bas, jirgin kasa da jirgin sama suna motsi a taswira a kasashe 220, a lokaci na gaske. Kyauta, ba tare da rajista ba kuma ba tare da talla ba. Yanar gizo yana nuna muku duniya mai rai; app yana kai ku.</p>
     <div class="hero-ctas">
-      <a class="btn" href="https://play.google.com/store/apps/details?id=eu.rutivo" target="_blank" rel="noopener">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3.5v17c0 .8.9 1.3 1.6.9l13.7-8.5c.6-.4.6-1.4 0-1.8L5.6 2.6C4.9 2.2 4 2.7 4 3.5z"/></svg>
-        Sauke app
-      </a>
+      <span class="btn btn-pronto" aria-disabled="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3.5v17c0 .8.9 1.3 1.6.9l13.7-8.5c.6-.4.6-1.4 0-1.8L5.6 2.6C4.9 2.2 4 2.7 4 3.5z"/></svg> Nan ba da jimawa ba a Google Play</span>
       <a class="btn btn-ghost" href="#funciones">Duba abin da yake yi</a>
     </div>
     <div class="stats" aria-label="Cobertura de Rutivo">
@@ -461,7 +460,7 @@
   <section id="funciones">
     <div class="sec-head">
       <h2>Abin da ya zama dole, ba tare da biyan kudi ko rajista ba</h2>
-      <p>Duk yana cikin app, kyauta daga tabawa ta farko. <a href="https://play.google.com/store/apps/details?id=eu.rutivo">Sauke app</a></p>
+      <p>Duk yana cikin app, kyauta daga tabawa ta farko. <strong>Nan ba da jimawa ba a Google Play</strong></p>
     </div>
     <div class="funciones">
       <article class="funcion tilt">
@@ -534,7 +533,7 @@
   <circle cx="256" cy="256" r="20" fill="#e0feff"/>
       </svg>
   <div class="txt"><b>Rutivo, kyauta</b><span>Ba rajista, kai tsaye</span></div>
-  <a class="btn" href="https://play.google.com/store/apps/details?id=eu.rutivo" target="_blank" rel="noopener">Sauke app</a>
+  <span class="btn btn-pronto" aria-disabled="true">Nan ba da jimawa ba a Google Play</span>
 </div>
 
 <script>
