@@ -194,6 +194,8 @@
   }
   .btn:hover{background:var(--cyan-bright); transform:translateY(-1px)}
   .btn:active{transform:translateY(0)}
+  .btn-pronto{cursor:default}
+  .btn-pronto:hover{background:var(--cyan); transform:none}
   .btn svg{flex:none}
   .btn-ghost{
     background:rgba(9,18,33,.55); color:#eaf3fb; border:1px solid rgba(234,243,251,.4);
@@ -306,7 +308,7 @@
     .hero-content h1{font-size:2.05rem; margin-bottom:8px}
     .hero-content p{font-size:1rem; margin-bottom:16px}
     .hero-ctas{flex-wrap:nowrap; margin-bottom:18px}
-    .hero-ctas .btn{padding:11px 16px; font-size:.95rem; white-space:nowrap}
+    .hero-ctas .btn{padding:11px 16px; font-size:.95rem; white-space:normal; text-align:center}
     .stats{grid-template-columns:repeat(4,1fr); gap:8px; padding-top:13px}
     .stat b{font-size:1.12rem}
     .stat span{font-size:.68rem}
@@ -424,10 +426,7 @@
     <h1>Vaš grad, <span class="vivo">uživo.</span></h1>
     <p>Metro, autobus, voz i avion kreću se po karti u 220 zemalja, u realnom vremenu. Besplatno, bez registracije i bez oglasa. Web vam pokazuje živi svijet; aplikacija vas dovodi.</p>
     <div class="hero-ctas">
-      <a class="btn" href="https://play.google.com/store/apps/details?id=eu.rutivo" target="_blank" rel="noopener">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3.5v17c0 .8.9 1.3 1.6.9l13.7-8.5c.6-.4.6-1.4 0-1.8L5.6 2.6C4.9 2.2 4 2.7 4 3.5z"/></svg>
-        Preuzmi aplikaciju
-      </a>
+      <span class="btn btn-pronto" aria-disabled="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3.5v17c0 .8.9 1.3 1.6.9l13.7-8.5c.6-.4.6-1.4 0-1.8L5.6 2.6C4.9 2.2 4 2.7 4 3.5z"/></svg> Uskoro na Google Playu</span>
       <a class="btn btn-ghost" href="#funciones">Pogledaj šta radi</a>
     </div>
     <div class="stats" aria-label="Cobertura de Rutivo">
@@ -461,7 +460,7 @@
   <section id="funciones">
     <div class="sec-head">
       <h2>Suštinsko, bez plaćanja i bez registracije</h2>
-      <p>Sve živi u aplikaciji, besplatno od prvog dodira. <a href="https://play.google.com/store/apps/details?id=eu.rutivo">Preuzmi aplikaciju</a></p>
+      <p>Sve živi u aplikaciji, besplatno od prvog dodira. <strong>Uskoro na Google Playu</strong></p>
     </div>
     <div class="funciones">
       <article class="funcion tilt">
@@ -534,7 +533,7 @@
   <circle cx="256" cy="256" r="20" fill="#e0feff"/>
       </svg>
   <div class="txt"><b>Rutivo, besplatno</b><span>Bez registracije, uživo</span></div>
-  <a class="btn" href="https://play.google.com/store/apps/details?id=eu.rutivo" target="_blank" rel="noopener">Preuzmi aplikaciju</a>
+  <span class="btn btn-pronto" aria-disabled="true">Uskoro na Google Playu</span>
 </div>
 
 <script>

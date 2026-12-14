@@ -194,6 +194,8 @@
   }
   .btn:hover{background:var(--cyan-bright); transform:translateY(-1px)}
   .btn:active{transform:translateY(0)}
+  .btn-pronto{cursor:default}
+  .btn-pronto:hover{background:var(--cyan); transform:none}
   .btn svg{flex:none}
   .btn-ghost{
     background:rgba(9,18,33,.55); color:#eaf3fb; border:1px solid rgba(234,243,251,.4);
@@ -306,7 +308,7 @@
     .hero-content h1{font-size:2.05rem; margin-bottom:8px}
     .hero-content p{font-size:1rem; margin-bottom:16px}
     .hero-ctas{flex-wrap:nowrap; margin-bottom:18px}
-    .hero-ctas .btn{padding:11px 16px; font-size:.95rem; white-space:nowrap}
+    .hero-ctas .btn{padding:11px 16px; font-size:.95rem; white-space:normal; text-align:center}
     .stats{grid-template-columns:repeat(4,1fr); gap:8px; padding-top:13px}
     .stat b{font-size:1.12rem}
     .stat span{font-size:.68rem}
@@ -422,13 +424,10 @@
 
   <div class="hero-content">
     <h1>Tu ciudad, <span class="vivo">en directo.</span></h1>
-<p class="datos-directos"><strong>1.979 regiones · 220 países · 154 feeds en vivo · 98 idiomas.</strong> Gratis, sin anuncios y sin registro: abre la app y viaja. <a href="https://play.google.com/store/apps/details?id=eu.rutivo">Descargar Rutivo</a> · <a href="https://wa.me/?text=Rutivo%3A%20transporte%20p%C3%BAblico%20en%20directo%2C%20gratis%20y%20sin%20registro%20https%3A%2F%2Frutivo.eu" target="_blank" rel="noopener">Compartir</a></p>
+<p class="datos-directos"><strong>1.979 regiones · 220 países · 154 feeds en vivo · 98 idiomas.</strong> Gratis, sin anuncios y sin registro: abre la app y viaja. <strong>Próximamente en Google Play</strong> · <a href="https://wa.me/?text=Rutivo%3A%20transporte%20p%C3%BAblico%20en%20directo%2C%20gratis%20y%20sin%20registro%20https%3A%2F%2Frutivo.eu" target="_blank" rel="noopener">Compartir</a></p>
     <p>Metro, bus, tren y avión moviéndose sobre el mapa en 220 países, en tiempo real. Gratis, sin registro y sin anuncios. La web te enseña el mundo vivo; la app te lleva.</p>
     <div class="hero-ctas">
-      <a class="btn" href="https://play.google.com/store/apps/details?id=eu.rutivo" target="_blank" rel="noopener">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3.5v17c0 .8.9 1.3 1.6.9l13.7-8.5c.6-.4.6-1.4 0-1.8L5.6 2.6C4.9 2.2 4 2.7 4 3.5z"/></svg>
-        Descargar la app
-      </a>
+      <span class="btn btn-pronto" aria-disabled="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3.5v17c0 .8.9 1.3 1.6.9l13.7-8.5c.6-.4.6-1.4 0-1.8L5.6 2.6C4.9 2.2 4 2.7 4 3.5z"/></svg> Próximamente en Google Play</span>
       <a class="btn btn-ghost" href="#funciones">Ver qué hace</a>
     </div>
     <div class="stats" aria-label="Cobertura de Rutivo">
@@ -462,7 +461,7 @@
   <section id="funciones">
     <div class="sec-head">
       <h2>Lo esencial, sin pagar ni registrarte</h2>
-      <p>Todo vive en la app, gratis desde el primer toque. <a href="https://play.google.com/store/apps/details?id=eu.rutivo">Descargar Rutivo</a></p>
+      <p>Todo vive en la app, gratis desde el primer toque. <strong>Próximamente en Google Play</strong></p>
     </div>
     <div class="funciones">
       <article class="funcion tilt">
@@ -568,7 +567,7 @@
   <circle cx="256" cy="256" r="20" fill="#e0feff"/>
       </svg>
   <div class="txt"><b>Rutivo, gratis</b><span>Sin registro, en directo</span></div>
-  <a class="btn" href="https://play.google.com/store/apps/details?id=eu.rutivo" target="_blank" rel="noopener">Descargar</a>
+  <span class="btn btn-pronto" aria-disabled="true">Próximamente en Google Play</span>
 </div>
 
 <script>
