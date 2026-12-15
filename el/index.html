@@ -380,6 +380,8 @@
   .idiomas a:hover{color:var(--cyan)}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Είναι το Rutivo δωρεάν;", "acceptedAnswer": {"@type": "Answer", "text": "Ναι. Ο πυρήνας είναι δωρεάν, χωρίς διαφημίσεις και χωρίς εγγραφή, και ο κώδικας είναι ανοιχτός (MIT)."}}, {"@type": "Question", "name": "Ποια μέσα βλέπω ζωντανά;", "acceptedAnswer": {"@type": "Answer", "text": "Λεωφορεία, μετρό, τραμ, τρένο, δημόσια ποδήλατα και αεροπλάνα, με 154 ζωντανές πηγές σε 220 χώρες και 1.979 περιοχές. Όπου δεν δημοσιεύονται θέσεις, το μετρό εκτιμάται από τα δρομολόγια και σημειώνεται ως εκτίμηση."}}, {"@type": "Question", "name": "Κάνει για μεγάλες διαδρομές;", "acceptedAnswer": {"@type": "Answer", "text": "Ναι: διαδρομές από πόρτα σε πόρτα με αλλαγές και, σε μεγάλες αποστάσεις, αεροπλάνο με ενδιάμεσες στάσεις, με πραγματικές ώρες όταν λειτουργεί και σημειωμένη εκτίμηση όταν όχι."}}, {"@type": "Question", "name": "Και χωρίς σύνδεση;", "acceptedAnswer": {"@type": "Answer", "text": "Μπορείς να κατεβάσεις χάρτες και να αποθηκεύσεις διαδρομές, να προγραμματίσεις ειδοποιήσεις αναχώρησης και να δεις τις επόμενες αναχωρήσεις στο widget, όλα χωρίς λογαριασμό."}}]}</script>
+<link rel="preload" as="image" href="/assets/hero.svg">
+<link rel="stylesheet" href="/assets/estilo.css?v=20261215">
 </head>
 <body>
 
@@ -429,6 +431,7 @@
       <span class="btn btn-pronto" aria-disabled="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3.5v17c0 .8.9 1.3 1.6.9l13.7-8.5c.6-.4.6-1.4 0-1.8L5.6 2.6C4.9 2.2 4 2.7 4 3.5z"/></svg> Σύντομα στο Google Play</span>
       <a class="btn btn-ghost" href="#funciones">Δες τι κάνει</a>
     </div>
+    <div class="hero-show" data-diseno="2026"><div class="phone"><img src="/assets/hero.svg" alt="Rutivo" width="640" height="1138" fetchpriority="high"></div><span class="chip-flota chip-a"><i style="background:#009bd8"><b>1</b></i>Οχήματα ζωντανά</span><span class="chip-flota chip-b"><i style="background:#009a44"><b>5</b></i>Από πόρτα σε πόρτα, και με αεροπλάνο</span></div>
     <div class="stats" aria-label="Cobertura de Rutivo">
       <div class="stat"><b>1.979</b><span>περιοχές</span></div>
       <div class="stat"><b>220</b><span>χώρες</span></div>
@@ -457,7 +460,8 @@
 <main class="wrap">
 
   <!-- ================= FUNCIONES ================= -->
-  <section id="funciones">
+  <section id="ver" class="reveal"><div class="sec-head"><h2>Δες τι κάνει</h2><p><strong></strong></p></div><div class="galeria"><button type="button" class="video-facade" aria-label="Δες τι κάνει — YouTube"><img src="/assets/video.svg" alt="Rutivo" width="880" height="495" loading="lazy"><span class="play"><i><svg width="30" height="30" viewBox="0 0 24 24" fill="#04121f" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></i>Δες τι κάνει</span></button><div class="capturas"><figure><img src="/assets/cap-mapa.svg" alt="Rutivo — Οχήματα ζωντανά" width="480" height="853" loading="lazy"><figcaption>Οχήματα ζωντανά</figcaption></figure><figure><img src="/assets/cap-rutas.svg" alt="Rutivo — Από πόρτα σε πόρτα, και με αεροπλάνο" width="480" height="853" loading="lazy"><figcaption>Από πόρτα σε πόρτα, και με αεροπλάνο</figcaption></figure><figure><img src="/assets/cap-aviones.svg" alt="Rutivo — Από πόρτα σε πόρτα, και με αεροπλάνο" width="480" height="853" loading="lazy"><figcaption>Από πόρτα σε πόρτα, και με αεροπλάνο</figcaption></figure><figure><img src="/assets/cap-parada.svg" alt="Rutivo — Οχήματα ζωντανά" width="480" height="853" loading="lazy"><figcaption>Οχήματα ζωντανά</figcaption></figure><figure><img src="/assets/cap-singular.svg" alt="Rutivo — Μετρό εκτιμώμενο από το πρόγραμμα" width="480" height="853" loading="lazy"><figcaption>Μετρό εκτιμώμενο από το πρόγραμμα</figcaption></figure></div></div></section>
+  <section id="funciones" class="reveal">
     <div class="sec-head">
       <h2>Τα απαραίτητα, χωρίς πληρωμή ή εγγραφή</h2>
       <p>Όλα ζουν στην εφαρμογή, δωρεάν από το πρώτο άγγιγμα. <strong>Σύντομα στο Google Play</strong></p>
@@ -493,6 +497,7 @@
     <div class="sec-head"><h2>Συχνές ερωτήσεις</h2><p>Τι ρωτούν περισσότερο πριν κατεβάσουν το Rutivo.</p></div>
     <div class="faq"><details><summary>Είναι το Rutivo δωρεάν;</summary><p>Ναι. Ο πυρήνας είναι δωρεάν, χωρίς διαφημίσεις και χωρίς εγγραφή, και ο κώδικας είναι ανοιχτός (MIT).</p></details><details><summary>Ποια μέσα βλέπω ζωντανά;</summary><p>Λεωφορεία, μετρό, τραμ, τρένο, δημόσια ποδήλατα και αεροπλάνα, με 154 ζωντανές πηγές σε 220 χώρες και 1.979 περιοχές. Όπου δεν δημοσιεύονται θέσεις, το μετρό εκτιμάται από τα δρομολόγια και σημειώνεται ως εκτίμηση.</p></details><details><summary>Κάνει για μεγάλες διαδρομές;</summary><p>Ναι: διαδρομές από πόρτα σε πόρτα με αλλαγές και, σε μεγάλες αποστάσεις, αεροπλάνο με ενδιάμεσες στάσεις, με πραγματικές ώρες όταν λειτουργεί και σημειωμένη εκτίμηση όταν όχι.</p></details><details><summary>Και χωρίς σύνδεση;</summary><p>Μπορείς να κατεβάσεις χάρτες και να αποθηκεύσεις διαδρομές, να προγραμματίσεις ειδοποιήσεις αναχώρησης και να δεις τις επόμενες αναχωρήσεις στο widget, όλα χωρίς λογαριασμό.</p></details></div>
   </section>
+<section class="cierre reveal"><h2>Η πόλη σου, <span class="vivo">ζωντανά.</span></h2><p>Μεταφορές ζωντανά · δωρεάν · <strong></strong></p><span class="btn btn-pronto" aria-disabled="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3.5v17c0 .8.9 1.3 1.6.9l13.7-8.5c.6-.4.6-1.4 0-1.8L5.6 2.6C4.9 2.2 4 2.7 4 3.5z"/></svg> Σύντομα στο Google Play</span></section>
 </main>
 
 <footer>
@@ -1231,5 +1236,6 @@
 })();
 </script>
 <script data-goatcounter="https://rutivo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/assets/web.js?v=20261215" defer></script>
 </body>
 </html>
