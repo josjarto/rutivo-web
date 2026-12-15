@@ -1,0 +1,26 @@
+/* Wiki oficial de Rutivo: ligera, sin frameworks. */
+:root{--ink:#0b1c30;--mut:#47617c;--acc:#0284c7;--bg:#f4f9fd;--card:#fff;--line:#d7e6f2;--grad:linear-gradient(92deg,#22d3ee,#38bdf8 55%,#818cf8)}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:var(--acc)}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}
+.top{background:radial-gradient(800px 420px at 85% 0,rgba(56,189,248,.35),transparent 60%),linear-gradient(180deg,#050f1f,#0a1e38);color:#eaf3fb;padding:22px 0 30px}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:800;font-size:1.25rem}
+.brand .rombo{width:26px;height:26px;background:var(--grad);transform:rotate(45deg);border-radius:6px;flex:none}
+.top nav{margin-top:14px;display:flex;gap:16px;flex-wrap:wrap}.top nav a{color:#bfe3f7;text-decoration:none;font-weight:600}
+.top h1{font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.1;margin:22px 0 8px}
+.top .sub{color:#c7dcee;max-width:640px;margin:0}
+.buscar{margin-top:20px;display:flex;gap:10px}.buscar input{flex:1;padding:14px 16px;border-radius:14px;border:1px solid rgba(191,227,247,.5);font-size:1rem;background:rgba(255,255,255,.96)}
+main{padding:28px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;text-decoration:none;color:var(--ink);display:block}
+.card:hover{border-color:#7dd3fc}.card h2{font-size:1.12rem;margin:0 0 6px}.card p{margin:0;color:var(--mut)}
+.card .rombo{width:14px;height:14px;background:var(--grad);transform:rotate(45deg);border-radius:3px;margin-bottom:12px}
+.articulo{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+.articulo h2{margin:26px 0 8px;font-size:1.25rem}.articulo h2:first-child{margin-top:0}
+.migas{color:var(--mut);font-size:.92rem;margin-bottom:14px}
+.fecha{color:var(--mut);font-size:.9rem;margin-top:26px}
+.indice{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 22px;margin-bottom:18px}
+.indice ul{margin:8px 0;padding-left:20px}
+footer{color:var(--mut);font-size:.92rem;padding:26px 0 40px}
+.sin-resultados{display:none;color:var(--mut);padding:18px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
