@@ -380,6 +380,8 @@
   .idiomas a:hover{color:var(--cyan)}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Rutivo бясплатны?", "acceptedAnswer": {"@type": "Answer", "text": "Так. Ядро бясплатнае, без рэкламы і без рэгістрацыі, а код адкрыты (MIT)."}}, {"@type": "Question", "name": "Які транспарт я бачу ў жывым рэжыме?", "acceptedAnswer": {"@type": "Answer", "text": "Аўтобусы, метро, трамвай, цягнік, грамадскія ровары і самалёты, з 154 жывымі крыніцамі ў 220 краінах і 1.979 рэгіёнах. Дзе пазіцыі не публікуюцца, метро ацэньваецца па раскладах і пазначаецца як ацэнка."}}, {"@type": "Question", "name": "Ці падыходзіць для доўгіх маршрутаў?", "acceptedAnswer": {"@type": "Answer", "text": "Так: маршруты ад дзвярэй да дзвярэй з перасадкамі, а на вялікіх адлегласцях — самалёт з прыпынкамі, з рэальным часам, калі ён працуе, і з пазначанай ацэнкай, калі не."}}, {"@type": "Question", "name": "А без сувязі?", "acceptedAnswer": {"@type": "Answer", "text": "Вы можаце загружаць карты і захоўваць маршруты, планаваць папярэджанні аб адпраўленні і бачыць наступныя адпраўленні ў віджэце, усё без уліковага запісу."}}]}</script>
+<link rel="preload" as="image" href="/assets/hero.svg">
+<link rel="stylesheet" href="/assets/estilo.css?v=20261215">
 </head>
 <body>
 
@@ -429,6 +431,7 @@
       <span class="btn btn-pronto" aria-disabled="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3.5v17c0 .8.9 1.3 1.6.9l13.7-8.5c.6-.4.6-1.4 0-1.8L5.6 2.6C4.9 2.2 4 2.7 4 3.5z"/></svg> Хутка ў Google Play</span>
       <a class="btn btn-ghost" href="#funciones">Паглядзець, што ён робіць</a>
     </div>
+    <div class="hero-show" data-diseno="2026"><div class="phone"><img src="/assets/hero.svg" alt="Rutivo" width="640" height="1138" fetchpriority="high"></div><span class="chip-flota chip-a"><i style="background:#009bd8"><b>1</b></i>Транспарт нажыва</span><span class="chip-flota chip-b"><i style="background:#009a44"><b>5</b></i>Ад дзвярэй да дзвярэй, таксама самалётам</span></div>
     <div class="stats" aria-label="Cobertura de Rutivo">
       <div class="stat"><b>1.979</b><span>рэгіёнаў</span></div>
       <div class="stat"><b>220</b><span>краін</span></div>
@@ -457,7 +460,8 @@
 <main class="wrap">
 
   <!-- ================= FUNCIONES ================= -->
-  <section id="funciones">
+  <section id="ver" class="reveal"><div class="sec-head"><h2>Паглядзець, што ён робіць</h2><p><strong></strong></p></div><div class="galeria"><button type="button" class="video-facade" aria-label="Паглядзець, што ён робіць — YouTube"><img src="/assets/video.svg" alt="Rutivo" width="880" height="495" loading="lazy"><span class="play"><i><svg width="30" height="30" viewBox="0 0 24 24" fill="#04121f" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></i>Паглядзець, што ён робіць</span></button><div class="capturas"><figure><img src="/assets/cap-mapa.svg" alt="Rutivo — Транспарт нажыва" width="480" height="853" loading="lazy"><figcaption>Транспарт нажыва</figcaption></figure><figure><img src="/assets/cap-rutas.svg" alt="Rutivo — Ад дзвярэй да дзвярэй, таксама самалётам" width="480" height="853" loading="lazy"><figcaption>Ад дзвярэй да дзвярэй, таксама самалётам</figcaption></figure><figure><img src="/assets/cap-aviones.svg" alt="Rutivo — Ад дзвярэй да дзвярэй, таксама самалётам" width="480" height="853" loading="lazy"><figcaption>Ад дзвярэй да дзвярэй, таксама самалётам</figcaption></figure><figure><img src="/assets/cap-parada.svg" alt="Rutivo — Транспарт нажыва" width="480" height="853" loading="lazy"><figcaption>Транспарт нажыва</figcaption></figure><figure><img src="/assets/cap-singular.svg" alt="Rutivo — Метро, ацэненае па раскладзе" width="480" height="853" loading="lazy"><figcaption>Метро, ацэненае па раскладзе</figcaption></figure></div></div></section>
+  <section id="funciones" class="reveal">
     <div class="sec-head">
       <h2>Самае галоўнае, без аплаты і без рэгістрацыі</h2>
       <p>Усё жыве ў дадатку, бясплатна з першага дотыку. <strong>Хутка ў Google Play</strong></p>
@@ -493,6 +497,7 @@
     <div class="sec-head"><h2>Частыя пытанні</h2><p>Што часцей за ўсё пытаюць перад загрузкай Rutivo.</p></div>
     <div class="faq"><details><summary>Rutivo бясплатны?</summary><p>Так. Ядро бясплатнае, без рэкламы і без рэгістрацыі, а код адкрыты (MIT).</p></details><details><summary>Які транспарт я бачу ў жывым рэжыме?</summary><p>Аўтобусы, метро, трамвай, цягнік, грамадскія ровары і самалёты, з 154 жывымі крыніцамі ў 220 краінах і 1.979 рэгіёнах. Дзе пазіцыі не публікуюцца, метро ацэньваецца па раскладах і пазначаецца як ацэнка.</p></details><details><summary>Ці падыходзіць для доўгіх маршрутаў?</summary><p>Так: маршруты ад дзвярэй да дзвярэй з перасадкамі, а на вялікіх адлегласцях — самалёт з прыпынкамі, з рэальным часам, калі ён працуе, і з пазначанай ацэнкай, калі не.</p></details><details><summary>А без сувязі?</summary><p>Вы можаце загружаць карты і захоўваць маршруты, планаваць папярэджанні аб адпраўленні і бачыць наступныя адпраўленні ў віджэце, усё без уліковага запісу.</p></details></div>
   </section>
+<section class="cierre reveal"><h2>Ваш горад, <span class="vivo">нажыва.</span></h2><p>Транспарт нажыва · бясплатна · <strong></strong></p><span class="btn btn-pronto" aria-disabled="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3.5v17c0 .8.9 1.3 1.6.9l13.7-8.5c.6-.4.6-1.4 0-1.8L5.6 2.6C4.9 2.2 4 2.7 4 3.5z"/></svg> Хутка ў Google Play</span></section>
 </main>
 
 <footer>
@@ -1231,5 +1236,6 @@
 })();
 </script>
 <script data-goatcounter="https://rutivo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/assets/web.js?v=20261215" defer></script>
 </body>
 </html>

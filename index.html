@@ -380,6 +380,8 @@
   .idiomas a:hover{color:var(--cyan)}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Rutivo es gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. El núcleo es gratuito, sin anuncios y sin registro, y el código es abierto (MIT)."}}, {"@type": "Question", "name": "¿Qué transportes veo en directo?", "acceptedAnswer": {"@type": "Answer", "text": "Autobuses, metro, tranvía, tren, bicicletas públicas y aviones, con 154 feeds en directo en 220 países y 1.979 regiones. Donde no hay posiciones publicadas, el metro se estima por horarios, marcado como estimación."}}, {"@type": "Question", "name": "¿Sirve para rutas largas?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: rutas puerta a puerta con transbordos y, en distancias largas, avión con escalas, con horas reales cuando opera y estimación marcada cuando no."}}, {"@type": "Question", "name": "¿Y sin conexión?", "acceptedAnswer": {"@type": "Answer", "text": "Puedes descargar mapas y guardar rutas, programar avisos de salida y ver las próximas salidas en el widget, todo sin cuenta."}}, {"@type": "Question", "name": "¿En qué idiomas está?", "acceptedAnswer": {"@type": "Answer", "text": "En 98 idiomas, incluido el de cada país con cobertura, con indicaciones y voz en tu lengua y soporte de derecha a izquierda."}}, {"@type": "Question", "name": "¿Cómo puedo contactar con Rutivo?", "acceptedAnswer": {"@type": "Answer", "text": "Escríbenos a privacidad@rutivo.eu. Rutivo es gratuito, sin anuncios y sin registro: descárgala y empieza a viajar en directo."}}]}</script>
+<link rel="preload" as="image" href="/assets/hero.svg">
+<link rel="stylesheet" href="/assets/estilo.css?v=20261215">
 </head>
 <body>
 
@@ -430,6 +432,7 @@
       <span class="btn btn-pronto" aria-disabled="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3.5v17c0 .8.9 1.3 1.6.9l13.7-8.5c.6-.4.6-1.4 0-1.8L5.6 2.6C4.9 2.2 4 2.7 4 3.5z"/></svg> Próximamente en Google Play</span>
       <a class="btn btn-ghost" href="#funciones">Ver qué hace</a>
     </div>
+    <div class="hero-show" data-diseno="2026"><div class="phone"><img src="/assets/hero.svg" alt="Rutivo" width="640" height="1138" fetchpriority="high"></div><span class="chip-flota chip-a"><i style="background:#009bd8"><b>1</b></i>Vehículos en directo</span><span class="chip-flota chip-b"><i style="background:#009a44"><b>5</b></i>Puerta a puerta, también en avión</span></div>
     <div class="stats" aria-label="Cobertura de Rutivo">
       <div class="stat"><b>1.979</b><span>regiones</span></div>
       <div class="stat"><b>220</b><span>países</span></div>
@@ -458,7 +461,8 @@
 <main class="wrap">
 
   <!-- ================= FUNCIONES ================= -->
-  <section id="funciones">
+  <section id="ver" class="reveal"><div class="sec-head"><h2>Ver qué hace</h2><p><strong>1.979 regiones · 220 países · 154 feeds en vivo · 98 idiomas.</strong></p></div><div class="galeria"><button type="button" class="video-facade" aria-label="Ver qué hace — YouTube"><img src="/assets/video.svg" alt="Rutivo" width="880" height="495" loading="lazy"><span class="play"><i><svg width="30" height="30" viewBox="0 0 24 24" fill="#04121f" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></i>Ver qué hace</span></button><div class="capturas"><figure><img src="/assets/cap-mapa.svg" alt="Rutivo — Vehículos en directo" width="480" height="853" loading="lazy"><figcaption>Vehículos en directo</figcaption></figure><figure><img src="/assets/cap-rutas.svg" alt="Rutivo — Puerta a puerta, también en avión" width="480" height="853" loading="lazy"><figcaption>Puerta a puerta, también en avión</figcaption></figure><figure><img src="/assets/cap-aviones.svg" alt="Rutivo — Puerta a puerta, también en avión" width="480" height="853" loading="lazy"><figcaption>Puerta a puerta, también en avión</figcaption></figure><figure><img src="/assets/cap-parada.svg" alt="Rutivo — Vehículos en directo" width="480" height="853" loading="lazy"><figcaption>Vehículos en directo</figcaption></figure><figure><img src="/assets/cap-singular.svg" alt="Rutivo — Metro estimado por horario" width="480" height="853" loading="lazy"><figcaption>Metro estimado por horario</figcaption></figure></div></div></section>
+  <section id="funciones" class="reveal">
     <div class="sec-head">
       <h2>Lo esencial, sin pagar ni registrarte</h2>
       <p>Todo vive en la app, gratis desde el primer toque. <strong>Próximamente en Google Play</strong></p>
@@ -527,6 +531,7 @@
     <div class="sec-head"><h2>Preguntas frecuentes</h2><p>Lo que más se pregunta antes de descargar Rutivo.</p></div>
     <div class="faq"><details><summary>¿Rutivo es gratis?</summary><p>Sí. El núcleo es gratuito, sin anuncios y sin registro, y el código es abierto (MIT).</p></details><details><summary>¿Qué transportes veo en directo?</summary><p>Autobuses, metro, tranvía, tren, bicicletas públicas y aviones, con 154 feeds en directo en 220 países y 1.979 regiones. Donde no hay posiciones publicadas, el metro se estima por horarios, marcado como estimación.</p></details><details><summary>¿Sirve para rutas largas?</summary><p>Sí: rutas puerta a puerta con transbordos y, en distancias largas, avión con escalas, con horas reales cuando opera y estimación marcada cuando no.</p></details><details><summary>¿Y sin conexión?</summary><p>Puedes descargar mapas y guardar rutas, programar avisos de salida y ver las próximas salidas en el widget, todo sin cuenta.</p></details><details><summary>¿En qué idiomas está?</summary><p>En 98 idiomas, incluido el de cada país con cobertura, con indicaciones y voz en tu lengua y soporte de derecha a izquierda.</p></details><details><summary>¿Cómo puedo contactar con Rutivo?</summary><p>Escríbenos a <a href="mailto:privacidad@rutivo.eu">privacidad@rutivo.eu</a>. Rutivo es gratuito, sin anuncios y sin registro: descárgala y empieza a viajar en directo.</p></details></div>
   </section>
+<section class="cierre reveal"><h2>Tu ciudad, <span class="vivo">en directo.</span></h2><p>Transporte en directo · gratis · <strong>1.979 regiones · 220 países · 154 feeds en vivo · 98 idiomas.</strong></p><span class="btn btn-pronto" aria-disabled="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3.5v17c0 .8.9 1.3 1.6.9l13.7-8.5c.6-.4.6-1.4 0-1.8L5.6 2.6C4.9 2.2 4 2.7 4 3.5z"/></svg> Próximamente en Google Play</span></section>
 </main>
 
 <footer>
@@ -1265,5 +1270,6 @@
 })();
 </script>
 <script data-goatcounter="https://rutivo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/assets/web.js?v=20261215" defer></script>
 </body>
 </html>
