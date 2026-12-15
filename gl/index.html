@@ -380,6 +380,8 @@
   .idiomas a:hover{color:var(--cyan)}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Rutivo é gratuíto?", "acceptedAnswer": {"@type": "Answer", "text": "Si. O núcleo é gratuíto, sen anuncios e sen rexistro, e o código é aberto (MIT)."}}, {"@type": "Question", "name": "Que transportes vexo en directo?", "acceptedAnswer": {"@type": "Answer", "text": "Autobuses, metro, tranvía, tren, bicicletas públicas e avións, con 154 fontes en directo en 220 países e 1.979 rexións. Onde non se publican posicións, o metro estímase por horarios e márcase como estimación."}}, {"@type": "Question", "name": "Serve para rutas longas?", "acceptedAnswer": {"@type": "Answer", "text": "Si: rutas porta a porta con transbordos e, en distancias longas, avión con escalas, con horas reais cando opera e estimación marcada cando non."}}, {"@type": "Question", "name": "E sen conexión?", "acceptedAnswer": {"@type": "Answer", "text": "Podes descargar mapas e gardar rutas, programar avisos de saída e ver as próximas saídas no widget, todo sen conta."}}]}</script>
+<link rel="preload" as="image" href="/assets/hero.svg">
+<link rel="stylesheet" href="/assets/estilo.css?v=20261215">
 </head>
 <body>
 
@@ -429,6 +431,7 @@
       <span class="btn btn-pronto" aria-disabled="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3.5v17c0 .8.9 1.3 1.6.9l13.7-8.5c.6-.4.6-1.4 0-1.8L5.6 2.6C4.9 2.2 4 2.7 4 3.5z"/></svg> Proximamente en Google Play</span>
       <a class="btn btn-ghost" href="#funciones">Ver que fai</a>
     </div>
+    <div class="hero-show" data-diseno="2026"><div class="phone"><img src="/assets/hero.svg" alt="Rutivo" width="640" height="1138" fetchpriority="high"></div><span class="chip-flota chip-a"><i style="background:#009bd8"><b>1</b></i>Vehículos en directo</span><span class="chip-flota chip-b"><i style="background:#009a44"><b>5</b></i>Porta a porta, tamén en avión</span></div>
     <div class="stats" aria-label="Cobertura de Rutivo">
       <div class="stat"><b>1.979</b><span>rexións</span></div>
       <div class="stat"><b>220</b><span>países</span></div>
@@ -457,7 +460,8 @@
 <main class="wrap">
 
   <!-- ================= FUNCIONES ================= -->
-  <section id="funciones">
+  <section id="ver" class="reveal"><div class="sec-head"><h2>Ver que fai</h2><p><strong></strong></p></div><div class="galeria"><button type="button" class="video-facade" aria-label="Ver que fai — YouTube"><img src="/assets/video.svg" alt="Rutivo" width="880" height="495" loading="lazy"><span class="play"><i><svg width="30" height="30" viewBox="0 0 24 24" fill="#04121f" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></i>Ver que fai</span></button><div class="capturas"><figure><img src="/assets/cap-mapa.svg" alt="Rutivo — Vehículos en directo" width="480" height="853" loading="lazy"><figcaption>Vehículos en directo</figcaption></figure><figure><img src="/assets/cap-rutas.svg" alt="Rutivo — Porta a porta, tamén en avión" width="480" height="853" loading="lazy"><figcaption>Porta a porta, tamén en avión</figcaption></figure><figure><img src="/assets/cap-aviones.svg" alt="Rutivo — Porta a porta, tamén en avión" width="480" height="853" loading="lazy"><figcaption>Porta a porta, tamén en avión</figcaption></figure><figure><img src="/assets/cap-parada.svg" alt="Rutivo — Vehículos en directo" width="480" height="853" loading="lazy"><figcaption>Vehículos en directo</figcaption></figure><figure><img src="/assets/cap-singular.svg" alt="Rutivo — Metro estimado por horario" width="480" height="853" loading="lazy"><figcaption>Metro estimado por horario</figcaption></figure></div></div></section>
+  <section id="funciones" class="reveal">
     <div class="sec-head">
       <h2>O esencial, sen pagar nin rexistrarte</h2>
       <p>Todo vive na app, gratuíto desde o primeiro toque. <strong>Proximamente en Google Play</strong></p>
@@ -493,6 +497,7 @@
     <div class="sec-head"><h2>Preguntas frecuentes</h2><p>O que máis se pregunta antes de descargar Rutivo.</p></div>
     <div class="faq"><details><summary>Rutivo é gratuíto?</summary><p>Si. O núcleo é gratuíto, sen anuncios e sen rexistro, e o código é aberto (MIT).</p></details><details><summary>Que transportes vexo en directo?</summary><p>Autobuses, metro, tranvía, tren, bicicletas públicas e avións, con 154 fontes en directo en 220 países e 1.979 rexións. Onde non se publican posicións, o metro estímase por horarios e márcase como estimación.</p></details><details><summary>Serve para rutas longas?</summary><p>Si: rutas porta a porta con transbordos e, en distancias longas, avión con escalas, con horas reais cando opera e estimación marcada cando non.</p></details><details><summary>E sen conexión?</summary><p>Podes descargar mapas e gardar rutas, programar avisos de saída e ver as próximas saídas no widget, todo sen conta.</p></details></div>
   </section>
+<section class="cierre reveal"><h2>A túa cidade, <span class="vivo">en directo.</span></h2><p>Transporte en directo · gratuíto · <strong></strong></p><span class="btn btn-pronto" aria-disabled="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3.5v17c0 .8.9 1.3 1.6.9l13.7-8.5c.6-.4.6-1.4 0-1.8L5.6 2.6C4.9 2.2 4 2.7 4 3.5z"/></svg> Proximamente en Google Play</span></section>
 </main>
 
 <footer>
@@ -1231,5 +1236,6 @@
 })();
 </script>
 <script data-goatcounter="https://rutivo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/assets/web.js?v=20261215" defer></script>
 </body>
 </html>

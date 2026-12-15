@@ -380,6 +380,8 @@
   .idiomas a:hover{color:var(--cyan)}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "האם Rutivo חינמי?", "acceptedAnswer": {"@type": "Answer", "text": "כן. הליבה חינמית, בלי פרסומות ובלי הרשמה, והקוד פתוח (MIT)."}}, {"@type": "Question", "name": "אילו אמצעי תחבורה אני רואה בזמן אמת?", "acceptedAnswer": {"@type": "Answer", "text": "אוטובוסים, מטרו, חשמלית, רכבת, אופניים ציבוריים ומטוסים, עם 154 מקורות מידע חיים ב־220 מדינות ו־1.979 אזורים. היכן שלא מתפרסמים מיקומים, המטרו מוערך לפי לוחות זמנים ומסומן כהערכה."}}, {"@type": "Question", "name": "האם זה מתאים לנסיעות ארוכות?", "acceptedAnswer": {"@type": "Answer", "text": "כן: מסלולים מדלת לדלת עם מעברים, ובמרחקים ארוכים טיסה עם עצירות ביניים, בשעות אמיתיות כשהיא פועלת ובהערכה מסומנת כשלא."}}, {"@type": "Question", "name": "ומה בלי חיבור?", "acceptedAnswer": {"@type": "Answer", "text": "אפשר להוריד מפות ולשמור מסלולים, לתזמן התראות יציאה ולראות את היציאות הבאות בווידג'ט, הכול בלי חשבון."}}]}</script>
+<link rel="preload" as="image" href="/assets/hero.svg">
+<link rel="stylesheet" href="/assets/estilo.css?v=20261215">
 </head>
 <body>
 
@@ -429,6 +431,7 @@
       <span class="btn btn-pronto" aria-disabled="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3.5v17c0 .8.9 1.3 1.6.9l13.7-8.5c.6-.4.6-1.4 0-1.8L5.6 2.6C4.9 2.2 4 2.7 4 3.5z"/></svg> בקרוב ב-Google Play</span>
       <a class="btn btn-ghost" href="#funciones">לראות מה היא עושה</a>
     </div>
+    <div class="hero-show" data-diseno="2026"><div class="phone"><img src="/assets/hero.svg" alt="Rutivo" width="640" height="1138" fetchpriority="high"></div><span class="chip-flota chip-a"><i style="background:#009bd8"><b>1</b></i>כלי רכב בשידור חי</span><span class="chip-flota chip-b"><i style="background:#009a44"><b>5</b></i>מדלת לדלת, גם במטוס</span></div>
     <div class="stats" aria-label="Cobertura de Rutivo">
       <div class="stat"><b>1.979</b><span>אזורים</span></div>
       <div class="stat"><b>220</b><span>מדינות</span></div>
@@ -457,7 +460,8 @@
 <main class="wrap">
 
   <!-- ================= FUNCIONES ================= -->
-  <section id="funciones">
+  <section id="ver" class="reveal"><div class="sec-head"><h2>לראות מה היא עושה</h2><p><strong></strong></p></div><div class="galeria"><button type="button" class="video-facade" aria-label="לראות מה היא עושה — YouTube"><img src="/assets/video.svg" alt="Rutivo" width="880" height="495" loading="lazy"><span class="play"><i><svg width="30" height="30" viewBox="0 0 24 24" fill="#04121f" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></i>לראות מה היא עושה</span></button><div class="capturas"><figure><img src="/assets/cap-mapa.svg" alt="Rutivo — כלי רכב בשידור חי" width="480" height="853" loading="lazy"><figcaption>כלי רכב בשידור חי</figcaption></figure><figure><img src="/assets/cap-rutas.svg" alt="Rutivo — מדלת לדלת, גם במטוס" width="480" height="853" loading="lazy"><figcaption>מדלת לדלת, גם במטוס</figcaption></figure><figure><img src="/assets/cap-aviones.svg" alt="Rutivo — מדלת לדלת, גם במטוס" width="480" height="853" loading="lazy"><figcaption>מדלת לדלת, גם במטוס</figcaption></figure><figure><img src="/assets/cap-parada.svg" alt="Rutivo — כלי רכב בשידור חי" width="480" height="853" loading="lazy"><figcaption>כלי רכב בשידור חי</figcaption></figure><figure><img src="/assets/cap-singular.svg" alt="Rutivo — מטרו מוערך לפי לוח הזמנים" width="480" height="853" loading="lazy"><figcaption>מטרו מוערך לפי לוח הזמנים</figcaption></figure></div></div></section>
+  <section id="funciones" class="reveal">
     <div class="sec-head">
       <h2>העיקר, בלי לשלם ובלי להירשם</h2>
       <p>הכול חי באפליקציה, חינם מהנגיעה הראשונה. <strong>בקרוב ב-Google Play</strong></p>
@@ -493,6 +497,7 @@
     <div class="sec-head"><h2>שאלות נפוצות</h2><p>מה ששואלים הכי הרבה לפני שמורידים את Rutivo.</p></div>
     <div class="faq"><details><summary>האם Rutivo חינמי?</summary><p>כן. הליבה חינמית, בלי פרסומות ובלי הרשמה, והקוד פתוח (MIT).</p></details><details><summary>אילו אמצעי תחבורה אני רואה בזמן אמת?</summary><p>אוטובוסים, מטרו, חשמלית, רכבת, אופניים ציבוריים ומטוסים, עם 154 מקורות מידע חיים ב־220 מדינות ו־1.979 אזורים. היכן שלא מתפרסמים מיקומים, המטרו מוערך לפי לוחות זמנים ומסומן כהערכה.</p></details><details><summary>האם זה מתאים לנסיעות ארוכות?</summary><p>כן: מסלולים מדלת לדלת עם מעברים, ובמרחקים ארוכים טיסה עם עצירות ביניים, בשעות אמיתיות כשהיא פועלת ובהערכה מסומנת כשלא.</p></details><details><summary>ומה בלי חיבור?</summary><p>אפשר להוריד מפות ולשמור מסלולים, לתזמן התראות יציאה ולראות את היציאות הבאות בווידג'ט, הכול בלי חשבון.</p></details></div>
   </section>
+<section class="cierre reveal"><h2>העיר שלך, <span class="vivo">בשידור חי.</span></h2><p>תחבורה בשידור חי · חינם · <strong></strong></p><span class="btn btn-pronto" aria-disabled="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3.5v17c0 .8.9 1.3 1.6.9l13.7-8.5c.6-.4.6-1.4 0-1.8L5.6 2.6C4.9 2.2 4 2.7 4 3.5z"/></svg> בקרוב ב-Google Play</span></section>
 </main>
 
 <footer>
@@ -1231,5 +1236,6 @@
 })();
 </script>
 <script data-goatcounter="https://rutivo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/assets/web.js?v=20261215" defer></script>
 </body>
 </html>
