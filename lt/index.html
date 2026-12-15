@@ -203,7 +203,7 @@
   }
   .btn-ghost:hover{background:rgba(14,32,56,.75)}
 
-  /* ---------- Héroe: planeta en rotación, contenido en flujo sobre él ----------
+  /* ---------- Héroe: fondo de rutas, contenido en flujo ----------
      En flujo (no anclado en absoluto): el héroe crece con su contenido y nunca
      recorta ni esconde el titular al abrir, sea cual sea el alto de pantalla. */
   .hero{
@@ -216,18 +216,6 @@
       radial-gradient(700px 500px at 12% 88%, #0d2c4a 0%, rgba(13,44,74,0) 60%),
       linear-gradient(180deg, #071426 0%, #0a1e38 55%, #081831 100%);
     color:#eef4fb;
-  }
-  #planeta{
-    position:absolute; inset:0; width:100%; height:100%; display:block; z-index:0;
-    cursor:grab; touch-action:pan-y;
-  }
-  #planeta:active{cursor:grabbing}
-  .hero-scrim{
-    position:absolute; inset:0; pointer-events:none; z-index:1;
-    background:
-      linear-gradient(90deg, rgba(4,12,24,.55) 0%, rgba(4,12,24,.18) 42%, rgba(4,12,24,0) 62%),
-      linear-gradient(0deg, rgba(4,12,24,.55) 0%, rgba(4,12,24,0) 34%),
-      linear-gradient(180deg, rgba(4,12,24,.35) 0%, rgba(4,12,24,0) 18%);
   }
   /* Fila superior flotante: marca y controles, sin banda ni fondo */
   .hero-top{
@@ -246,22 +234,9 @@
     background:rgba(9,18,33,.4);
   }
   .hero-top .spacer{flex:1}
-  .planeta-controls{display:flex; align-items:center; gap:8px}
-  .btn-pausa{
-    display:inline-flex; align-items:center; gap:8px;
-    background:rgba(9,18,33,.65); color:#eaf3fb; font-weight:800; font-size:.9rem;
-    border:1px solid rgba(234,243,251,.32); border-radius:999px; padding:9px 17px; min-height:42px;
-    transition:background .15s ease, border-color .15s ease;
-  }
-  .btn-pausa:hover{background:rgba(14,32,56,.85); border-color:rgba(234,243,251,.55)}
-  .btn-pausa svg{flex:none}
-  .pista-giro{
-    font-size:.76rem; font-weight:700; color:rgba(214,231,247,.85);
-    background:rgba(9,18,33,.45); border-radius:999px; padding:5px 11px;
-  }
-  @media (max-width:760px){ .pista-giro{display:none} .chip-vivo{font-size:.7rem} }
+  @media (max-width:760px){ .chip-vivo{font-size:.7rem} }
 
-  /* Titular, botón, cifras y redes: directamente sobre el planeta */
+  /* Titular, botón, cifras y redes sobre el fondo de rutas */
   .hero-content{
     position:relative; z-index:5; max-width:540px;
     margin:auto 0; padding:44px 0 30px;
@@ -292,19 +267,9 @@
   .social-hero a:hover{color:#2fd4f2; border-color:#2fd4f2; background:rgba(14,32,56,.8); transform:translateY(-1px)}
   .social-hero svg{width:17px; height:17px; display:block}
 
-  .hero-bottom{position:relative; z-index:5; display:flex; align-items:center; gap:10px; flex-wrap:wrap}
-  .nota-simulados{
-    background:rgba(9,18,33,.7); color:#eaf3fb; font-size:.8rem; font-weight:700;
-    border:1px solid rgba(234,243,251,.18); border-radius:999px; padding:8px 14px;
-    display:flex; align-items:center; gap:8px; max-width:100%;
-  }
-  .nota-simulados .punto{width:8px; height:8px; border-radius:50%; background:#ffb020; flex:none}
-
   @media (max-width:760px){
     .hero{padding-left:16px; padding-right:16px; padding-bottom:104px} /* hueco para la franja de descarga */
-    .planeta-controls{margin-left:auto}
-    .btn-pausa{font-size:.82rem; padding:7px 13px; min-height:38px}
-    .hero-content{margin-top:auto; padding:23svh 0 18px; max-width:none}
+    .hero-content{margin-top:auto; padding:26px 0 18px; max-width:none}
     .hero-content h1{font-size:2.05rem; margin-bottom:8px}
     .hero-content p{font-size:1rem; margin-bottom:16px}
     .hero-ctas{flex-wrap:nowrap; margin-bottom:18px}
@@ -313,7 +278,6 @@
     .stat b{font-size:1.12rem}
     .stat span{font-size:.68rem}
     .social-hero{margin-top:16px}
-    .nota-simulados{font-size:.74rem}
   }
   /* Pantallas bajas: menos aire, todo sigue visible al abrir */
   @media (max-height:560px){
@@ -381,14 +345,12 @@
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ar Rutivo nemokamas?", "acceptedAnswer": {"@type": "Answer", "text": "Taip. Branduolys nemokamas, be reklamų ir be registracijos, o kodas atviras (MIT)."}}, {"@type": "Question", "name": "Kokį transportą matau gyvai?", "acceptedAnswer": {"@type": "Answer", "text": "Autobusus, metro, tramvajų, traukinį, viešuosius dviračius ir lėktuvus, su 154 gyvais srautais 220 šalių ir 1.979 regionuose. Kur padėtys neskelbiamos, metro vertinamas pagal tvarkaraščius ir pažymimas kaip įvertis."}}, {"@type": "Question", "name": "Ar tinka ilgiems maršrutams?", "acceptedAnswer": {"@type": "Answer", "text": "Taip: maršrutai nuo durų iki durų su persėdimais ir, dideliais atstumais, lėktuvas su persėdimais, su tikrais laikais, kai jis veikia, ir pažymėtu įverčiu, kai neveikia."}}, {"@type": "Question", "name": "O be ryšio?", "acceptedAnswer": {"@type": "Answer", "text": "Galite atsisiųsti žemėlapius ir išsaugoti maršrutus, suplanuoti išvykimo įspėjimus ir valdiklyje matyti kitus išvykimus, viską be paskyros."}}]}</script>
 <link rel="preload" as="image" href="/assets/hero.svg">
-<link rel="stylesheet" href="/assets/estilo.css?v=20261215">
+<link rel="stylesheet" href="/assets/estilo.css?v=20261215c">
 </head>
 <body>
 
-<!-- ================= HÉROE: TODO SOBRE EL PLANETA, SIN BARRA SUPERIOR ================= -->
+<!-- ================= HÉROE SIN BARRA SUPERIOR ================= -->
 <div class="hero" id="hero">
-  <canvas id="planeta" role="img" aria-label="Planeta Tierra ilustrativo en rotación suave, con aviones volando entre ciudades y rombos de colores de líneas flotando alrededor"></canvas>
-  <div class="hero-scrim"></div>
 
   <div class="hero-top">
     <a class="brand" href="#hero" aria-label="Rutivo, inicio">
@@ -415,18 +377,11 @@
     </a>
     <span class="chip-vivo">Transportas tiesiogiai · nemokama</span>
     <div class="spacer"></div>
-    <div class="planeta-controls">
-      <span class="pista-giro">Vilkite planetą, kad ją pasuktumėte</span>
-      <button type="button" class="btn-pausa" id="btnPausa" aria-pressed="false">
-        <svg id="iconoPausa" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
-        <span id="textoPausa">Pristabdyti sukimą</span>
-      </button>
-    </div>
   </div>
 
   <div class="hero-content">
     <h1>Jūsų miestas, <span class="vivo">tiesiogiai.</span></h1>
-    <p>Metro, autobusas, traukinys ir lėktuvas juda žemėlapyje 220 šalių realiuoju laiku. Nemokama, be registracijos ir be reklamų. Svetainė parodo gyvą pasaulį; programėlė jus nuveža.</p>
+    <p>Metro, autobusas, traukinys ir lėktuvas juda žemėlapyje 220 šalių realiuoju laiku. Nemokama, be registracijos ir be reklamų.</p>
     <div class="hero-ctas">
       <span class="btn btn-pronto" aria-disabled="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3.5v17c0 .8.9 1.3 1.6.9l13.7-8.5c.6-.4.6-1.4 0-1.8L5.6 2.6C4.9 2.2 4 2.7 4 3.5z"/></svg> Netrukus „Google Play“</span>
       <a class="btn btn-ghost" href="#funciones">Pažiūrėti, ką ji daro</a>
@@ -451,15 +406,13 @@
       </ul>
     </nav>
   </div>
-
-  <div class="hero-bottom">
-    <div class="nota-simulados"><span class="punto"></span> Iliustracinė planeta · transportas tiesiogiai, programėlėje</div>
-  </div>
 </div>
 
 <main class="wrap">
 
   <!-- ================= FUNCIONES ================= -->
+  
+  <section class="viaje reveal" aria-label="Rutivo"><div class="pasos"><article class="paso"><div class="rombo"><div class="caja" style="background:#009bd8"><span class="txt">1</span></div></div><h3>Transporto priemonės tiesiogiai</h3><p>154 atviri šaltiniai 220 šalių: autobusai, metro, tramvajai ir traukiniai juda žemėlapyje su savo linijos rombu.</p></article><article class="paso"><div class="rombo"><div class="caja" style="background:#009a44"><span class="txt">2</span></div></div><h3>Nuo durų iki durų, taip pat lėktuvu</h3><p>Maršrutai su persėdimais, o ilgiems atstumams lėktuvas varžosi sąraše su persėdimais, tikrais laikais, kai skrenda, ir pažymėtu įverčiu, kai neskrenda.</p></article><article class="paso"><div class="rombo"><div class="caja" style="background:#7a3b8f"><span class="txt">3</span></div></div><h3>Eismas, nupieštas gatvėje</h3><p>Spūstis piešiama kaip visas ištisinis ruožas, oranžinis arba raudonas, išblukęs virš kelio, o transportas važiuoja virš jo.</p></article></div></section>
   <section id="ver" class="reveal"><div class="sec-head"><h2>Pažiūrėti, ką ji daro</h2><p><strong></strong></p></div><div class="galeria"><button type="button" class="video-facade" aria-label="Pažiūrėti, ką ji daro — YouTube"><img src="/assets/video.svg" alt="Rutivo" width="880" height="495" loading="lazy"><span class="play"><i><svg width="30" height="30" viewBox="0 0 24 24" fill="#04121f" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></i>Pažiūrėti, ką ji daro</span></button><div class="capturas"><figure><img src="/assets/cap-mapa.svg" alt="Rutivo — Transporto priemonės tiesiogiai" width="480" height="853" loading="lazy"><figcaption>Transporto priemonės tiesiogiai</figcaption></figure><figure><img src="/assets/cap-rutas.svg" alt="Rutivo — Nuo durų iki durų, taip pat lėktuvu" width="480" height="853" loading="lazy"><figcaption>Nuo durų iki durų, taip pat lėktuvu</figcaption></figure><figure><img src="/assets/cap-aviones.svg" alt="Rutivo — Nuo durų iki durų, taip pat lėktuvu" width="480" height="853" loading="lazy"><figcaption>Nuo durų iki durų, taip pat lėktuvu</figcaption></figure><figure><img src="/assets/cap-parada.svg" alt="Rutivo — Transporto priemonės tiesiogiai" width="480" height="853" loading="lazy"><figcaption>Transporto priemonės tiesiogiai</figcaption></figure><figure><img src="/assets/cap-singular.svg" alt="Rutivo — Metro, įvertinamas pagal tvarkaraštį" width="480" height="853" loading="lazy"><figcaption>Metro, įvertinamas pagal tvarkaraštį</figcaption></figure></div></div></section>
   <section id="funciones" class="reveal">
     <div class="sec-head">
@@ -542,605 +495,7 @@
   <span class="btn btn-pronto" aria-disabled="true">Netrukus „Google Play“</span>
 </div>
 
-<script>
-(function(){
-  "use strict";
-  /* Planeta ligero y defensivo (2026-12-13, tras «se pone a temblar y se cierra»):
-     - El canvas se dimensiona UNA vez; solo se redimensiona si cambia el ANCHO
-       (girar el móvil). Los cambios de alto de la barra del navegador se ignoran:
-       nada de reasignar el canvas en cascada, que era el temblor.
-     - DPR 1 en móvil, puntos reducidos y precalculados, sin shadowBlur,
-       fps limitados, pausa al hacer scroll / salir de pantalla / ocultar la página.
-     - Si el dispositivo va justo (dibujo lento sostenido) o algo falla,
-       planeta estático o fondo degradado: la vista nunca se cierra. */
-  var hero = document.getElementById('hero');
-  var canvas = document.getElementById('planeta');
-  var btnPausa = document.getElementById('btnPausa');
-  var textoPausa = document.getElementById('textoPausa');
-  var iconoPausa = document.getElementById('iconoPausa');
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var isMobile = window.innerWidth <= 760;
-  var weakDevice = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) ||
-                   (navigator.deviceMemory && navigator.deviceMemory <= 2) ||
-                   (navigator.connection && navigator.connection.saveData);
-  var FRAME_MS = isMobile ? 50 : 33;          /* 20 fps en móvil, 30 en escritorio */
-  var DRAW_BUDGET_MS = isMobile ? 24 : 18;    /* si dibujar cuesta más, degradar */
 
-  /* ---------- Continentes esquemáticos (lon, lat), para el planeta de puntos ---------- */
-  var LAND = [
-    [[-168,66],[-140,70],[-125,71],[-110,68],[-95,69],[-85,66],[-80,73],[-75,72],[-68,58],[-55,52],[-60,46],[-70,44],[-74,40],[-76,35],[-80,32],[-81,26],[-84,30],[-89,29],[-94,29],[-97,26],[-97,22],[-94,18],[-90,21],[-87,21],[-88,16],[-83,9],[-79,9],[-83,15],[-87,13],[-92,15],[-97,16],[-102,18],[-105,20],[-110,24],[-114,29],[-117,33],[-122,37],[-124,42],[-124,48],[-130,54],[-140,60],[-152,60],[-162,61]],
-    [[-45,60],[-30,68],[-22,70],[-25,76],[-35,80],[-55,76],[-58,68],[-53,62]],
-    [[-79,9],[-72,12],[-64,10],[-52,5],[-50,0],[-44,-3],[-35,-8],[-39,-13],[-40,-22],[-48,-26],[-52,-33],[-58,-39],[-62,-41],[-65,-45],[-67,-50],[-69,-54],[-71,-54],[-74,-50],[-73,-44],[-72,-37],[-70,-30],[-70,-20],[-75,-15],[-77,-12],[-80,-5],[-80,1],[-77,4]],
-    [[-9,37],[-9,43],[-2,44],[-1,46],[-5,48],[0,49],[2,51],[5,53],[8,54],[8,57],[10,59],[5,59],[5,62],[10,64],[14,67],[18,69],[25,71],[31,70],[40,67],[45,68],[40,60],[32,55],[28,50],[30,46],[28,41],[23,40],[23,36],[21,38],[19,42],[14,45],[7,44],[3,42],[0,39],[-2,37]],
-    [[8,44],[12,44],[14,42],[16,40],[18,40],[16,38],[15,38],[16,39],[14,41],[11,43]],
-    [[-5,50],[-3,53],[-5,55],[-3,58],[-1,57],[0,53],[1,51]],
-    [[-10,52],[-6,52],[-6,55],[-10,54]],
-    [[-6,35],[10,37],[11,34],[20,32],[30,31],[35,28],[38,22],[40,15],[43,12],[48,11],[51,12],[48,5],[42,-2],[40,-10],[39,-18],[35,-24],[32,-29],[27,-34],[20,-35],[17,-32],[14,-22],[12,-15],[13,-10],[9,-1],[9,4],[4,6],[-2,5],[-8,5],[-13,8],[-17,15],[-16,21],[-15,27],[-10,31]],
-    [[44,-12],[50,-16],[47,-24],[45,-25],[43,-18]],
-    [[27,37],[30,41],[36,42],[41,41],[48,42],[40,67],[50,69],[66,69],[80,73],[95,76],[110,74],[125,72],[140,72],[155,70],[170,66],[178,65],[170,60],[162,56],[156,51],[142,50],[141,45],[132,43],[130,38],[126,38],[122,37],[120,34],[121,29],[118,25],[110,20],[108,14],[109,11],[104,8],[100,6],[98,9],[97,15],[93,17],[91,22],[87,21],[80,15],[77,8],[73,16],[72,20],[66,25],[61,25],[57,27],[51,28],[48,30],[39,36],[36,36]],
-    [[35,28],[39,21],[43,12],[45,12],[52,15],[55,17],[59,22],[57,26],[50,29],[48,30],[42,32],[36,36]],
-    [[130,31],[133,34],[137,35],[140,36],[141,40],[142,44],[140,44],[139,38],[135,34],[131,33]],
-    [[95,5],[100,0],[104,-3],[106,-6],[102,-4],[97,2]],
-    [[109,1],[113,4],[117,6],[119,1],[117,-3],[110,-3]],
-    [[131,-1],[136,-2],[141,-3],[146,-6],[150,-9],[147,-9],[142,-8],[136,-4],[132,-3]],
-    [[113,-22],[114,-28],[115,-34],[118,-35],[124,-33],[130,-32],[136,-35],[140,-38],[145,-38],[150,-37],[153,-32],[153,-27],[151,-24],[149,-20],[146,-19],[143,-15],[142,-11],[141,-13],[141,-17],[136,-15],[135,-12],[132,-11],[126,-14],[122,-17],[118,-20]],
-    [[167,-45],[172,-41],[174,-37],[178,-37],[176,-40],[174,-42],[169,-46]]
-  ];
-
-  function inPolygon(lon, lat, poly){
-    var inside = false;
-    for (var i = 0, j = poly.length - 1; i < poly.length; j = i++){
-      var xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1];
-      if (((yi > lat) !== (yj > lat)) && (lon < (xj - xi) * (lat - yi) / (yj - yi) + xi)) inside = !inside;
-    }
-    return inside;
-  }
-  function isLand(lon, lat){
-    for (var i = 0; i < LAND.length; i++) if (inPolygon(lon, lat, LAND[i])) return true;
-    return false;
-  }
-
-  var DEG = Math.PI / 180;
-  var TILT = 14 * DEG, COS_T = Math.cos(TILT), SIN_T = Math.sin(TILT);
-  var centerLon = 10;           /* Europa y África de frente al abrir */
-  var simTime = 0;
-
-  function vec(lon, lat){
-    var la = lat * DEG, lo = lon * DEG;
-    return [Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)];
-  }
-
-  /* Puntos de tierra precalculados una sola vez como vectores unitarios,
-     ordenados por color para pintar con 3 cambios de relleno por fotograma.
-     Móvil: paso 3,4° (~900 puntos, antes ~2.034 con arco propio cada uno). */
-  var DOT_COLORS = ['#35a3c9', '#4db8dd', '#7dd3fc'];
-  var landDots = [];
-  (function buildDots(){
-    var step = isMobile ? 3.4 : 1.9;
-    for (var lat = -56; lat <= 83; lat += step){
-      var lonStep = step / Math.max(0.28, Math.cos(lat * DEG));
-      for (var lon = -180; lon < 180; lon += lonStep){
-        if (isLand(lon, lat)){
-          var shade = ((Math.sin(lon * 12.9898 + lat * 78.233) * 43758.5453) % 1 + 1) % 1;
-          var v = vec(lon, lat);
-          landDots.push({ v: v, c: shade > 0.72 ? 2 : (shade > 0.4 ? 1 : 0) });
-        }
-      }
-    }
-    landDots.sort(function(a, b){ return a.c - b.c; });
-  })();
-
-  /* Retícula precalculada */
-  var graticule = [];
-  (function buildGraticule(){
-    var lon, lat, line;
-    for (lon = -180; lon < 180; lon += 30){
-      line = [];
-      for (lat = -80; lat <= 80; lat += 5) line.push(vec(lon, lat));
-      graticule.push(line);
-    }
-    for (lat = -60; lat <= 60; lat += 30){
-      line = [];
-      for (lon = -180; lon <= 180; lon += 5) line.push(vec(lon, lat));
-      graticule.push(line);
-    }
-  })();
-
-  /* ---------- Ciudades y vuelos simulados ---------- */
-  var CITIES = {
-    madrid:    { name:'Madrid',          lon:-3.7,  lat:40.4, label:true },
-    barcelona: { name:'Barcelona',       lon:2.2,   lat:41.4 },
-    lisboa:    { name:'Lisboa',          lon:-9.1,  lat:38.7 },
-    paris:     { name:'París',           lon:2.35,  lat:48.9, label:true },
-    londres:   { name:'Londres',         lon:-0.1,  lat:51.5, label:true },
-    roma:      { name:'Roma',            lon:12.5,  lat:41.9 },
-    berlin:    { name:'Berlín',          lon:13.4,  lat:52.5 },
-    estambul:  { name:'Estambul',        lon:29.0,  lat:41.0 },
-    cairo:     { name:'El Cairo',        lon:31.2,  lat:30.0, label:true },
-    lagos:     { name:'Lagos',           lon:3.4,   lat:6.5 },
-    dubai:     { name:'Dubái',           lon:55.3,  lat:25.2, label:true },
-    delhi:     { name:'Delhi',           lon:77.2,  lat:28.6 },
-    bangkok:   { name:'Bangkok',         lon:100.5, lat:13.8 },
-    tokio:     { name:'Tokio',           lon:139.7, lat:35.7, label:true },
-    sidney:    { name:'Sídney',          lon:151.2, lat:-33.9, label:true },
-    nuevayork: { name:'Nueva York',      lon:-74.0, lat:40.7, label:true },
-    mexico:    { name:'Ciudad de México',lon:-99.1, lat:19.4 },
-    bogota:    { name:'Bogotá',          lon:-74.1, lat:4.7,  label:true },
-    saopaulo:  { name:'São Paulo',       lon:-46.6, lat:-23.5, label:true }
-  };
-  var ALL_FLIGHTS = [
-    ['madrid','nuevayork', 0.10, 26], ['madrid','bogota', 0.55, 34],
-    ['saopaulo','madrid', 0.30, 30], ['londres','dubai', 0.45, 22],
-    ['paris','tokio', 0.15, 38],     ['cairo','delhi', 0.65, 20],
-    ['madrid','roma', 0.35, 14],     ['barcelona','berlin', 0.75, 12],
-    ['dubai','bangkok', 0.25, 24],   ['sidney','tokio', 0.50, 28],
-    ['mexico','madrid', 0.85, 32],   ['lisboa','nuevayork', 0.65, 27],
-    ['estambul','madrid', 0.05, 16], ['lagos','londres', 0.40, 24]
-  ];
-  /* En móvil, 8 vuelos bastan para el mismo efecto con la mitad de trazos */
-  var FLIGHTS = isMobile
-    ? [ALL_FLIGHTS[0], ALL_FLIGHTS[1], ALL_FLIGHTS[3], ALL_FLIGHTS[4],
-       ALL_FLIGHTS[6], ALL_FLIGHTS[9], ALL_FLIGHTS[10], ALL_FLIGHTS[12]]
-    : ALL_FLIGHTS;
-  var SEG = isMobile ? 16 : 24;
-
-  function slerp(a, b, t){
-    var dot = Math.max(-1, Math.min(1, a[0]*b[0] + a[1]*b[1] + a[2]*b[2]));
-    var ang = Math.acos(dot);
-    if (ang < 0.0001) return a.slice();
-    var sa = Math.sin((1 - t) * ang) / Math.sin(ang);
-    var sb = Math.sin(t * ang) / Math.sin(ang);
-    return [a[0]*sa + b[0]*sb, a[1]*sa + b[1]*sb, a[2]*sa + b[2]*sb];
-  }
-  /* Arcos precalculados una vez: por fotograma solo se proyectan */
-  var flightData = FLIGHTS.map(function(f){
-    var a = CITIES[f[0]], b = CITIES[f[1]];
-    var va = vec(a.lon, a.lat), vb = vec(b.lon, b.lat), pts = [];
-    for (var s = 0; s <= SEG; s++){
-      var tt = s / SEG;
-      pts.push({ v: slerp(va, vb, tt), alt: Math.sin(Math.PI * tt) * 0.16 });
-    }
-    return { pts: pts, offset: f[2], period: f[3] };
-  });
-  var cityList = Object.keys(CITIES).map(function(key){
-    var c = CITIES[key];
-    return { name: c.name, label: !!c.label, madrid: key === 'madrid', v: vec(c.lon, c.lat) };
-  });
-
-  var RHOMBI = [
-    { label:'1',  color:'#009bd8', ink:'#ffffff' },
-    { label:'2',  color:'#e2001a', ink:'#ffffff' },
-    { label:'5',  color:'#009a44', ink:'#ffffff' },
-    { label:'7',  color:'#7a3b8f', ink:'#ffffff' },
-    { label:'27', color:'#0057a8', ink:'#ffffff' },
-    { label:'C1', color:'#c8102e', ink:'#ffffff' },
-    { label:'3',  color:'#f2c200', ink:'#0b1526' }
-  ];
-
-  var stars = [];
-  (function buildStars(){
-    var seed = 1234567, n = isMobile ? 60 : 140;
-    function rnd(){ seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
-    for (var i = 0; i < n; i++) stars.push({ x: rnd(), y: rnd(), r: 0.6 + rnd() * 1.1, a: 0.25 + rnd() * 0.65 });
-  })();
-
-  /* ---------- Lienzo: tamaño fijo, sin reaccionar a la barra del navegador ---------- */
-  var ctx = canvas.getContext('2d');
-  var W = 0, H = 0, sizedW = 0;
-  var glowGrad = null, oceanGrad = null, shadeGrad = null;
-
-  function view(){
-    if (W > 760) return { cx: W * 0.69, cy: H * 0.5, r: Math.min(H * 0.42, W * 0.295) };
-    return { cx: W * 0.5, cy: Math.min(H * 0.26, 300), r: Math.min(W * 0.42, 210) };
-  }
-  function cacheGradients(){
-    var v = view();
-    glowGrad = ctx.createRadialGradient(v.cx, v.cy, v.r * 0.92, v.cx, v.cy, v.r * 1.22);
-    glowGrad.addColorStop(0, 'rgba(56,189,248,.34)');
-    glowGrad.addColorStop(0.55, 'rgba(56,189,248,.12)');
-    glowGrad.addColorStop(1, 'rgba(56,189,248,0)');
-    oceanGrad = ctx.createRadialGradient(
-      v.cx - v.r * 0.38, v.cy - v.r * 0.42, v.r * 0.1, v.cx, v.cy, v.r * 1.05);
-    oceanGrad.addColorStop(0, '#1d527f');
-    oceanGrad.addColorStop(0.55, '#123a5e');
-    oceanGrad.addColorStop(1, '#081c33');
-    shadeGrad = ctx.createRadialGradient(
-      v.cx - v.r * 0.45, v.cy - v.r * 0.5, v.r * 0.55, v.cx, v.cy, v.r * 1.02);
-    shadeGrad.addColorStop(0, 'rgba(3,10,22,0)');
-    shadeGrad.addColorStop(0.78, 'rgba(3,10,22,.08)');
-    shadeGrad.addColorStop(1, 'rgba(3,10,22,.5)');
-  }
-  function sizeCanvas(force){
-    var rect = hero.getBoundingClientRect();
-    var w = Math.round(rect.width);
-    /* Solo el ancho manda: si solo cambia el alto (barra de URL que se
-       oculta/muestra al hacer scroll), no se toca el canvas. */
-    if (!force && Math.abs(w - sizedW) < 2) return;
-    sizedW = w;
-    W = Math.max(1, w);
-    H = Math.max(1, Math.round(rect.height));
-    var dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
-    if (W * H * dpr * dpr > 2200000) dpr = Math.sqrt(2200000 / (W * H));
-    canvas.width = Math.round(W * dpr);
-    canvas.height = Math.round(H * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    cacheGradients();
-    safeDraw();
-  }
-
-  /* Proyección con la rotación ya calculada (cosC/sinC por fotograma) */
-  var cosC = 1, sinC = 0;
-  function projectVec(v, view, alt, out){
-    var x = v[0] * cosC - v[2] * sinC;
-    var z = v[0] * sinC + v[2] * cosC;
-    var y2 = v[1] * COS_T - z * SIN_T;
-    var k = view.r * (1 + (alt || 0));
-    out.x = view.cx + x * k;
-    out.y = view.cy - y2 * k;
-    out.z = v[1] * SIN_T + z * COS_T;
-    return out;
-  }
-
-  function drawRhombus(x, y, size, item, alpha, bob){
-    ctx.save();
-    ctx.globalAlpha = alpha;
-    ctx.translate(x, y + bob);
-    /* Sombra barata: copia oscura desplazada, sin shadowBlur (carísimo en GPU móvil) */
-    ctx.save();
-    ctx.translate(0, 5);
-    ctx.rotate(Math.PI / 4);
-    var s = size / 2, rad = size * 0.2;
-    ctx.beginPath();
-    ctx.moveTo(-s + rad, -s);
-    ctx.arcTo(s, -s, s, s, rad); ctx.arcTo(s, s, -s, s, rad);
-    ctx.arcTo(-s, s, -s, -s, rad); ctx.arcTo(-s, -s, s, -s, rad);
-    ctx.closePath();
-    ctx.fillStyle = 'rgba(2,8,18,.45)';
-    ctx.fill();
-    ctx.restore();
-    ctx.rotate(Math.PI / 4);
-    ctx.beginPath();
-    ctx.moveTo(-s + rad, -s);
-    ctx.arcTo(s, -s, s, s, rad); ctx.arcTo(s, s, -s, s, rad);
-    ctx.arcTo(-s, s, -s, -s, rad); ctx.arcTo(-s, -s, s, -s, rad);
-    ctx.closePath();
-    ctx.fillStyle = item.color;
-    ctx.fill();
-    ctx.lineWidth = Math.max(1.6, size * 0.07);
-    ctx.strokeStyle = '#ffffff';
-    ctx.stroke();
-    ctx.rotate(-Math.PI / 4);
-    ctx.fillStyle = item.ink;
-    ctx.font = '800 ' + Math.round(size * 0.42) + 'px system-ui, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(item.label, 0, 1);
-    ctx.restore();
-  }
-
-  function drawPlane(x, y, angle, scale, alpha){
-    ctx.save();
-    ctx.globalAlpha = alpha;
-    ctx.translate(x, y);
-    ctx.rotate(angle);
-    ctx.scale(scale, scale);
-    ctx.beginPath();
-    ctx.moveTo(0, -13);
-    ctx.lineTo(2.6, -2); ctx.lineTo(12, 4.5); ctx.lineTo(12, 7.5);
-    ctx.lineTo(2.6, 4.5); ctx.lineTo(2.6, 10); ctx.lineTo(5.5, 13.5);
-    ctx.lineTo(5.5, 15.5); ctx.lineTo(0, 14); ctx.lineTo(-5.5, 15.5);
-    ctx.lineTo(-5.5, 13.5); ctx.lineTo(-2.6, 10); ctx.lineTo(-2.6, 4.5);
-    ctx.lineTo(-12, 7.5); ctx.lineTo(-12, 4.5); ctx.lineTo(-2.6, -2);
-    ctx.closePath();
-    ctx.fillStyle = '#ffffff';
-    ctx.fill();
-    ctx.lineWidth = 1.1;
-    ctx.strokeStyle = '#0b4a5e';
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  function orbitPoint(view, angle){
-    var rx = view.r * 1.24, ry = view.r * 0.42;
-    var x = Math.cos(angle) * rx;
-    var y = Math.sin(angle) * ry;
-    var tilt = -0.32;
-    return {
-      x: view.cx + x * Math.cos(tilt) - y * Math.sin(tilt),
-      y: view.cy + x * Math.sin(tilt) + y * Math.cos(tilt),
-      z: Math.sin(angle)
-    };
-  }
-
-  var P = { x: 0, y: 0, z: 0 }, P2 = { x: 0, y: 0, z: 0 };
-  function draw(){
-    if (!W || !H) return;
-    var v = view();
-    cosC = Math.cos(centerLon * DEG);
-    sinC = Math.sin(centerLon * DEG);
-    ctx.clearRect(0, 0, W, H);
-
-    ctx.fillStyle = '#cfe6f7';
-    for (var i = 0; i < stars.length; i++){
-      var st = stars[i];
-      ctx.globalAlpha = st.a;
-      ctx.fillRect(st.x * W, st.y * H, st.r, st.r);
-    }
-    ctx.globalAlpha = 1;
-
-    var orbitSpeed = simTime * 0.07;
-    var rhombi = RHOMBI.map(function(item, idx){
-      var ang = orbitSpeed + idx * (Math.PI * 2 / RHOMBI.length);
-      return { item: item, p: orbitPoint(v, ang), idx: idx };
-    });
-    rhombi.forEach(function(rb){
-      if (rb.p.z < 0){
-        var size = Math.max(20, v.r * 0.085) * (0.8 + 0.2 * (rb.p.z + 1) / 2);
-        drawRhombus(rb.p.x, rb.p.y, size, rb.item, 0.45, Math.sin(simTime * 0.9 + rb.idx * 1.7) * 3);
-      }
-    });
-
-    ctx.fillStyle = glowGrad;
-    ctx.beginPath();
-    ctx.arc(v.cx, v.cy, v.r * 1.22, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = oceanGrad;
-    ctx.beginPath();
-    ctx.arc(v.cx, v.cy, v.r, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(v.cx, v.cy, v.r, 0, Math.PI * 2);
-    ctx.clip();
-
-    ctx.strokeStyle = 'rgba(148,197,255,.13)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    for (var g = 0; g < graticule.length; g++){
-      var line = graticule[g], started = false;
-      for (var q = 0; q < line.length; q++){
-        projectVec(line[q], v, 0, P);
-        if (P.z > 0){
-          if (!started){ ctx.moveTo(P.x, P.y); started = true; }
-          else ctx.lineTo(P.x, P.y);
-        } else started = false;
-      }
-    }
-    ctx.stroke();
-
-    /* Continentes: rectángulos pequeños agrupados por color */
-    var dotD = Math.max(2.1, v.r * 0.0124);
-    var currentColor = -1;
-    ctx.globalAlpha = 0.92;
-    for (var d = 0; d < landDots.length; d++){
-      var dot = landDots[d];
-      projectVec(dot.v, v, 0, P);
-      if (P.z <= 0.02) continue;
-      if (dot.c !== currentColor){ currentColor = dot.c; ctx.fillStyle = DOT_COLORS[currentColor]; }
-      var size = dotD * (0.55 + 0.5 * Math.min(1, P.z * 2.4));
-      ctx.fillRect(P.x - size / 2, P.y - size / 2, size, size);
-    }
-    ctx.globalAlpha = 1;
-
-    ctx.fillStyle = shadeGrad;
-    ctx.fillRect(v.cx - v.r, v.cy - v.r, v.r * 2, v.r * 2);
-    ctx.restore();
-
-    ctx.strokeStyle = 'rgba(125,211,252,.55)';
-    ctx.lineWidth = 1.4;
-    ctx.beginPath();
-    ctx.arc(v.cx, v.cy, v.r, 0, Math.PI * 2);
-    ctx.stroke();
-
-    /* Vuelos: arco completo tenue + estela brillante, 2 trazos por vuelo */
-    ctx.lineCap = 'round';
-    flightData.forEach(function(fl){
-      var t = ((simTime / fl.period) + fl.offset) % 1;
-      var head = Math.floor(t * SEG);
-      var pass, started;
-      for (pass = 0; pass < 2; pass++){
-        ctx.strokeStyle = pass === 0 ? 'rgba(103,232,249,.14)' : 'rgba(103,232,249,.65)';
-        ctx.lineWidth = pass === 0 ? 1.3 : 2.1;
-        ctx.beginPath();
-        started = false;
-        var upto = pass === 0 ? SEG : head;
-        for (var s = 0; s <= upto; s++){
-          projectVec(fl.pts[s].v, v, fl.pts[s].alt, P);
-          if (P.z > -0.06){
-            if (!started){ ctx.moveTo(P.x, P.y); started = true; }
-            else ctx.lineTo(P.x, P.y);
-          } else started = false;
-        }
-        ctx.stroke();
-      }
-      var idx = Math.min(SEG, head), nxt = Math.min(SEG, idx + 1);
-      projectVec(fl.pts[idx].v, v, fl.pts[idx].alt, P);
-      projectVec(fl.pts[nxt].v, v, fl.pts[nxt].alt, P2);
-      if (P.z > -0.02){
-        var alpha = Math.max(0, Math.min(1, (P.z + 0.02) / 0.18));
-        var ang = Math.atan2(P2.y - P.y, P2.x - P.x) + Math.PI / 2;
-        drawPlane(P.x, P.y, ang, Math.max(0.62, v.r / 340), alpha);
-      }
-    });
-
-    cityList.forEach(function(city){
-      projectVec(city.v, v, 0, P);
-      if (P.z <= 0.04) return;
-      var alpha = Math.min(1, P.z * 2.2);
-      ctx.globalAlpha = alpha * 0.35;
-      ctx.fillStyle = city.madrid ? '#ffb020' : '#67e8f9';
-      ctx.beginPath();
-      ctx.arc(P.x, P.y, city.madrid ? 9 : 6.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.globalAlpha = alpha;
-      ctx.fillStyle = city.madrid ? '#ffd166' : '#e0f7ff';
-      ctx.beginPath();
-      ctx.arc(P.x, P.y, city.madrid ? 3.1 : 2.2, 0, Math.PI * 2);
-      ctx.fill();
-      if (city.label && P.z > 0.42){
-        ctx.globalAlpha = alpha * 0.92;
-        ctx.font = '700 11px system-ui, sans-serif';
-        ctx.textAlign = 'left';
-        ctx.textBaseline = 'middle';
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = 'rgba(5,16,30,.75)';
-        ctx.strokeText(city.name, P.x + 7, P.y - 1);
-        ctx.fillStyle = '#eaf6ff';
-        ctx.fillText(city.name, P.x + 7, P.y - 1);
-      }
-      ctx.globalAlpha = 1;
-    });
-
-    rhombi.forEach(function(rb){
-      if (rb.p.z >= 0){
-        var size = Math.max(22, v.r * 0.09) * (0.9 + 0.22 * rb.p.z);
-        drawRhombus(rb.p.x, rb.p.y, size, rb.item, 0.96, Math.sin(simTime * 0.9 + rb.idx * 1.7) * 3.5);
-      }
-    });
-  }
-
-  /* ---------- Animación: pausa total fuera del héroe, al hacer scroll y al ocultar ---------- */
-  var userPaused = reduceMotion || weakDevice;
-  var heroVisible = true;
-  var scrolling = false;
-  var rafId = null;
-  var lastTs = 0, lastDraw = 0;
-  var dragging = false;
-  var drawnFrames = 0, slowFrames = 0;
-
-  function stopLoop(){
-    if (rafId !== null){ cancelAnimationFrame(rafId); rafId = null; }
-  }
-  function safeDraw(){
-    try { draw(); return true; }
-    catch (e){
-      /* Si algo falla, fondo degradado bonito y contenido legible: nunca se cierra */
-      stopLoop();
-      userPaused = true;
-      canvas.style.display = 'none';
-      updatePauseButton();
-      return false;
-    }
-  }
-  function updatePauseButton(){
-    btnPausa.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
-    textoPausa.textContent = userPaused ? 'Tęsti sukimą' : 'Pristabdyti sukimą';
-    iconoPausa.innerHTML = userPaused
-      ? '<path d="M7 4l13 8-13 8z"/>'
-      : '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
-  }
-  function degradeToStatic(){
-    /* Dispositivo justo: planeta estático, todo lo demás igual */
-    userPaused = true;
-    stopLoop();
-    updatePauseButton();
-    safeDraw();
-  }
-  function frame(ts){
-    rafId = null;
-    if (userPaused || !heroVisible || scrolling || document.hidden) return;
-    if (ts - lastDraw < FRAME_MS){ rafId = requestAnimationFrame(frame); return; }
-    lastDraw = ts;
-    var dt = Math.min(0.05, (ts - lastTs) / 1000 || 0);
-    lastTs = ts;
-    if (!dragging){
-      simTime += dt;
-      centerLon = (centerLon + dt * 1.6) % 360;
-    }
-    var t0 = performance.now();
-    if (!safeDraw()) return;
-    var cost = performance.now() - t0;
-    drawnFrames++;
-    if (cost > DRAW_BUDGET_MS) slowFrames++;
-    if (drawnFrames >= 60){
-      if (slowFrames > drawnFrames * 0.5){ degradeToStatic(); return; }
-      drawnFrames = 0; slowFrames = 0;
-    }
-    rafId = requestAnimationFrame(frame);
-  }
-  function kick(){
-    if (rafId === null && !userPaused && heroVisible && !scrolling && !document.hidden){
-      lastTs = performance.now();
-      lastDraw = 0;
-      rafId = requestAnimationFrame(frame);
-    }
-  }
-  btnPausa.addEventListener('click', function(){
-    userPaused = !userPaused;
-    drawnFrames = 0; slowFrames = 0;
-    updatePauseButton();
-    if (userPaused){ stopLoop(); safeDraw(); } else kick();
-  });
-  document.addEventListener('visibilitychange', function(){
-    if (document.hidden) stopLoop(); else kick();
-  });
-  if ('IntersectionObserver' in window){
-    new IntersectionObserver(function(entries){
-      heroVisible = entries[0].isIntersecting;
-      if (heroVisible) kick(); else stopLoop();
-    }, { threshold: 0.02 }).observe(hero);
-  }
-  /* Pausa mientras se hace scroll: la animación nunca compite con el desplazamiento */
-  var scrollTimer = null;
-  window.addEventListener('scroll', function(){
-    scrolling = true;
-    stopLoop();
-    clearTimeout(scrollTimer);
-    scrollTimer = setTimeout(function(){ scrolling = false; kick(); }, 180);
-  }, { passive: true });
-
-  /* Arrastrar para girar, con el redibujo limitado a un fotograma */
-  var dragX = 0, dragRaf = null;
-  canvas.addEventListener('pointerdown', function(ev){
-    dragging = true;
-    dragX = ev.clientX;
-    try { canvas.setPointerCapture(ev.pointerId); } catch (e) {}
-  });
-  canvas.addEventListener('pointermove', function(ev){
-    if (!dragging) return;
-    var dx = ev.clientX - dragX;
-    dragX = ev.clientX;
-    centerLon = (centerLon - dx * 0.22) % 360;
-    if (userPaused && dragRaf === null){
-      dragRaf = requestAnimationFrame(function(){ dragRaf = null; safeDraw(); });
-    }
-  });
-  function endDrag(){ dragging = false; kick(); }
-  canvas.addEventListener('pointerup', endDrag);
-  canvas.addEventListener('pointercancel', endDrag);
-
-  /* Solo resize de ventana, con espera larga y filtro por ancho (ver sizeCanvas).
-     Sin ResizeObserver ni orientationchange: eran la cascada que hacía temblar. */
-  var resizeTimer = null;
-  window.addEventListener('resize', function(){
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function(){ sizeCanvas(false); kick(); }, 250);
-  });
-
-  try {
-    updatePauseButton();
-    sizeCanvas(true);   /* un único dimensionado y primer pintado inmediato */
-    kick();
-  } catch (e) {
-    canvas.style.display = 'none';
-  }
-
-  /* Inclinación ligera de tarjetas al pasar el ratón (solo puntero fino) */
-  if (!reduceMotion && window.matchMedia('(pointer: fine)').matches){
-    document.querySelectorAll('.tilt').forEach(function(card){
-      card.addEventListener('pointermove', function(ev){
-        var r = card.getBoundingClientRect();
-        var x = (ev.clientX - r.left) / r.width - 0.5;
-        var y = (ev.clientY - r.top) / r.height - 0.5;
-        card.style.transform = 'rotateY(' + (x * 5) + 'deg) rotateX(' + (-y * 5) + 'deg) translateY(-2px)';
-      });
-      card.addEventListener('pointerleave', function(){ card.style.transform = ''; });
-    });
-  }
-})();
-</script>
 <!-- langpick: desplegable de idioma -->
 <style>
 /* Selector en flujo dentro del héroe: reserva su hueco, no flota sobre nada */
@@ -1163,7 +518,6 @@
 @media (max-width:760px){
   .hero-top{gap:8px}
   .langpick{order:3;margin-inline-start:auto}
-  .planeta-controls{order:4;margin-left:0!important;margin-inline-start:0}
   .langpick-btn{font-size:.85rem;padding:8px 11px;min-height:40px}
 }
 @media (max-width:430px){.chip-vivo{display:none}}
@@ -1212,7 +566,7 @@
     });
     var empty=document.createElement('div');empty.className='langpick-empty';empty.hidden=true;empty.textContent='\u2014';
     panel.appendChild(search);panel.appendChild(ul);panel.appendChild(empty);
-    wrap.appendChild(btn);wrap.appendChild(panel);var top=document.querySelector('.hero-top');var controls=top?top.querySelector('.planeta-controls'):null;if(top&&controls)top.insertBefore(wrap,controls);else if(top)top.appendChild(wrap);else document.body.appendChild(wrap);
+    wrap.appendChild(btn);wrap.appendChild(panel);var top=document.querySelector('.hero-top');if(top)top.appendChild(wrap);else document.body.appendChild(wrap);
     function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
     function close(){wrap.classList.remove('open');btn.setAttribute('aria-expanded','false');}
     function filter(q){
