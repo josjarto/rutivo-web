@@ -1,0 +1,9 @@
+{
+ "release": "2026-11-18.0",
+ "cell": 0.05,
+ "cells": 259,
+ "places": 552713,
+ "coverage": "15 primeras ciudades Rutivo de España y primera ciudad de 15 países europeos (celdas 3x3); mecanismo mundial por celdas, ampliable",
+ "license": "CDLA Permissive 2.0 / Apache 2.0 (Overture Maps Foundation)",
+ "note": "Sin horarios ni apertura garantizados"
+}
