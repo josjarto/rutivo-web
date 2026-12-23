@@ -4,10 +4,10 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Política de privacidad · Rutivo</title>
-<meta name="description" content="Política de privacidad de Rutivo, app de transporte público en vivo: sin cuentas obligatorias, sin publicidad, sin servidores propios." />
+<meta name="description" content="Política de privacidad de Rutivo: sin cuenta obligatoria ni publicidad, conteos de uso solo con aceptación expresa y medición web agregada sin cookies." />
 <meta name="robots" content="index,follow" />
 <meta name="theme-color" content="#0b1220" />
-<link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><text y='.9em' font-size='90'>🚌</text></svg>" />
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml" />
 <style>
   :root {
     --bg: #f7f8fa; --panel: #ffffff; --ink: #101828; --muted: #5b6472;
@@ -61,8 +61,8 @@
     <div class="brand"><span class="dot" aria-hidden="true"></span> Rutivo</div>
     <h1>Política de privacidad</h1>
     <p class="meta">
-      <strong>Última actualización:</strong> 12 de diciembre de 2026 ·
-      <strong>Responsable:</strong> proyecto Rutivo (código abierto, sin ánimo de lucro) ·
+      <strong>Última actualización:</strong> 23 de diciembre de 2026 ·
+      <strong>Responsable:</strong> proyecto Rutivo (código abierto) ·
       <strong>Contacto:</strong> <a href="mailto:privacidad@rutivo.eu">privacidad@rutivo.eu</a> ·
       <a href="privacy.html">English</a>
     </p>
@@ -70,10 +70,12 @@
 
   <div class="card">
     <div class="lead">
-      <p><strong>Resumen.</strong> Rutivo no crea perfiles publicitarios, no usa analítica de terceros y no exige una
-      cuenta. Solo envía conteos agregados anónimos de uso por ciudad y día, desactivables
-      en Perfil → Privacidad. Todo lo que guardas (favoritos, historial, avisos programados,
-      mapas descargados) permanece en tu dispositivo.</p>
+      <p><strong>Resumen.</strong> Rutivo no crea perfiles publicitarios y no exige una cuenta.
+      En la app no hay analítica de terceros: los conteos agregados de uso por ciudad y día son
+      <strong>opt-in</strong>, están apagados por defecto y solo se activan con tu aceptación expresa
+      en la guía inicial o en Perfil → Privacidad. En la web, rutivo.eu mide visitas agregadas con
+      GoatCounter, sin cookies ni identificadores únicos (sección 11). Todo lo que guardas
+      (favoritos, historial, avisos programados, mapas descargados) permanece en tu dispositivo.</p>
     </div>
 
     <h2>1. Datos que se tratan y dónde</h2>
@@ -85,8 +87,8 @@
         <tr>
           <td>Ubicación precisa o aproximada</td>
           <td>Mostrarte en el mapa, calcular rutas y guiarte</td>
-          <td>Solo en memoria del dispositivo (última posición, para arrancar más rápido)</td>
-          <td>Al servicio de rutas, únicamente como punto de origen cuando pulsas «Buscar rutas»</td>
+          <td>Última posición guardada en el dispositivo hasta borrar datos (para arrancar donde estabas); sin historial</td>
+          <td>Zona visible o coordenadas redondeadas a rutas, paradas cercanas, tiempo, tráfico, taxi y feeds de vehículos que consultas</td>
         </tr>
         <tr>
           <td>Búsquedas e historial</td>
@@ -122,7 +124,11 @@
           <td>Conteos anónimos de uso (aperturas, salidas consultadas, rutas iniciadas, incidencias vistas, por ciudad y día)</td>
           <td>Mostrar a ayuntamientos y operadores que Rutivo se usa en su ciudad</td>
           <td>Almacenamiento local hasta el envío diario</td>
-          <td>A rutivo.eu/api/counts, que solo suma los agregados en un repositorio público de GitHub; sin identificadores, sin ubicación y sin rutas. Desactivable en Perfil → Privacidad</td>
+          <td>Solo si aceptas (opt-in, apagado por defecto): a un receptor gratuito de Cloudflare
+          (rutivo-counts.rutivo-app.workers.dev/counts), que solo suma los agregados por ciudad y día
+          y rechaza cualquier campo extra; sin coordenadas, rutas ni identificadores. La ciudad se
+          deriva de dónde consultas y Cloudflare ve tu IP como cualquier servidor, sin almacenarla
+          en el conteo. Cambiable en Perfil → Privacidad</td>
         </tr>
       </tbody>
     </table>
@@ -138,17 +144,23 @@
       <li><strong>Transitous (MOTIS 2)</strong> — rutas, salidas y geocodificación (origen, destino y búsquedas).</li>
       <li><strong>Photon (Komoot)</strong> — direcciones (texto de la búsqueda).</li>
       <li><strong>Overpass API</strong> y sus réplicas — paradas y aeródromos de OpenStreetMap (zona visible).</li>
-      <li><strong>OSRM</strong> — rutas a pie, bici y coche (origen y destino).</li>
+      <li><strong>OSRM y Valhalla (FOSSGIS)</strong> — rutas a pie, bici y coche e isócronas (origen y destino).</li>
+      <li><strong>Nominatim</strong> — paradas de taxi (zona visible).</li>
       <li><strong>Open-Meteo</strong> — tiempo y calidad del aire (coordenadas redondeadas de tu zona).</li>
-      <li><strong>adsb.lol, airplanes.live, adsb.fi y OpenSky Network</strong> — aviones en la zona visible.</li>
-      <li><strong>adsbdb y hexdb.io</strong> — datos de ruta y de aeronave a partir del indicativo o matrícula.</li>
+      <li><strong>adsb.lol</strong> — aviones en la zona visible y búsqueda por indicativo o matrícula; <strong>adsbdb</strong> — ruta y aerolínea a partir del indicativo.</li>
       <li><strong>jsDelivr (OpenFlights)</strong> — descarga de la lista pública de aeropuertos y aerolíneas.</li>
-      <li><strong>Feeds de vehículos y alertas de transporte</strong> — Entur, Renfe, ZTM Warszawa, Carris Metropolitana, NYC Ferry, Umo IQ (TTC, STL, Portland Streetcar), MBTA Boston, OVapi (Países Bajos), TransLink Queensland, Metro Transit Minneapolis, Tallin GPS, HSL Helsinki, STB Bucarest, King County Metro (Seattle), MARTA Atlanta y ETS Edmonton, además de las cancelaciones y retrasos que publica Transitous/MOTIS.</li>
+      <li><strong>Feeds de vehículos y alertas de transporte</strong> — las fuentes en directo listadas en la app (Perfil → Licencias), cada una con su licencia, además de las cancelaciones y retrasos que publica Transitous/MOTIS.</li>
       <li><strong>Bicicletas públicas</strong> — CityBikes y los sistemas GBFS que publica cada ciudad (posición y disponibilidad de las estaciones de tu zona).</li>
-      <li><strong>Incidencias de carretera</strong> — DGT (Punto de Acceso Nacional, DATEX II) y fuentes oficiales equivalentes de otros territorios (zona visible del mapa).</li>
+      <li><strong>Barcos (AIS)</strong> — Kystverket (Noruega) y Fintraffic (Finlandia), en las zonas que cubren.</li>
+      <li><strong>Incidencias y tráfico de carretera</strong> — fuentes oficiales de cada ciudad o país (zona visible del mapa).</li>
+      <li><strong>rutivo.eu</strong> — índices de lugares (Overture) y red de rutas aéreas (VRS CC0) que descarga la app.</li>
+      <li><strong>Cloudflare</strong> — receptor de los conteos agregados, solo si los aceptas (opt-in).</li>
+      <li><strong>GoatCounter</strong> — medición agregada de visitas de la web, sin cookies (sección 11).</li>
+      <li><strong>GitHub Pages</strong> — alojamiento de rutivo.eu, que puede registrar visitas según su propia política.</li>
     </ul>
-    <p>Cada servicio aplica su propia política de privacidad. No controlamos sus prácticas.
-    Rutivo no usa proxies ni intermediarios de terceros para estas peticiones.</p>
+    <p>Cada servicio aplica su propia política de privacidad y puede estar fuera del Espacio
+    Económico Europeo; no controlamos sus prácticas. Algunas fuentes llegan a través de proxies
+    públicos de datos abiertos (por ejemplo, transport.data.gouv.fr).</p>
 
     <h2>3. Permisos de Android y por qué</h2>
     <ul>
@@ -170,22 +182,40 @@
     <p>Puedes revocar cualquier permiso en Ajustes de Android.</p>
 
     <h2>4. Conservación y eliminación</h2>
-    <p>No hay copia en la nube. Todos los datos locales (favoritos, historial, avisos programados
-    y sus alarmas, preferencias y mapas descargados) desaparecen al usar <strong>Perfil → Borrar
-    datos</strong> o al desinstalar la app. Los mapas descargados también se pueden borrar
-    individualmente en el selector de región.</p>
+    <p>No hay copia en la nube de tus datos locales. Todos ellos (favoritos, historial, avisos
+    programados y sus alarmas, preferencias y mapas descargados) desaparecen al usar
+    <strong>Perfil → Borrar datos</strong> o al desinstalar la app. Los mapas descargados también
+    se pueden borrar individualmente en el selector de región. Los conteos agregados por ciudad
+    y día, si los aceptaste, no permiten identificarte y se conservan como totales estadísticos.
+    El correo de inscripción a la prueba cerrada se borra al terminar la prueba o cuando lo pidas
+    (sección 8). La medición web agregada de GoatCounter se conserva según los términos de ese
+    proveedor, sin cookies ni perfiles.</p>
+    <h2>Buscar con voz</h2>
+    <p>Si tocas «Buscar con voz» en el móvil, Rutivo abre el reconocedor de voz del sistema de tu
+    dispositivo; Rutivo no pide permiso de micrófono ni graba ni guarda el audio, solo recibe el
+    texto reconocido para buscar. El tratamiento del audio por ese reconocedor depende del
+    proveedor del dispositivo. En Android Auto, el dictado lo realiza el asistente del coche.</p>
 
     <h2>5. Menores</h2>
-    <p>La app no está dirigida a menores de 13 años y no recopila datos personales en servidores.</p>
+    <p>La app no está dirigida a menores de 14 años. Si eres menor de 14, no la uses sin el consentimiento de quien ostente tu patria potestad o tutela.</p>
 
     <h2>6. Cambios</h2>
     <p>Cualquier cambio se publicará en esta página y dentro de la app, con nueva fecha.</p>
 
-    <h2>7. Base legal (RGPD)</h2>
-    <p>El tratamiento se basa en tu consentimiento (permisos del sistema) y en el interés legítimo
-    de ofrecer la funcionalidad solicitada. No hay transferencias a terceros distintas de las
-    necesarias para prestar el servicio descrito. Al no existir servidor propio, el responsable no
-    conserva datos personales.</p>
+    <h2>7. Base legal, derechos y reclamación (RGPD)</h2>
+    <p>El tratamiento se basa en tu consentimiento (permisos del sistema y opt-in de conteos), en
+    la ejecución de la funcionalidad que solicitas y, cuando proceda, en el interés legítimo de
+    ofrecerla de forma segura y de medir visitas web de forma agregada sin cookies. Los servicios
+    de la sección 2 reciben los datos de tu consulta porque son necesarios para prestar la
+    funcionalidad descrita; algunos pueden tratarlos fuera del Espacio Económico Europeo según
+    su propia política.</p>
+    <p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del
+    tratamiento y portabilidad cuando procedan, y retirar tu consentimiento en cualquier momento
+    (permisos en Ajustes de Android; conteos en Perfil → Privacidad), escribiendo a
+    <a href="mailto:privacidad@rutivo.eu">privacidad@rutivo.eu</a>. Como la mayor parte de tus
+    datos vive solo en tu dispositivo, borrarlos está en tu mano (sección 4). Si crees que el
+    tratamiento no se ajusta a la normativa, puedes reclamar ante la Agencia Española de
+    Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>).</p>
 
     <h2>8. Inscripción a la prueba cerrada</h2>
     <p>Si te inscribes para probar Rutivo en Google Play escribiendo a <a href="mailto:privacidad@rutivo.eu">privacidad@rutivo.eu</a>,
@@ -198,8 +228,9 @@
     <p>rutivo.eu es solo el escaparate de descarga de la app Android: no hay mapa ni versión
     web de Rutivo, todo vive en la app. La portada puede leer el idioma de tu navegador para
     mostrarte la versión en ese idioma si existe; si eliges un idioma a mano en la lista, esa
-    elección manda. La web guarda en tu navegador (almacenamiento local, sin cookies, sin datos
-    personales ni rastreo) solo esa preferencia de idioma. La web se aloja en
+    elección manda. La web guarda en tu navegador (almacenamiento local, sin cookies) solo esa
+    preferencia de idioma, y mide visitas agregadas con GoatCounter sin cookies ni perfiles
+    (sección 11). La web se aloja en
     <strong>GitHub Pages</strong>, que puede registrar visitas según su propia política.</p>
     <h2 id="aviso-legal">10. Aviso legal: marcas y distintivos propios</h2>
     <p>Los distintivos, iconos y símbolos de transporte que se muestran en Rutivo y en
@@ -225,7 +256,7 @@
     <p>Rutivo es software libre bajo licencia MIT. Esta política se aplica a la app
     Android <code>eu.rutivo</code> y a rutivo.eu.</p>
   </footer>
-<h2>Licencias de datos y recursos</h2><p>Datos cartográficos y geometría vial de Madrid: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, <a href="https://opendatacommons.org/licenses/odbl/">ODbL 1.0</a> (base derivada disponible en <a href="/data/traffic/madrid-roads-1.json">data/traffic/</a> bajo la misma licencia). Esquema de teselas OpenMapTiles (CC BY 4.0) y teselas OpenFreeMap. Red de rutas aéreas: VRS Standing Data (CC0 1.0). Medición de visitas: GoatCounter (código abierto; script count.js ISC). Iconos de redes sociales y planeta: dibujos propios de Rutivo; nombres y marcas de terceros se usan solo para identificar enlaces y servicios, sin afiliación ni respaldo. Android y Google Play son marcas de Google LLC.</p></main>
+<h2>Licencias de datos y recursos</h2><p>Datos cartográficos y geometría vial de Madrid: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, <a href="https://opendatacommons.org/licenses/odbl/">ODbL 1.0</a> (base derivada disponible en <a href="/data/traffic/madrid-roads-1.json">data/traffic/</a> bajo la misma licencia). Esquema de teselas OpenMapTiles (CC BY 4.0) y teselas OpenFreeMap con atribución. Geocodificación Photon, paradas Overpass/Nominatim y rutas OSRM/Valhalla sobre datos OpenStreetMap (ODbL), en instancias públicas con límites. Horarios y rutas: Transitous (MOTIS) y la fuente de cada red. Tiempo: Open-Meteo (CC BY 4.0; API gratuita no comercial). Aviones: adsb.lol (ODbL 1.0). Red de rutas aéreas: VRS Standing Data (CC0 1.0). Aeropuertos: OpenFlights (ODbL). Lugares: Overture Maps Foundation, licencias por fuente y registro (CDLA Permissive 2.0 y otras). Bicicletas: CityBikes y cada sistema GBFS según su licencia. Medición de visitas: GoatCounter (código abierto; script count.js ISC). Cada fuente conserva su licencia y condiciones: no se afirma un permiso comercial general sobre todas ellas (ver <a href="/wiki/fuentes-licencias/">fuentes y licencias</a>). Iconos de redes sociales y planeta: dibujos propios de Rutivo; nombres y marcas de terceros se usan solo para identificar enlaces y servicios, sin afiliación ni respaldo. Android y Google Play son marcas de Google LLC.</p></main>
 <script data-goatcounter="https://rutivo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
