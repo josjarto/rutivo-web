@@ -61,7 +61,7 @@
     <div class="brand"><span class="dot" aria-hidden="true"></span> Rutivo</div>
     <h1>Política de privacidad</h1>
     <p class="meta">
-      <strong>Última actualización:</strong> 23 de diciembre de 2026 ·
+      <strong>Última actualización:</strong> 1 de enero de 2027 ·
       <strong>Responsable:</strong> proyecto Rutivo (código abierto) ·
       <strong>Contacto:</strong> <a href="mailto:privacidad@rutivo.eu">privacidad@rutivo.eu</a> ·
       <a href="privacy.html">English</a>
@@ -71,7 +71,7 @@
   <div class="card">
     <div class="lead">
       <p><strong>Resumen.</strong> Rutivo no crea perfiles publicitarios y no exige una cuenta.
-      En la app no hay analítica de terceros: los conteos agregados de uso por ciudad y día son
+      En la app no hay analítica de terceros: los conteos agregados de uso por región, modo de transporte y día son
       <strong>opt-in</strong>, están apagados por defecto y solo se activan con tu aceptación expresa
       en la guía inicial o en Perfil → Privacidad. En la web, rutivo.eu mide visitas agregadas con
       GoatCounter, sin cookies ni identificadores únicos (sección 11). Todo lo que guardas
@@ -121,11 +121,11 @@
           <td>No</td>
         </tr>
         <tr>
-          <td>Conteos anónimos de uso (aperturas, salidas consultadas, rutas iniciadas, incidencias vistas, por ciudad y día)</td>
+          <td>Conteos anónimos de uso (aperturas, salidas consultadas, rutas iniciadas, incidencias vistas, por región, modo de transporte y día)</td>
           <td>Mostrar a ayuntamientos y operadores que Rutivo se usa en su ciudad</td>
           <td>Almacenamiento local hasta el envío diario</td>
           <td>Solo si aceptas (opt-in, apagado por defecto): a un receptor gratuito de Cloudflare
-          (rutivo-counts.rutivo-app.workers.dev/counts), que solo suma los agregados por ciudad y día
+          (rutivo-counts.rutivo-app.workers.dev/counts), que solo suma los agregados por región, modo de transporte y día
           y rechaza cualquier campo extra; sin coordenadas, rutas ni identificadores. La ciudad se
           deriva de dónde consultas y Cloudflare ve tu IP como cualquier servidor, sin almacenarla
           en el conteo. Cambiable en Perfil → Privacidad</td>
@@ -148,6 +148,7 @@
       <li><strong>Open-Meteo</strong> — tiempo y calidad del aire (coordenadas redondeadas de tu zona).</li>
       <li><strong>adsb.lol</strong> — aviones en la zona visible y búsqueda por indicativo o matrícula.</li>
       <li><strong>CelesTrak</strong> — elementos orbitales públicos de la Estación Espacial Internacional y satélites (siguiente actualización); solo se descargan los catálogos, sin enviar tu posición.</li>
+      <li><strong>Open Waters AIS / AISHub</strong> — posiciones AIS abiertas de barcos de pasaje donde hay receptores (siguiente actualización); se descarga la zona visible, sin enviar tu posición.</li>
       <li><strong>jsDelivr (OpenFlights)</strong> — descarga de la lista pública de aeropuertos y aerolíneas.</li>
       <li><strong>Feeds de vehículos y alertas de transporte</strong> — las fuentes en directo listadas en la app (Perfil → Licencias), cada una con su licencia, además de las cancelaciones y retrasos que publica Transitous/MOTIS.</li>
       <li><strong>Bicicletas públicas</strong> — CityBikes y los sistemas GBFS que publica cada ciudad (posición y disponibilidad de las estaciones de tu zona).</li>
@@ -185,8 +186,7 @@
     <p>No hay copia en la nube de tus datos locales. Todos ellos (favoritos, historial, avisos
     programados y sus alarmas, preferencias y mapas descargados) desaparecen al usar
     <strong>Perfil → Borrar datos</strong> o al desinstalar la app. Los mapas descargados también
-    se pueden borrar individualmente en el selector de región. Los conteos agregados por ciudad
-    y día, si los aceptaste, no permiten identificarte y se conservan como totales estadísticos.
+    se pueden borrar individualmente en el selector de región. Los conteos agregados por región, modo de transporte y día, si los aceptaste, no permiten identificarte y se conservan como totales estadísticos.
     El correo de inscripción a la prueba cerrada se borra al terminar la prueba o cuando lo pidas
     (sección 8). La medición web agregada de GoatCounter se conserva según los términos de ese
     proveedor, sin cookies ni perfiles.</p>
@@ -256,7 +256,7 @@
     <p>Rutivo es software libre bajo licencia MIT. Esta política se aplica a la app
     Android <code>eu.rutivo</code> y a rutivo.eu.</p>
   </footer>
-<h2>Licencias de datos y recursos</h2><p>Datos cartográficos y geometría vial de Madrid: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, <a href="https://opendatacommons.org/licenses/odbl/">ODbL 1.0</a> (base derivada disponible en <a href="/data/traffic/madrid-roads-1.json">data/traffic/</a> bajo la misma licencia). Esquema de teselas OpenMapTiles (CC BY 4.0) y teselas OpenFreeMap con atribución. Geocodificación Photon, paradas Overpass y rutas OSRM/Valhalla sobre datos OpenStreetMap (ODbL), en instancias públicas con límites. Horarios y rutas: Transitous (MOTIS) y la fuente de cada red. Tiempo: Open-Meteo (CC BY 4.0; API gratuita no comercial). Aviones: adsb.lol (ODbL 1.0). Órbitas de la Estación Espacial Internacional y satélites: elementos orbitales de CelesTrak (datos orbitales públicos de la red de vigilancia espacial de EE. UU., redistribuidos por CelesTrak; uso con atribución a CelesTrak), propagados en el dispositivo como aproximación visual. Red de rutas aéreas: VRS Standing Data (CC0 1.0). Aeropuertos: OpenFlights (ODbL). Lugares: Overture Maps Foundation, licencias por fuente y registro (CDLA Permissive 2.0 y otras). Bicicletas: CityBikes y cada sistema GBFS según su licencia. Medición de visitas: GoatCounter (código abierto; script count.js ISC). Cada fuente conserva su licencia y condiciones: no se afirma un permiso comercial general sobre todas ellas (ver <a href="/wiki/fuentes-licencias/">fuentes y licencias</a>). Iconos de redes sociales y planeta: dibujos propios de Rutivo; nombres y marcas de terceros se usan solo para identificar enlaces y servicios, sin afiliación ni respaldo. Android y Google Play son marcas de Google LLC.</p></main>
+<h2>Licencias de datos y recursos</h2><p>Datos cartográficos y geometría vial de Madrid: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, <a href="https://opendatacommons.org/licenses/odbl/">ODbL 1.0</a> (base derivada disponible en <a href="/data/traffic/madrid-roads-1.json">data/traffic/</a> bajo la misma licencia). Esquema de teselas OpenMapTiles (CC BY 4.0) y teselas OpenFreeMap con atribución. Geocodificación Photon, paradas Overpass y rutas OSRM/Valhalla sobre datos OpenStreetMap (ODbL), en instancias públicas con límites. Horarios y rutas: Transitous (MOTIS) y la fuente de cada red. Tiempo: Open-Meteo (CC BY 4.0; API gratuita no comercial). Aviones: adsb.lol (ODbL 1.0). Órbitas de la Estación Espacial Internacional y satélites: elementos orbitales de CelesTrak (datos orbitales públicos de la red de vigilancia espacial de EE. UU., redistribuidos por CelesTrak; uso con atribución a CelesTrak), propagados en el dispositivo como aproximación visual. Red de rutas aéreas: VRS Standing Data (CC0 1.0). Aeropuertos: OpenFlights (ODbL). Lugares: Overture Maps Foundation, licencias por fuente y registro (CDLA Permissive 2.0 y otras). Bicicletas: CityBikes y cada sistema GBFS según su licencia. Texturas del sistema solar (siguiente actualización): Solar System Scope (CC BY 4.0), basadas en imágenes de la NASA, con atribución en la app y calculadas en el dispositivo sin enviar tu posición. Barcos de pasaje (siguiente actualización): Open Waters AIS / AISHub. Medición de visitas: GoatCounter (código abierto; script count.js ISC). Cada fuente conserva su licencia y condiciones: no se afirma un permiso comercial general sobre todas ellas (ver <a href="/wiki/fuentes-licencias/">fuentes y licencias</a>). Iconos de redes sociales y planeta: dibujos propios de Rutivo; nombres y marcas de terceros se usan solo para identificar enlaces y servicios, sin afiliación ni respaldo. Android y Google Play son marcas de Google LLC.</p></main>
 <script data-goatcounter="https://rutivo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

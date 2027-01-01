@@ -61,7 +61,7 @@
     <div class="brand"><span class="dot" aria-hidden="true"></span> Rutivo</div>
     <h1>Privacy policy</h1>
     <p class="meta">
-      <strong>Last updated:</strong> 23 December 2026 ·
+      <strong>Last updated:</strong> 1 January 2027 ·
       <strong>Data controller:</strong> Rutivo project (open source) ·
       <strong>Contact:</strong> <a href="mailto:privacidad@rutivo.eu">privacidad@rutivo.eu</a> ·
       <a href="privacidad.html">Español</a>
@@ -71,7 +71,7 @@
   <div class="card">
     <div class="lead">
       <p><strong>Summary.</strong> Rutivo builds no advertising profiles and does not require an account.
-      The app has no third-party analytics: aggregate usage counts by city and day are
+      The app has no third-party analytics: aggregate usage counts by region, transport mode and day are
       <strong>opt-in</strong>, off by default, and only turn on with your express acceptance in the
       first-run guide or in Profile → Privacy. On the website, rutivo.eu measures aggregate visits
       with GoatCounter, without cookies or unique identifiers (section 11). Everything you save
@@ -121,11 +121,11 @@
           <td>No</td>
         </tr>
         <tr>
-          <td>Anonymous usage counts (app opens, departures checked, routes started, incidents viewed, by city and day)</td>
+          <td>Anonymous usage counts (app opens, departures checked, routes started, incidents viewed, by region, transport mode and day)</td>
           <td>Show councils and operators that Rutivo is used in their city</td>
           <td>Local storage until the daily send</td>
           <td>Only if you accept (opt-in, off by default): to a free Cloudflare receiver
-          (rutivo-counts.rutivo-app.workers.dev/counts), which only adds the aggregates by city and
+          (rutivo-counts.rutivo-app.workers.dev/counts), which only adds the aggregates by region, transport mode and
           day and rejects any extra field; no coordinates, routes or identifiers. The city is derived
           from where you query and Cloudflare sees your IP like any server, without storing it in the
           count. Changeable in Profile → Privacy</td>
@@ -147,6 +147,7 @@
       <li><strong>Open-Meteo</strong> — weather and air quality (rounded coordinates for your area).</li>
       <li><strong>adsb.lol</strong> — aircraft in the visible area and search by callsign or registration.</li>
       <li><strong>CelesTrak</strong> — public orbital elements for the International Space Station and satellites (next update); only the catalogues are downloaded, your position is not sent.</li>
+      <li><strong>Open Waters AIS / AISHub</strong> — open AIS positions of passenger ships where receivers exist (next update); the visible area is downloaded, your position is not sent.</li>
       <li><strong>jsDelivr (OpenFlights)</strong> — download of the public airport and airline list.</li>
       <li><strong>Vehicle feeds and transport alerts</strong> — the live sources listed in the app (Profile → Licences), each under its own licence, plus the cancellations and delays published by Transitous/MOTIS.</li>
       <li><strong>Public bikes</strong> — CityBikes and the GBFS systems each city publishes (station locations and availability in your area).</li>
@@ -182,7 +183,7 @@
     <p>There is no cloud copy of your local data. All of it (favourites, history, scheduled alerts
     and their alarms, preferences and downloaded maps) disappears when you use <strong>Profile →
     Delete data</strong> or when you uninstall the app. Downloaded maps can also be removed
-    individually in the region picker. The aggregate counts by city and day, if you accepted them,
+    individually in the region picker. The aggregate counts by region, transport mode and day, if you accepted them,
     cannot identify you and are kept as statistical totals. The closed-testing sign-up email is
     deleted when the test ends or when you ask (section 8). GoatCounter aggregate website
     measurement is kept under that provider’s terms, without cookies or profiles.</p>
@@ -249,7 +250,7 @@
     <p>Rutivo is free software under MIT. This policy applies to the Android app
     <code>eu.rutivo</code> and rutivo.eu.</p>
   </footer>
-<h2>Data and resource licences</h2><p>Map data and Madrid road geometry: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, <a href="https://opendatacommons.org/licenses/odbl/">ODbL 1.0</a> (derivative database available at <a href="/data/traffic/madrid-roads-1.json">data/traffic/</a> under the same licence). OpenMapTiles tile schema (CC BY 4.0) and OpenFreeMap tiles with attribution. Photon geocoding, Overpass stops and OSRM/Valhalla routing over OpenStreetMap data (ODbL), on public instances with limits. Timetables and routing: Transitous (MOTIS) and each network’s own source. Weather: Open-Meteo (CC BY 4.0; free API non-commercial). Aircraft: adsb.lol (ODbL 1.0). International Space Station and satellite orbits: orbital elements from CelesTrak (public orbital data from the US space surveillance network, redistributed by CelesTrak; used with attribution to CelesTrak), propagated on device as a visual approximation. Air-route network: VRS Standing Data (CC0 1.0). Airports: OpenFlights (ODbL). Places: Overture Maps Foundation, per-source and per-record licences (CDLA Permissive 2.0 and others). Bikes: CityBikes and each GBFS system under its own licence. Visit measurement: GoatCounter (open source; count.js script ISC). Each source keeps its own licence and terms: no blanket commercial permission over all of them is claimed (see <a href="/wiki/en/sources-licenses/">sources and licences</a>). Social icons and planet: Rutivo's own drawings; third-party names and marks are used only to identify links and services, with no affiliation or endorsement. Android and Google Play are trademarks of Google LLC.</p></main>
+<h2>Data and resource licences</h2><p>Map data and Madrid road geometry: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, <a href="https://opendatacommons.org/licenses/odbl/">ODbL 1.0</a> (derivative database available at <a href="/data/traffic/madrid-roads-1.json">data/traffic/</a> under the same licence). OpenMapTiles tile schema (CC BY 4.0) and OpenFreeMap tiles with attribution. Photon geocoding, Overpass stops and OSRM/Valhalla routing over OpenStreetMap data (ODbL), on public instances with limits. Timetables and routing: Transitous (MOTIS) and each network’s own source. Weather: Open-Meteo (CC BY 4.0; free API non-commercial). Aircraft: adsb.lol (ODbL 1.0). International Space Station and satellite orbits: orbital elements from CelesTrak (public orbital data from the US space surveillance network, redistributed by CelesTrak; used with attribution to CelesTrak), propagated on device as a visual approximation. Air-route network: VRS Standing Data (CC0 1.0). Airports: OpenFlights (ODbL). Places: Overture Maps Foundation, per-source and per-record licences (CDLA Permissive 2.0 and others). Bikes: CityBikes and each GBFS system under its own licence. Solar-system textures (next update): Solar System Scope (CC BY 4.0), based on NASA imagery, attributed in the app and computed on device without sending your position. Passenger ships (next update): Open Waters AIS / AISHub. Visit measurement: GoatCounter (open source; count.js script ISC). Each source keeps its own licence and terms: no blanket commercial permission over all of them is claimed (see <a href="/wiki/en/sources-licenses/">sources and licences</a>). Social icons and planet: Rutivo's own drawings; third-party names and marks are used only to identify links and services, with no affiliation or endorsement. Android and Google Play are trademarks of Google LLC.</p></main>
 <script data-goatcounter="https://rutivo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
