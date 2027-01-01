@@ -92,3 +92,77 @@ section{padding:78px 0 10px}
 .paso{border-radius:24px;padding:26px;background:var(--surface,#fff);border:1px solid var(--line,rgba(11,21,38,.12));box-shadow:var(--shadow,0 18px 44px rgba(11,21,38,.10))}
 .paso h3{margin:14px 0 8px;font-size:1.12rem;letter-spacing:-.01em}
 .paso p{margin:0;color:var(--muted,#52657c);font-weight:500}
+
+
+/* Escena animada integrada (2027-01-01): sustituye las capturas de la portada.
+   CSS/SVG propio, sin imagenes ni JS; animacion solo transform/opacity y
+   apagada con prefers-reduced-motion. Guia motion (GoogleChrome/
+   modern-web-guidance, CC-BY 4.0): movimiento en el compositor. */
+.escena{position:relative;width:min(430px,86vw);aspect-ratio:1;border-radius:50%;overflow:hidden;isolation:isolate;
+ background:radial-gradient(circle at 50% 42%,#123a63 0,#0a2140 46%,#050f1f 78%);
+ box-shadow:0 44px 90px rgba(0,0,0,.55),0 0 0 1px rgba(147,197,253,.28),0 0 110px rgba(34,211,238,.32)}
+.escena-ancha{width:100%;aspect-ratio:21/9;border-radius:30px;box-shadow:0 30px 70px rgba(11,21,38,.28),0 0 0 1px rgba(147,197,253,.35),0 0 90px rgba(34,211,238,.22)}
+@media(max-width:760px){.escena-ancha{aspect-ratio:4/3}}
+.aurora{position:absolute;inset:-30%;background:
+ radial-gradient(42% 30% at 28% 24%,rgba(45,212,191,.34),transparent 70%),
+ radial-gradient(46% 34% at 76% 30%,rgba(56,189,248,.36),transparent 70%),
+ radial-gradient(50% 38% at 58% 86%,rgba(129,140,248,.30),transparent 72%);filter:blur(6px)}
+.estrellas{position:absolute;inset:0;background-image:
+ radial-gradient(circle,rgba(255,255,255,.95) 1px,transparent 1.6px),
+ radial-gradient(circle,rgba(186,230,253,.8) 1px,transparent 1.5px),
+ radial-gradient(circle,rgba(255,255,255,.6) 1.2px,transparent 1.8px);
+ background-size:130px 130px,190px 190px,260px 260px;background-position:12px 20px,70px 90px,150px 40px;opacity:.75}
+.rutas{position:absolute;inset:0;width:100%;height:100%}
+.ruta{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:2 14;opacity:.85}
+.r1{stroke:#22d3ee}.r2{stroke:#818cf8}.r3{stroke:#34d399}
+.planeta{position:absolute;left:50%;top:52%;width:56%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;
+ background:radial-gradient(circle at 34% 30%,#7dd3fc 0,#1d7fc4 34%,#0b4f86 62%,#062c52 100%);
+ box-shadow:inset -34px -22px 60px rgba(2,10,24,.72),inset 14px 12px 34px rgba(224,254,255,.35),0 0 70px rgba(56,189,248,.45)}
+.escena-ancha .planeta{width:34%}
+.continente{position:absolute;border-radius:46% 54% 58% 42%/52% 44% 56% 48%;background:linear-gradient(150deg,#4ade80,#15803d 72%);opacity:.92}
+.c1{width:44%;height:30%;left:10%;top:18%;transform:rotate(-18deg)}
+.c2{width:34%;height:42%;left:48%;top:44%;transform:rotate(24deg)}
+.c3{width:26%;height:18%;left:58%;top:12%;transform:rotate(10deg)}
+.terminador{position:absolute;inset:0;border-radius:50%;background:linear-gradient(102deg,transparent 52%,rgba(3,10,24,.58) 78%,rgba(3,10,24,.88))}
+.orbita{position:absolute;left:50%;top:52%;width:78%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(-16deg);border:1.5px dashed rgba(147,197,253,.45);border-radius:50%}
+.escena-ancha .orbita{width:48%}
+.satelite{position:absolute;left:50%;top:-7px;width:14px;height:14px;margin-left:-7px;border-radius:4px;transform:rotate(45deg);
+ background:linear-gradient(145deg,#e0f2fe,#38bdf8);box-shadow:0 0 16px rgba(56,189,248,.9)}
+.luna{position:absolute;right:13%;top:12%;width:11%;aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(circle at 36% 34%,#f8fafc,#cbd5e1 55%,#7c8aa0);box-shadow:inset -8px -6px 16px rgba(15,23,42,.45),0 0 26px rgba(226,232,240,.5)}
+.vehiculo{position:absolute;width:15px;height:15px;border-radius:4px;transform:rotate(45deg);border:2px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+.v1{left:16%;bottom:22%;background:#009bd8}.v2{right:18%;top:30%;background:#009a44}.v3{left:26%;top:18%;background:#f59e0b}
+.sonar{position:absolute;left:50%;top:52%;width:18px;height:18px;margin:-9px;border-radius:50%;background:#a855f7;border:3px solid #fff;box-shadow:0 0 0 0 rgba(168,85,247,.55)}
+.escena-chip{position:absolute;display:flex;align-items:center;gap:8px;background:rgba(8,20,38,.82);border:1px solid rgba(147,197,253,.4);color:#eaf3fb;font-weight:800;font-size:.82rem;border-radius:999px;padding:8px 14px 8px 9px;backdrop-filter:blur(8px);box-shadow:0 14px 34px rgba(0,0,0,.45);white-space:nowrap}
+.escena-chip i{width:20px;height:20px;border-radius:6px;transform:rotate(45deg);display:flex;align-items:center;justify-content:center;border:2px solid #fff;font-style:normal;flex:none}
+.escena-chip i b{transform:rotate(-45deg);font-size:.68rem;color:#fff;line-height:1}
+.ec0{left:4%;top:8%}.ec1{right:4%;bottom:10%}.ec2{left:5%;bottom:8%}
+@media(max-width:760px){.escena-chip{font-size:.7rem;padding:6px 10px 6px 7px}.ec1{display:none}}
+@keyframes aurora{0%,100%{transform:translate3d(-2%,-1%,0) scale(1)}50%{transform:translate3d(2%,2%,0) scale(1.08)}}
+@keyframes titila{0%,100%{opacity:.45}50%{opacity:.9}}
+@keyframes flujo{to{stroke-dashoffset:-160}}
+@keyframes gira-orbita{from{transform:translate(-50%,-50%) rotate(-16deg)}to{transform:translate(-50%,-50%) rotate(344deg)}}
+@keyframes flota-luna{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes viaja1{0%,100%{transform:rotate(45deg) translate(0,0)}50%{transform:rotate(45deg) translate(46px,-30px)}}
+@keyframes viaja2{0%,100%{transform:rotate(45deg) translate(0,0)}50%{transform:rotate(45deg) translate(-52px,26px)}}
+@keyframes viaja3{0%,100%{transform:rotate(45deg) translate(0,0)}50%{transform:rotate(45deg) translate(34px,44px)}}
+@keyframes sonar{0%{box-shadow:0 0 0 0 rgba(168,85,247,.55)}100%{box-shadow:0 0 0 34px rgba(168,85,247,0)}}
+@keyframes deriva{0%,100%{transform:rotate(45deg) translate(0,0)}50%{transform:rotate(45deg) translate(-18px,14px)}}
+@media(prefers-reduced-motion:no-preference){
+ .aurora{animation:aurora 16s ease-in-out infinite}
+ .estrellas{animation:titila 5s ease-in-out infinite}
+ .ruta{animation:flujo 7s linear infinite}
+ .r2{animation-duration:9s}.r3{animation-duration:11s}
+ .orbita{animation:gira-orbita 36s linear infinite}
+ .luna{animation:flota-luna 8s ease-in-out infinite}
+ .v1{animation:viaja1 9s ease-in-out infinite}
+ .v2{animation:viaja2 11s ease-in-out infinite}
+ .v3{animation:viaja3 10s ease-in-out infinite}
+ .sonar{animation:sonar 2.6s ease-out infinite}
+ .escena{animation:flota 9s ease-in-out infinite}
+ .escena-ancha{animation:none}
+ .hero::after{animation:deriva 18s ease-in-out infinite}
+}
+
+.hero-show .chip-b{inset-inline-end:-2%}
+@media(max-width:1019px){.hero-show .chip-a{inset-inline-start:0}}
